@@ -228,7 +228,8 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .tag{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--line)}
 </style>
 <div class="wrap">
-  <div class="row" style="justify-content:space-between;margin-top:20px"><h2>Giocatori</h2><span class="small mut">Valore = punteggio Elo personale</span></div>
+  <div class="row" style="justify-content:space-between;margin-top:20px"><h2>Giocatori</h2><span class="small mut">In ordine di presenze</span></div>
+  <p class="small mut" id="pnote" style="margin:6px 0 0"></p>
   <div class="pgrid" id="plist"></div>
 </div>
 </section>
@@ -254,12 +255,23 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
   <h2 style="margin-top:20px">Gestione</h2>
   <p class="mut" id="g-no" hidden>Per aggiungere giocatori e cambiare le impostazioni entra come senatore con il PIN del gruppo (pulsante in alto).</p>
   <div class="adm" id="g-yes" hidden>
+    <style>
+    .grow{display:flex;gap:10px;align-items:center;width:100%;min-height:56px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+    .grow .av{width:40px;height:40px;font-size:15px;border-width:2px;border-color:var(--line)}
+    .grow>span:not(.av){flex:1;display:grid}.grow .av{flex:none}.grow .gp{font:700 22px "Barlow Condensed",sans-serif}
+    .gedit{padding:12px;background:var(--bg);border-bottom:1px solid var(--line)}
+    </style>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h3>Schede giocatori</h3><button class="btn pri" id="g-toggle">Giocatori</button></div>
+      <p class="small mut">In ordine di presenze. Tocca un nome per completare la scheda: foto, età, ruolo, altezza e peso.</p>
+      <div id="glist"></div>
+    </div>
     <div class="panel">
       <h3>Nuovo giocatore</h3>
       <div class="grid2" style="margin-top:10px">
         <label>Nome<input id="n-name"></label>
         <label>Soprannome<input id="n-nick"></label>
-        <label>Livello iniziale<select id="n-lvl"><option value="900">Scarso</option><option value="1000" selected>Medio</option><option value="1100">Forte</option></select></label>
+        <label>Ruolo<select id="n-role"><option value=""></option><option>Portiere</option><option>Difensore</option><option>Centrocampista</option><option>Attaccante</option><option>Jolly</option></select></label>
         <label>Tipo<select id="n-guest"><option value="">Fisso</option><option value="1">Ospite</option></select></label>
       </div>
       <button class="btn pri" id="n-add" style="margin-top:12px">Aggiungi</button>
@@ -309,8 +321,9 @@ const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;
 const SB_URL='https://besfkfqrmqksagymazlu.supabase.co',SB_KEY='sb_publishable_PeV5UxOj7tQD_MLuhuleAA_BsIw0od1';
 let sb=null,assets=true,admin=false,pin='';
 const LAT=44.3965,LON=8.9974,fc={}; // Campo: Via Stefano Prasca 64, Genova Quarto
-let P=[],M=[],C={campo:'Campo G. Mora, Via Stefano Prasca 64',ora:'21:30',officialFrom:'2027-02-04',minPct:30,k:32};
-let draft=null,sel=null,filledFor=null,stats=null;
+let P=[],M=[],C={campo:'Campo G. Mora, Via Stefano Prasca 64',ora:'21:30',officialFrom:'2027-02-04',minPct:30,k:32,histN:13};
+let draft=null,sel=null,filledFor=null,stats=null,HID={};
+const ROLES=['Portiere','Difensore','Centrocampista','Attaccante','Jolly'];
 const got={p:0,m:0};
 
 const byId=id=>P.find(p=>p.id===id);
@@ -322,12 +335,13 @@ const toast=t=>{$('#toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeo
 /* ---------- punteggi ---------- */
 function compute(){
   const R={},G={},S={},T={},F={};
-  const init=id=>{if(!(id in R)){const p=byId(id);R[id]=+(p&&p.level)||1000;G[id]=0;S[id]={pg:0,v:0,n:0,s:0,pt:0};T[id]={pg:0,v:0,n:0,s:0,pt:0};F[id]=[]}};
+  const PR={};
+  const init=id=>{if(!(id in R)){const p=byId(id);R[id]=(id in HID)?+HID[id]:(+(p&&p.level)||1000);PR[id]=+(p&&p.pres0)||0;G[id]=0;S[id]={pg:0,v:0,n:0,s:0,pt:0};T[id]={pg:0,v:0,n:0,s:0,pt:0};F[id]=[]}};
   P.forEach(p=>init(p.id));
   const played=M.filter(m=>m.status==='played'&&Array.isArray(m.teamA)&&Array.isArray(m.teamB)&&m.teamA.length&&m.teamB.length).sort(byDate);
   let nOff=0,nTest=0;const K=+C.k||32;
   for(const m of played){
-    [...m.teamA,...m.teamB].forEach(init);
+    [...m.teamA,...m.teamB].forEach(init);[...m.teamA,...m.teamB].forEach(i=>PR[i]++);
     const off=m.date>=C.officialFrom;off?nOff++:nTest++;
     const avg=t=>t.reduce((s,i)=>s+R[i],0)/t.length;
     const E=1/(1+10**((avg(m.teamB)-avg(m.teamA))/400));
@@ -342,16 +356,18 @@ function compute(){
     const rec=(team,s)=>team.forEach(i=>{const r=tab[i];r.pg++;if(s===1){r.v++;r.pt+=3}else if(s===0){r.s++;r.pt+=1}else{r.n++;r.pt+=2}F[i].push(s)});
     rec(m.teamA,Sa);rec(m.teamB,1-Sa);
   }
-  return {R,G,S,T,F,nOff,nTest};
+  return {R,G,S,T,F,PR,nOff,nTest};
 }
-const rating=id=>stats&&id in stats.R?stats.R[id]:(+(byId(id)||{}).level||1000);
+const rating=id=>stats&&id in stats.R?stats.R[id]:((id in HID)?+HID[id]:(+(byId(id)||{}).level||1000));
+const pres=id=>stats&&stats.PR&&id in stats.PR?stats.PR[id]:(+(byId(id)||{}).pres0||0);
+const role=id=>(byId(id)||{}).role||'';
 
 function balance(ids,variant){
   const n=ids.length;if(n<2)return{A:ids.slice(),B:[]};
   const h=Math.floor(n/2),rest=ids.slice(1),res=[];
   const av=t=>t.reduce((s,i)=>s+rating(i),0)/t.length;
   const go=(start,pick)=>{
-    if(pick.length===h-1){const A=[ids[0],...pick];const B=ids.filter(i=>!A.includes(i));res.push({A,B,d:Math.abs(av(A)-av(B))});return}
+    if(pick.length===h-1){const A=[ids[0],...pick];const B=ids.filter(i=>!A.includes(i));let d=Math.abs(av(A)-av(B));for(const r of ROLES){if(r==='Jolly')continue;const a=A.filter(i=>role(i)===r).length,b=B.filter(i=>role(i)===r).length;const df=Math.abs(a-b);if(r==='Portiere'&&df>1)d+=400;else if(df>1)d+=15*(df-1)}res.push({A,B,d});return}
     for(let j=start;j<rest.length;j++){pick.push(rest[j]);go(j+1,pick);pick.pop()}
   };
   go(0,[]);res.sort((x,y)=>x.d-y.d);
@@ -389,7 +405,7 @@ const wxText=w=>{if(!w)return'';const a=[];if(w.sky)a.push(w.sky);if(w.t!==''&&w
 
 function waText(m){
   const avg=t=>Math.round(t.reduce((s,i)=>s+rating(i),0)/t.length);
-  return `⚽ Calciomani – ${fmtD(m.date)}${m.campo?'\n📍 '+m.campo:''}${C.ora?' ore '+C.ora:''}\n\n⚪ Bianchi (${avg(m.teamA)}): ${m.teamA.map(i=>nm(byId(i))).join(', ')}\n⚫ Scuri (${avg(m.teamB)}): ${m.teamB.map(i=>nm(byId(i))).join(', ')}${wxText(wxOf(m))?'\n\n🌤 '+(wxOf(m).fc?'Previsione: ':'')+wxText(wxOf(m)):''}`;
+  return `⚽ Calciomani – ${fmtD(m.date)}${m.campo?'\n📍 '+m.campo:''}${C.ora?' ore '+C.ora:''}\n\n⚪ Bianchi: ${m.teamA.map(i=>nm(byId(i))).join(', ')}\n⚫ Scuri: ${m.teamB.map(i=>nm(byId(i))).join(', ')}${wxText(wxOf(m))?'\n\n🌤 '+(wxOf(m).fc?'Previsione: ':'')+wxText(wxOf(m)):''}`;
 }
 
 
@@ -422,7 +438,7 @@ function renderHero(){
   getFc(m.date);const w=wxOf(m);
   $('#h-wx').textContent=(w&&w.fc?'Previsione: ':'')+(wxText(w)||(m.campo?m.campo:''));
   const avg=t=>Math.round(t.reduce((s,i)=>s+rating(i),0)/t.length);
-  pitch.innerHTML=`<span class="tlab a">Bianchi</span><span class="tavg a">forza ${avg(m.teamA)}</span><div class="half a">${half(m.teamA,'A')}</div><div class="half b">${half(m.teamB,'B')}</div><span class="tlab b">Scuri</span><span class="tavg b">forza ${avg(m.teamB)}</span>`;
+  pitch.innerHTML=`<span class="tlab a">Bianchi</span><div class="half a">${half(m.teamA,'A')}</div><div class="half b">${half(m.teamB,'B')}</div><span class="tlab b">Scuri</span>`;
   const txt=waText(m);
   act.innerHTML=m.draft?'':`<button class="btn acc" id="h-copy">Copia per WhatsApp</button><a class="btn" id="h-wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Apri WhatsApp</a>`;
   $('#swaphint').hidden=!admin;
@@ -439,24 +455,46 @@ function renderTable(){
   const ids=Object.keys(tab).filter(i=>tab[i].pg>0);
   const sorter=(a,b)=>tab[b].pt-tab[a].pt||tab[b].pg-tab[a].pg||rating(b)-rating(a);
   const q=ids.filter(i=>tab[i].pg>=min).sort(sorter),o=ids.filter(i=>tab[i].pg<min).sort(sorter);
-  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th>V-N-P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${avatar(p)}<div><b>${esc(nm(p))}</b><span class="small mut">valore ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td>${r.v}-${r.n}-${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
+  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th>V-N-P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${avatar(p)}<div><b>${esc(nm(p))}</b>${role(i)?`<span class="small mut">${esc(role(i))}</span>`:''}</div></div></td><td>${r.pg}</td><td>${r.v}-${r.n}-${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
   $('#c-table').innerHTML=q.length?tbl(q):'<p class="mut">Nessuna partita registrata.</p>';
   $('#c-occ').innerHTML=o.length?`<h3 style="margin:18px 0 6px">Occasionali</h3><p class="small mut">Meno di ${min} presenze su ${n}.</p>`+tbl(o):'';
 }
 
+function info(p){const a=[];if(p.role)a.push(esc(p.role));if(p.age)a.push(esc(p.age)+' anni');if(p.height)a.push(esc(p.height)+' cm');if(p.weight)a.push(esc(p.weight)+' kg');return a.join(' · ')}
 function renderPlayers(){
   const s=stats;
-  const list=P.slice().sort((a,b)=>(a.guest?1:0)-(b.guest?1:0)||nm(a).localeCompare(nm(b)));
+  const tot=(+C.histN||0)+s.nOff+s.nTest,minP=Math.ceil(tot*(+C.minPct||0)/100);
+  const list=P.filter(p=>pres(p.id)>=minP&&pres(p.id)>0).sort((a,b)=>pres(b.id)-pres(a.id)||nm(a).localeCompare(nm(b)));
+  $('#pnote').textContent=tot?`Ci sono i giocatori con almeno ${minP} presenze su ${tot} partite (${+C.minPct||0}%).`:'';
   $('#plist').innerHTML=list.length?list.map(p=>{
-    const f=(s.F[p.id]||[]).slice(-5);const g=s.G[p.id]||0;
-    const ed=admin&&editing===p.id;
-    return `<div class="pc" data-pid="${esc(p.id)}"><div class="head">${avatar(p)}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
-    <div class="row" style="justify-content:space-between"><div><div class="elo">${Math.round(rating(p.id))}</div><span class="small mut">${g} partite${g<5?' · in taratura':''}</span></div><div class="dots" title="Ultime partite">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div></div>
-    ${admin?(ed?`<div class="grid2"><label>Nome<input data-f="name" value="${esc(p.name||'')}"></label><label>Soprannome<input data-f="nick" value="${esc(p.nick||'')}"></label><label>Livello iniziale<select data-f="level">${[[900,'Scarso'],[1000,'Medio'],[1100,'Forte']].map(([v,t])=>`<option value="${v}"${+p.level===v?' selected':''}>${t}</option>`).join('')}</select></label><label>Tipo<select data-f="guest"><option value=""${p.guest?'':' selected'}>Fisso</option><option value="1"${p.guest?' selected':''}>Ospite</option></select></label></div>
-      ${assets?`<label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label>`:''}
-      <div class="row"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Annulla</button><button class="btn warn" data-pdel="${esc(p.id)}">Elimina</button></div>`
-      :`<button class="btn" data-pedit="${esc(p.id)}">Modifica${assets?' / foto':''}</button>`):''}
+    const f=(s.F[p.id]||[]).slice(-5);
+    return `<div class="pc"><div class="head">${avatar(p)}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
+    ${info(p)?`<div class="small">${info(p)}</div>`:''}
+    <div class="row" style="justify-content:space-between"><div><div class="elo">${pres(p.id)}</div><span class="small mut">presenze</span></div><div class="dots" title="Ultime partite">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div></div>
     </div>`}).join(''):'<p class="mut">Nessun giocatore ancora.</p>';
+  renderGlist();
+}
+let gOpen=false;
+function renderGlist(){
+  const box=$('#glist');if(!box)return;
+  $('#g-toggle').textContent=gOpen?'Chiudi elenco giocatori':'Giocatori';
+  if(!gOpen||!admin){box.innerHTML='';return}
+  const list=P.slice().sort((a,b)=>pres(b.id)-pres(a.id)||nm(a).localeCompare(nm(b)));
+  box.innerHTML=list.map(p=>{
+    const ed=editing===p.id;
+    const head=`<button class="grow" data-pedit="${esc(p.id)}">${avatar(p)}<span><b>${esc(nm(p))}</b><span class="small mut">${info(p)||'scheda da completare'}${p.guest?' · ospite':''}</span></span><b class="gp">${pres(p.id)}</b></button>`;
+    if(!ed)return head;
+    const sel=ROLES.map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('');
+    return head+`<div class="gedit" data-pid="${esc(p.id)}"><div class="grid2">
+      <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
+      <label>Soprannome<input data-f="nick" value="${esc(p.nick||'')}"></label>
+      <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label>
+      <label>Età<input data-f="age" type="number" inputmode="numeric" value="${esc(p.age||'')}"></label>
+      <label>Altezza (cm)<input data-f="height" type="number" inputmode="numeric" value="${esc(p.height||'')}"></label>
+      <label>Peso (kg)<input data-f="weight" type="number" inputmode="numeric" value="${esc(p.weight||'')}"></label>
+      <label>Tipo<select data-f="guest"><option value=""${p.guest?'':' selected'}>Fisso</option><option value="1"${p.guest?' selected':''}>Ospite</option></select></label>
+      <label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label></div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button><button class="btn warn" data-pdel="${esc(p.id)}">Elimina</button></div></div>`}).join('');
 }
 let editing=null;
 
@@ -658,18 +696,20 @@ document.addEventListener('click',async e=>{
   }
   if(d.mdel){if(d.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi?';return}await del('matches/'+d.mdel);return}
   if(d.mreopen){const m=M.find(x=>x.id===d.mreopen);if(m){const others=M.filter(x=>x.status==='planned');if(others.length){toast('C\'è già una formazione in programma');return}await put('matches/'+m.id,{...m,status:'planned',updated:Date.now()});location.hash='';}return}
-  if(d.pedit){editing=d.pedit;renderPlayers();return}
-  if('pcancel' in d){editing=null;renderPlayers();return}
+  if(d.pedit){editing=editing===d.pedit?null:d.pedit;renderGlist();return}
+  if(t.id==='g-toggle'){gOpen=!gOpen;editing=null;renderGlist();return}
+  if('pcancel' in d){editing=null;renderGlist();return}
   if(d.psave){
-    const card=t.closest('.pc'),p=byId(d.psave);const g=f=>card.querySelector(`[data-f="${f}"]`).value;
+    const card=t.closest('.gedit'),p=byId(d.psave);const g=f=>card.querySelector(`[data-f="${f}"]`).value;
     if(!g('name').trim()){toast('Il nome è obbligatorio');return}
-    if(await put('players/'+p.id,{...p,name:g('name').trim(),nick:g('nick').trim(),level:+g('level'),guest:!!g('guest')})){editing=null;toast('Salvato')}return;
+    const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};
+    if(await put('players/'+p.id,o)){editing=null;toast('Scheda salvata');renderGlist()}return;
   }
   if(d.pdel){if(d.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi?';return}if(await del('players/'+d.pdel)){editing=null}return}
   if(t.id==='n-add'){
     const name=$('#n-name').value.trim();if(!name){toast('Scrivi il nome');return}
     const id=uid('p');
-    if(await put('players/'+id,{id,name,nick:$('#n-nick').value.trim(),level:+$('#n-lvl').value,guest:!!$('#n-guest').value})){$('#n-name').value='';$('#n-nick').value='';toast(name+' aggiunto')}
+    if(await put('players/'+id,{id,name,nick:$('#n-nick').value.trim(),level:1000,role:$('#n-role').value,guest:!!$('#n-guest').value})){$('#n-name').value='';$('#n-nick').value='';toast(name+' aggiunto')}
     return;
   }
   if(t.id==='s-save'){
@@ -702,6 +742,7 @@ async function load(){
   if(a.error||b.error){$('#status').textContent='Non riesco a leggere i dati. Riprova più tardi.';return}
   P=a.data.map(r=>({...r.data,id:r.id}));M=b.data.map(r=>({...r.data,id:r.id}));
   const cf=(c.data||[]).find(r=>r.id==='main');if(cf)C={...C,...cf.data};
+  if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}}
   $('#status').textContent='';render();
 }
 function setPinBtn(){const b=$('#pinbtn');b.textContent=admin?'Senatore ✓':'Senatori';b.classList.toggle('on',admin)}
@@ -724,7 +765,7 @@ document.addEventListener('click',async e=>{
     const {data,error}=await sb.rpc('check_pin',{p:v});
     if(error||!data){toast('PIN sbagliato');return}
     pin=v;admin=true;try{localStorage.setItem('cm_pin',v)}catch(_){}
-    $('#pindlg').hidden=true;toast('Benvenuto, senatore');render();return;
+    $('#pindlg').hidden=true;toast('Benvenuto, senatore');await load();return;
   }
 });
 $('#pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pin-ok').click()});
