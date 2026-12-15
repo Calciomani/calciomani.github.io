@@ -1,0 +1,9 @@
+{
+  "name": "Calciomani",
+  "short_name": "Calciomani",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1c7a3a",
+  "theme_color": "#1c7a3a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
