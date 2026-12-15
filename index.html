@@ -276,15 +276,6 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
       <p class="small mut">Le partite prima della data ufficiale sono di prova: servono a tarare il valore Elo ma non danno punti in classifica.</p>
       <button class="btn pri" id="s-save">Salva impostazioni</button>
     </div>
-    <div class="panel">
-      <h3>Cambia PIN dei senatori</h3>
-      <div class="grid2" style="margin-top:10px">
-        <label>Nuovo PIN<input id="k-new" type="password" inputmode="numeric" autocomplete="off"></label>
-        <label>Ripeti<input id="k-rep" type="password" inputmode="numeric" autocomplete="off"></label>
-      </div>
-      <p class="small mut">Chi ha il vecchio PIN dovrà inserire quello nuovo.</p>
-      <button class="btn" id="k-save">Cambia PIN</button>
-    </div>
   </div>
 </div>
 </section>
@@ -726,7 +717,7 @@ render();
 })();
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.id==='pinbtn'){if(admin){logout();toast('Sei uscito dalla modalità senatore');return}$('#pindlg').hidden=false;$('#pin-in').value='';$('#pin-in').focus();return}
+  if(t.id==='pinbtn'){if(admin){toast('Sei già entrato come senatore su questo telefono');return}$('#pindlg').hidden=false;$('#pin-in').value='';$('#pin-in').focus();return}
   if(t.id==='pin-x'){$('#pindlg').hidden=true;return}
   if(t.id==='pin-ok'){
     const v=$('#pin-in').value.trim();if(!v||!sb)return;
@@ -734,14 +725,6 @@ document.addEventListener('click',async e=>{
     if(error||!data){toast('PIN sbagliato');return}
     pin=v;admin=true;try{localStorage.setItem('cm_pin',v)}catch(_){}
     $('#pindlg').hidden=true;toast('Benvenuto, senatore');render();return;
-  }
-  if(t.id==='k-save'){
-    const a=$('#k-new').value.trim(),b=$('#k-rep').value.trim();
-    if(a.length<4){toast('Il PIN deve avere almeno 4 cifre');return}
-    if(a!==b){toast('I due PIN non coincidono');return}
-    const {error}=await sb.rpc('change_pin',{p_old:pin,p_new:a});
-    if(error){toast('Cambio PIN non riuscito');return}
-    pin=a;try{localStorage.setItem('cm_pin',a)}catch(_){}$('#k-new').value='';$('#k-rep').value='';toast('PIN cambiato');return;
   }
 });
 $('#pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pin-ok').click()});
