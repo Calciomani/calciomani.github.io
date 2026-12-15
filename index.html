@@ -34,7 +34,7 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
 .view{display:none}.view.on{display:block}
-body.guest nav.tabs,body.guest #pool,body.guest #classifica,body.guest #swaphint,body.guest #h-actions{display:none!important}
+body.guest nav.tabs,body.guest #pool,body.guest #cls,body.guest #swaphint,body.guest #h-actions{display:none!important}
 body.guest{padding-bottom:24px}
 .nof{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;text-align:center;width:80%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -156,6 +156,21 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   @keyframes pop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
   .rb{position:absolute;width:4%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #111;pointer-events:none;animation:roll 2.2s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes roll{from{right:20%;top:14%;transform:rotate(0)}to{right:60%;top:62%;transform:rotate(-720deg)}}
+  .strip{display:flex;justify-content:space-between;align-items:flex-end;background:#2b2f33;border-top:6px solid #9aa0a6;padding:6px 6px 4px;margin:0 0 4px;border-radius:0 0 10px 10px;position:relative;overflow:visible}
+  .strip::after{content:"";position:absolute;left:0;right:0;bottom:16px;border-top:2px dashed rgba(255,255,255,.45)}
+  .strip button{background:none;border:0;padding:0;position:relative;z-index:1;-webkit-tap-highlight-color:transparent;width:15%;display:grid;place-items:end center}
+  .strip svg{width:100%;height:auto;overflow:visible}
+  .strip .tree svg{max-width:54px}.strip .car svg{max-width:62px}
+  .strip .sway{animation:sway .9s ease-in-out 2;transform-origin:50% 100%}
+  @keyframes sway{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+  .strip .drive{animation:drive 2.4s ease-in-out}
+  @keyframes drive{40%{transform:translateX(400%)}41%{transform:translateX(-400%)}100%{transform:translateX(0)}}
+  .strip .flash .hl{animation:hl .25s 4 alternate}
+  @keyframes hl{to{fill:#fff6a8}}
+  .leaf{position:absolute;width:7px;height:5px;border-radius:50% 0;background:#3f9a4a;pointer-events:none;animation:fall 1.4s ease-in forwards}
+  @keyframes fall{to{transform:translate(var(--dx),60px) rotate(300deg);opacity:0}}
+  .bub2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#111;font:700 13px "Barlow Condensed",sans-serif;padding:2px 7px;border-radius:8px;white-space:nowrap;animation:pop 1.4s ease forwards;pointer-events:none;z-index:9}
+  .strip button:has(.bub2){z-index:8}
   .ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);opacity:.92}
   .forms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .forms button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:13px}
@@ -168,6 +183,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
     <p class="fs" id="l-forse"></p><p class="fs" id="l-ass"></p>
   </div>
   <div class="fld" id="fld"></div>
+  <div class="strip" id="strip"><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 60"><rect x="22" y="38" width="6" height="20" fill="#6b4a2e"/><circle cx="25" cy="24" r="16" fill="#2f7d3b"/><circle cx="15" cy="32" r="11" fill="#2a6e34"/><circle cx="35" cy="31" r="11" fill="#358a42"/></svg></button><button class="car" aria-label="Macchina"><svg viewBox="0 0 64 34"><path d="M6 22 Q8 12 18 11 L26 4 H44 L52 12 Q60 13 60 22 V26 H6Z" fill="#d5392c" stroke="#111" stroke-width="2"/><path d="M28 7 H42 L48 12 H23Z" fill="#cfe3f2"/><rect class="hl" x="56" y="17" width="5" height="4" fill="#ddd"/><circle cx="18" cy="27" r="6" fill="#222"/><circle cx="48" cy="27" r="6" fill="#222"/><circle cx="18" cy="27" r="2.5" fill="#999"/><circle cx="48" cy="27" r="2.5" fill="#999"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 60"><rect x="22" y="38" width="6" height="20" fill="#6b4a2e"/><circle cx="25" cy="24" r="16" fill="#2f7d3b"/><circle cx="15" cy="32" r="11" fill="#2a6e34"/><circle cx="35" cy="31" r="11" fill="#358a42"/></svg></button><button class="car" aria-label="Macchina"><svg viewBox="0 0 64 34"><path d="M6 22 Q8 12 18 11 L26 4 H44 L52 12 Q60 13 60 22 V26 H6Z" fill="#1e88e5" stroke="#111" stroke-width="2"/><path d="M28 7 H42 L48 12 H23Z" fill="#cfe3f2"/><rect class="hl" x="56" y="17" width="5" height="4" fill="#ddd"/><circle cx="18" cy="27" r="6" fill="#222"/><circle cx="48" cy="27" r="6" fill="#222"/><circle cx="18" cy="27" r="2.5" fill="#999"/><circle cx="48" cy="27" r="2.5" fill="#999"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 60"><rect x="22" y="38" width="6" height="20" fill="#6b4a2e"/><circle cx="25" cy="24" r="16" fill="#2f7d3b"/><circle cx="15" cy="32" r="11" fill="#2a6e34"/><circle cx="35" cy="31" r="11" fill="#358a42"/></svg></button><button class="car" aria-label="Macchina"><svg viewBox="0 0 64 34"><path d="M6 22 Q8 12 18 11 L26 4 H44 L52 12 Q60 13 60 22 V26 H6Z" fill="#e6c23a" stroke="#111" stroke-width="2"/><path d="M28 7 H42 L48 12 H23Z" fill="#cfe3f2"/><rect class="hl" x="56" y="17" width="5" height="4" fill="#ddd"/><circle cx="18" cy="27" r="6" fill="#222"/><circle cx="48" cy="27" r="6" fill="#222"/><circle cx="18" cy="27" r="2.5" fill="#999"/><circle cx="48" cy="27" r="2.5" fill="#999"/></svg></button></div>
   <p class="hint" id="swaphint" hidden>Trascina i nomi dalla lista sul campo. Puoi spostarli tra i posti o rimetterli nella lista.</p>
   <div class="forms" id="forms"></div>
   <div class="actions" id="h-actions"></div>
@@ -230,13 +246,6 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .band{background:var(--acc);color:#111;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
 </style>
-<section class="panel" id="classifica">
-  <div class="row" style="justify-content:space-between"><h2 id="c-title">Classifica</h2><span class="small mut" id="c-sub"></span></div>
-  <div id="c-band"></div>
-  <div id="c-table"></div>
-  <div id="c-occ"></div>
-  <p class="small mut">Vittoria 3 punti, pareggio 2, sconfitta 1, assente 0. Per entrare in classifica serve una quota minima di presenze.</p>
-</section>
 </div>
 </section>
 
@@ -268,8 +277,8 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 </div>
 </section>
 
-<!-- PARTITE -->
-<section id="v-partite" class="view">
+<!-- CLASSIFICA E PARTITE -->
+<section id="v-classifica" class="view">
 <style>
 .mc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .mc .sc{font:700 34px "Barlow Condensed",sans-serif;display:flex;gap:12px;align-items:center}
@@ -278,7 +287,15 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .mc p{margin:4px 0;font-size:14px}
 </style>
 <div class="wrap">
-  <h2 style="margin-top:20px">Partite</h2>
+  <div style="height:14px"></div>
+<section class="panel" id="cls">
+  <div class="row" style="justify-content:space-between"><h2 id="c-title">Classifica</h2><span class="small mut" id="c-sub"></span></div>
+  <div id="c-band"></div>
+  <div id="c-table"></div>
+  <div id="c-occ"></div>
+  <p class="small mut">Vittoria 3 punti, pareggio 2, sconfitta 1, assente 0. Per entrare in classifica serve una quota minima di presenze.</p>
+</section>
+  <h2 style="margin-top:20px">Partite giocate</h2>
   <div id="mlist"></div>
 </div>
 </section>
@@ -287,18 +304,8 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 <section id="v-gestione" class="view">
 <div class="wrap">
   <h2 style="margin-top:20px">Gestione</h2>
-  <p class="mut" id="g-no" hidden>Per aggiungere giocatori e cambiare le impostazioni entra come senatore con il PIN del gruppo (pulsante in alto).</p>
+  <p class="mut" id="g-no" hidden>Per cambiare le impostazioni entra come senatore con il PIN del gruppo (pulsante in alto).</p>
   <div class="adm" id="g-yes" hidden>
-    <div class="panel">
-      <h3>Nuovo giocatore</h3>
-      <div class="grid2" style="margin-top:10px">
-        <label>Nome<input id="n-name"></label>
-        <label>Soprannome<input id="n-nick"></label>
-        <label>Ruolo<select id="n-role"><option value=""></option><option>Portiere</option><option>Difensore</option><option>Ala</option><option>Centrocampista</option><option>Attaccante</option><option>Jolly</option></select></label>
-        <label>Tipo<select id="n-guest"><option value="">Fisso</option><option value="1">Ospite</option></select></label>
-      </div>
-      <button class="btn pri" id="n-add" style="margin-top:12px">Aggiungi</button>
-    </div>
     <div class="panel">
       <h3>Impostazioni</h3>
       <div class="grid2" style="margin-top:10px">
@@ -323,7 +330,7 @@ nav.tabs a.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--pitch)}
 #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
 #toast:empty{display:none}
 </style>
-<nav class="tabs"><a href="#" data-v="home" class="on">Home</a><a href="#giocatori" data-v="giocatori">Giocatori</a><a href="#partite" data-v="partite">Partite</a><a href="#gestione" data-v="gestione">Gestione</a></nav>
+<nav class="tabs"><a href="#" data-v="home" class="on">Home</a><a href="#classifica" data-v="classifica">Classifica</a><a href="#giocatori" data-v="giocatori">Giocatori</a><a href="#gestione" data-v="gestione">Gestione</a></nav>
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -510,7 +517,7 @@ function card(p,s){
       <label>Peso (kg)<input data-f="weight" type="number" inputmode="numeric" value="${esc(p.weight||'')}"></label>
       <label>Tipo<select data-f="guest"><option value=""${p.guest?'':' selected'}>Fisso</option><option value="1"${p.guest?' selected':''}>Ospite</option></select></label>
       <label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label></div>
-      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button><button class="btn warn" data-pdel="${esc(p.id)}">Elimina</button></div></div>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
   </div>`;
 }
 function renderPlayers(){
@@ -576,7 +583,7 @@ function render(){
 /* ---------- routing ---------- */
 function route(){
   const v=(location.hash||'').slice(1)||'home';
-  const ok=['home','giocatori','partite','gestione'].includes(v)?v:'home';
+  const ok=['home','classifica','giocatori','gestione'].includes(v)?v:'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
   window.scrollTo(0,0);
@@ -694,6 +701,21 @@ async function endDrag(e){
 }
 document.addEventListener('pointerup',endDrag);
 document.addEventListener('pointercancel',()=>{if(drag){drag.g.remove();drag=null}});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#strip button');if(!b)return;
+  const svg=b.querySelector('svg');
+  if(b.classList.contains('tree')){
+    if(Math.random()<.5){svg.classList.remove('sway');void svg.offsetWidth;svg.classList.add('sway')}
+    for(let i=0;i<7;i++){const l=document.createElement('span');l.className='leaf';l.style.left=(30+Math.random()*40)+'%';l.style.top=(10+Math.random()*30)+'%';l.style.setProperty('--dx',(Math.random()*40-20)+'px');l.style.animationDelay=(i*.08)+'s';b.appendChild(l);setTimeout(()=>l.remove(),1800)}
+    if(Math.random()<.3){const t=document.createElement('span');t.className='bub2';t.textContent=['Cip cip!','Frrr!','Cra!'][Math.floor(Math.random()*3)];b.appendChild(t);setTimeout(()=>t.remove(),1500)}
+  }else{
+    const r=Math.random();
+    if(r<.4){const t=document.createElement('span');t.className='bub2';t.textContent=['Bip bip!','Pèèè!','Chi ha parcheggiato qui?','Spostate la macchina!'][Math.floor(Math.random()*4)];b.appendChild(t);setTimeout(()=>t.remove(),1500)}
+    else if(r<.7){svg.classList.remove('flash');void svg.offsetWidth;svg.classList.add('flash')}
+    else{svg.classList.remove('drive');void svg.offsetWidth;svg.classList.add('drive')}
+  }
+});
 /* ---------- Baffo ---------- */
 function baffo(){
   const f=$('#fld');const r=Math.random();
@@ -751,13 +773,6 @@ document.addEventListener('click',async e=>{
     if(!g('name').trim()){toast('Il nome è obbligatorio');return}
     const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};
     if(await put('players/'+p.id,o)){editing=null;toast('Scheda salvata');renderGlist()}return;
-  }
-  if(d.pdel){if(d.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi?';return}if(await del('players/'+d.pdel)){editing=null}return}
-  if(t.id==='n-add'){
-    const name=$('#n-name').value.trim();if(!name){toast('Scrivi il nome');return}
-    const id=uid('p');
-    if(await put('players/'+id,{id,name,nick:$('#n-nick').value.trim(),level:1000,role:$('#n-role').value,guest:!!$('#n-guest').value})){$('#n-name').value='';$('#n-nick').value='';toast(name+' aggiunto')}
-    return;
   }
   if(t.id==='s-save'){
     const o={...C,campo:$('#s-campo').value.trim(),ora:$('#s-ora').value.trim(),officialFrom:$('#s-from').value||C.officialFrom,minPct:+$('#s-min').value||0,k:+$('#s-k').value||32};
