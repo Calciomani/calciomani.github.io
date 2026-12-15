@@ -34,6 +34,9 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
 .view{display:none}.view.on{display:block}
+body.guest nav.tabs,body.guest #pool,body.guest #classifica,body.guest #swaphint,body.guest #h-actions{display:none!important}
+body.guest{padding-bottom:24px}
+.nof{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;text-align:center;width:80%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -227,7 +230,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .band{background:var(--acc);color:#111;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
 </style>
-<section class="panel">
+<section class="panel" id="classifica">
   <div class="row" style="justify-content:space-between"><h2 id="c-title">Classifica</h2><span class="small mut" id="c-sub"></span></div>
   <div id="c-band"></div>
   <div id="c-table"></div>
@@ -467,7 +470,7 @@ function renderHero(){
   {const sc=scene(w,d);if(sc!==null){$('#scene').outerHTML=sc.replace('id="scene-in"','id="scene"')}const cap=$('#scene .cap');if(cap)cap.textContent='Via Prasca, Quarto'}
   const form=(m&&m.form)||DEF_FORM;
   const A=slots(m,'A'),B=slots(m,'B'),pa=slotPos(form,'A'),pb=slotPos(form,'B');
-  $('#fld').innerHTML=FIELD_SVG+A.map((id,i)=>slotHtml(id,'A',i,pa[i][0],pa[i][1])).join('')+B.map((id,i)=>slotHtml(id,'B',i,pb[i][0],pb[i][1])).join('')+'<span class="tl a">Bianchi</span><span class="tl b">Scuri</span><button id="baffo" aria-label="Baffo il custode"></button>';
+  $('#fld').innerHTML=FIELD_SVG+A.map((id,i)=>slotHtml(id,'A',i,pa[i][0],pa[i][1])).join('')+B.map((id,i)=>slotHtml(id,'B',i,pb[i][0],pb[i][1])).join('')+'<span class="tl a">Bianchi</span><span class="tl b">Scuri</span><button id="baffo" aria-label="Baffo il custode"></button>'+(!admin&&!(A.some(Boolean)||B.some(Boolean))?'<div class="nof">Formazione non ancora pronta</div>':'');
   $('#swaphint').hidden=!(admin&&m);
   $('#forms').innerHTML=admin&&m?FORMS.map(f=>`<button data-form="${f}" class="${f===form?'on':''}">${f}</button>`).join('')+'<button id="p-make">Proponi squadre</button><button id="p-clear">Svuota campo</button>':'';
   const has=m&&(A.some(Boolean)||B.some(Boolean));
@@ -789,7 +792,8 @@ async function load(){
   if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}}
   $('#status').textContent='';render();
 }
-function setPinBtn(){const b=$('#pinbtn');b.textContent=admin?'Senatore ✓':'Senatori';b.classList.toggle('on',admin)}
+function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&location.hash!=='#')location.hash=''}
+function setPinBtn(){setGuest();const b=$('#pinbtn');b.textContent=admin?'Senatore ✓':'Senatori';b.classList.toggle('on',admin)}
 const _render=render;render=function(){setPinBtn();_render()};
 render();
 (async()=>{
