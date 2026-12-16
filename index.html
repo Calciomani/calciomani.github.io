@@ -705,7 +705,7 @@ function card(p,s,lite){
       <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
     ${ed&&!lite?`<div class="gedit"><div class="grid2">
       <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
-      <label>Soprannome / mestiere<input data-f="nick" value="${esc(p.nick||'')}" placeholder="es. Panettiere"></label>
+      <label>Soprannome / mestiere<input data-f="nick" value="${esc(p.nick||'')}" placeholder="es. Il Bomber"></label>
       <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label>
       <label>Età<input data-f="age" type="number" inputmode="numeric" value="${esc(p.age||'')}"></label>
       <label>Altezza (cm)<input data-f="height" type="number" inputmode="numeric" value="${esc(p.height||'')}"></label>
