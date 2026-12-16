@@ -48,7 +48,17 @@ body.guest nav.tabs{grid-template-columns:repeat(2,1fr)}
 header.top{background:var(--pitch);color:#fff;border-bottom:4px solid #111}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:10px}
 header.top h1{font:400 38px/1 "Luckiest Guy",Bangers,sans-serif;letter-spacing:1px;color:#fff;text-shadow:3px 3px 0 #111;display:flex;align-items:center;white-space:nowrap}
-header.top h1 b{color:var(--acc);font-weight:400}
+header.top h1{position:relative}
+header.top .wrap{position:relative}
+.ver{position:absolute;top:2px;right:16px;font:600 10px/1 Fredoka,sans-serif;color:#fff;opacity:.75;letter-spacing:.3px;pointer-events:none}
+header.top h1 .lt{transition:opacity .35s,transform .35s;display:inline-block}
+header.top h1 .lt.yel{color:var(--acc)}
+header.top h1.egg .lt{opacity:0;transform:translateY(-8px)}
+header.top h1 .goaln{width:24px;height:31px;margin:0 2px 1px;overflow:visible}
+header.top h1 .goaln.shake{animation:gshake .5s ease 2}
+@keyframes gshake{25%{transform:scaleX(1.15) translateX(2px)}75%{transform:scaleX(.95)}}
+.kicker{position:absolute;left:0;bottom:-4px;width:32px;height:45px;pointer-events:none;z-index:2}
+.golmsg{position:absolute;right:-6px;top:-18px;font:400 24px Bangers,sans-serif;color:var(--acc);text-shadow:2px 2px 0 #111;letter-spacing:1px;animation:pop 1.6s ease forwards;pointer-events:none;z-index:3}
 header.top h1 .ball{width:34px;height:34px;margin:0 1px -3px;filter:drop-shadow(2px 2px 0 #111);transform:rotate(-12deg);cursor:pointer}
 header.top h1 .ball.spin{animation:bspin .9s ease-out}
 @keyframes bspin{40%{transform:translateY(-14px) rotate(200deg)}100%{transform:rotate(348deg)}}
@@ -64,7 +74,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .dlg>div{background:var(--card);border-radius:16px;padding:20px;width:min(100%,360px);display:grid;gap:12px}
 #pin-in{font:700 28px "Barlow Condensed",sans-serif;text-align:center;letter-spacing:6px}
 </style>
-<header class="top"><div class="wrap"><h1 aria-label="Calciomani">Calci<svg class="ball" id="logoball" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="bc"><circle cx="20" cy="20" r="17.5"/></clipPath><radialGradient id="bg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dde0"/></radialGradient></defs><circle cx="20" cy="20" r="17.5" fill="url(#bg2)"/><g clip-path="url(#bc)"><polygon points="20.00,14.00 25.71,18.15 23.53,24.85 16.47,24.85 14.29,18.15" fill="#111"/><polygon points="26.64,10.86 24.83,5.27 29.58,1.81 34.34,5.27 32.52,10.86" fill="#111"/><polygon points="30.75,23.49 35.50,20.04 40.26,23.49 38.44,29.08 32.56,29.08" fill="#111"/><polygon points="20.00,31.30 24.76,34.75 22.94,40.35 17.06,40.35 15.24,34.75" fill="#111"/><polygon points="9.25,23.49 7.44,29.08 1.56,29.08 -0.26,23.49 4.50,20.04" fill="#111"/><polygon points="13.36,10.86 7.48,10.86 5.66,5.27 10.42,1.81 15.17,5.27" fill="#111"/><path d="M20.00 14.00L20.00 10.00 M20.00 10.00L13.36 10.86 M20.00 10.00L26.64 10.86 M29.58 1.81L29.32 2.31 M34.34 5.27L33.95 5.67 M25.71 18.15L29.51 16.91 M29.51 16.91L26.64 10.86 M29.51 16.91L30.75 23.49 M38.44 29.08L37.94 28.84 M40.26 23.49L39.71 23.40 M23.53 24.85L25.88 28.09 M25.88 28.09L30.75 23.49 M25.88 28.09L20.00 31.30 M22.94 40.35L22.86 39.79 M17.06 40.35L17.14 39.79 M16.47 24.85L14.12 28.09 M14.12 28.09L20.00 31.30 M14.12 28.09L9.25 23.49 M1.56 29.08L2.06 28.84 M-0.26 23.49L0.29 23.40 M14.29 18.15L10.49 16.91 M10.49 16.91L9.25 23.49 M10.49 16.91L13.36 10.86 M10.42 1.81L10.68 2.31 M5.66 5.27L6.05 5.67" stroke="#111" stroke-width="1.1" fill="none" stroke-linecap="round"/></g><circle cx="20" cy="20" r="17.5" fill="none" stroke="#111" stroke-width="1.8"/></svg><b>mani</b></h1><button id="pinbtn">Senatori</button></div></header>
+<header class="top"><div class="wrap"><span class="ver" id="ver"></span><h1 aria-label="Calciomani"><span class="lt yel">CALCI</span><svg class="ball" id="logoball" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="bc"><circle cx="20" cy="20" r="17.5"/></clipPath><radialGradient id="bg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dde0"/></radialGradient></defs><circle cx="20" cy="20" r="17.5" fill="url(#bg2)"/><g clip-path="url(#bc)"><polygon points="20.00,14.00 25.71,18.15 23.53,24.85 16.47,24.85 14.29,18.15" fill="#111"/><polygon points="26.64,10.86 24.83,5.27 29.58,1.81 34.34,5.27 32.52,10.86" fill="#111"/><polygon points="30.75,23.49 35.50,20.04 40.26,23.49 38.44,29.08 32.56,29.08" fill="#111"/><polygon points="20.00,31.30 24.76,34.75 22.94,40.35 17.06,40.35 15.24,34.75" fill="#111"/><polygon points="9.25,23.49 7.44,29.08 1.56,29.08 -0.26,23.49 4.50,20.04" fill="#111"/><polygon points="13.36,10.86 7.48,10.86 5.66,5.27 10.42,1.81 15.17,5.27" fill="#111"/><path d="M20.00 14.00L20.00 10.00 M20.00 10.00L13.36 10.86 M20.00 10.00L26.64 10.86 M29.58 1.81L29.32 2.31 M34.34 5.27L33.95 5.67 M25.71 18.15L29.51 16.91 M29.51 16.91L26.64 10.86 M29.51 16.91L30.75 23.49 M38.44 29.08L37.94 28.84 M40.26 23.49L39.71 23.40 M23.53 24.85L25.88 28.09 M25.88 28.09L30.75 23.49 M25.88 28.09L20.00 31.30 M22.94 40.35L22.86 39.79 M17.06 40.35L17.14 39.79 M16.47 24.85L14.12 28.09 M14.12 28.09L20.00 31.30 M14.12 28.09L9.25 23.49 M1.56 29.08L2.06 28.84 M-0.26 23.49L0.29 23.40 M14.29 18.15L10.49 16.91 M10.49 16.91L9.25 23.49 M10.49 16.91L13.36 10.86 M10.42 1.81L10.68 2.31 M5.66 5.27L6.05 5.67" stroke="#111" stroke-width="1.1" fill="none" stroke-linecap="round"/></g><circle cx="20" cy="20" r="17.5" fill="none" stroke="#111" stroke-width="1.8"/></svg><span class="lt">MA</span><svg class="goaln" id="logon" viewBox="0 0 30 40" aria-hidden="true"><defs><pattern id="gnet" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><path d="M0 0H3.4M0 0V3.4" stroke="#fff" stroke-width=".6" opacity=".9"/></pattern></defs><polygon points="5,4 25,15 25,37 5,37" fill="#0b3d1b" opacity=".55"/><polygon points="5,4 25,15 25,37 5,37" fill="url(#gnet)"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#111" stroke-width="6.5" stroke-linecap="square" fill="none" transform="translate(3 3)"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#fff" stroke-width="6.5" stroke-linecap="square" fill="none"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#cfd3d6" stroke-width="1.5" stroke-linecap="square" fill="none" transform="translate(1.6 0)" opacity=".8"/><path d="M1 38.5 H29" stroke="#fff" stroke-width="1.4" opacity=".8"/></svg><span class="lt">I</span></h1><button id="pinbtn">Senatori</button></div></header>
 <style>
 .infob{background:#1e88e5;color:#fff;padding:10px 0 12px;border-bottom:4px solid #111}
 .infob .when{font:400 32px/1.05 Bangers,sans-serif;letter-spacing:1px;text-shadow:2px 2px 0 #0d4f8f}
@@ -259,7 +269,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .forms button.on{background:#fff;color:#111}
   </style>
   <div class="pool" id="pool" data-drop="pool">
-    <div class="top"><div><h2>Chi c'è in campo?</h2><span class="small mut" id="l-sub"></span></div><div style="text-align:end"><span class="cnt" id="l-cnt">0/14</span><div class="small mut">presenti</div></div></div>
+    <div class="top"><div><h2>Chi c'è al campo?</h2><span class="small mut" id="l-sub"></span></div><div style="text-align:end"><span class="cnt" id="l-cnt">0/14</span><div class="small mut">presenti</div></div></div>
     <div id="l-rule"></div>
     <div class="pchips" id="l-chips"></div>
     <button class="btn" id="l-reset" hidden style="margin-top:10px;min-height:38px;background:#fff;color:#d5392c;border-color:#d5392c">Annulla lista</button>
@@ -284,7 +294,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 </style>
 <div class="panel adm" id="prep" hidden>
   <h3>Prepara la partita</h3>
-  <p class="small mut">Incolla qui l'ultima "Lista presenze" copiata dal gruppo WhatsApp. Giorno, ora e campo li legge dalla lista (se il giorno non c'è scritto, mette il prossimo giovedì). I nomi nuovi vengono aggiunti da soli come ospiti.</p>
+  <p class="small mut">Incolla qui l'ultima lista presenze completa dal gruppo WhatsApp.</p>
   <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="5" placeholder="Incolla qui la lista"></textarea></label>
   <p class="small" id="p-count" style="margin:8px 0"></p>
   <div class="row"><button class="btn pri" id="p-pres">Salva presenze</button></div>
@@ -668,7 +678,7 @@ function renderPlayers(){
   const rest=admin?P.filter(p=>!(pres(p.id)>=minP&&pres(p.id)>0)).sort(by):[];
   $('#pnote').textContent=tot?`Ci sono i giocatori con almeno ${minP} presenze su ${tot} partite (${+C.minPct||0}%).`:'';
   $('#plist').innerHTML=list.length?list.map(p=>card(p,s)).join(''):'<p class="mut">Nessun giocatore ancora.</p>';
-  $('#psub').innerHTML=rest.length?`<h3 class="sub">Esterni e occasionali</h3><p class="small mut">Chi non ha ancora abbastanza presenze. Bastano nome, ruolo e se possibile una foto, per riconoscerli quando tornano. Visibili solo ai senatori.</p><div class="pgrid">${rest.map(p=>card(p,s,1)).join('')}</div>`:'';
+  $('#psub').innerHTML=rest.length?`<h3 class="sub">Esterni e occasionali</h3><p class="small mut">Sono giocatori che non hanno ancora abbastanza presenze per entrare in classifica (è richiesto il ${+C.minPct||30}% delle presenze).</p><div class="pgrid">${rest.map(p=>card(p,s,1)).join('')}</div>`:'';
 }
 function renderGlist(){renderPlayers()}
 let editing=null;
@@ -713,14 +723,15 @@ function renderSettings(){
   const tot=hist+s.nAll;
   const S=k=>`<div class="panel"><h3>${k}</h3>`;
   $('#g-info').innerHTML=`
-  ${S('1. Organizzazione della partita')}<p>La partita si gioca normalmente il giovedì sera. I dati di ogni partita (giorno, ora, campo e giocatori) vengono presi dalla "Lista presenze" pubblicata nel gruppo WhatsApp: un senatore la incolla nella sezione Home e l'app li ricava automaticamente. Se la lista non indica il giorno, viene considerato il giovedì successivo.</p><p>Servono 14 giocatori. Dal martedì pomeriggio si possono chiamare giocatori esterni; se il mercoledì sera non si raggiungono i 14 giocatori, la prenotazione del campo viene disdetta.</p><p>Le previsioni meteo vengono mostrate solo quando la lista è stata caricata e si riferiscono al giorno, all'ora e al campo della partita. Al salvataggio del risultato i dati meteo vengono registrati automaticamente; l'unico dato che si può correggere a mano è se ha piovuto o meno.</p></div>
+  ${S('1. Organizzazione della partita')}<p>La partita si gioca normalmente il giovedì sera. I dati di ogni partita (giorno, ora, campo e giocatori) vengono presi dalla "Lista presenze" pubblicata nel gruppo WhatsApp: un senatore la incolla nella sezione Home e l'app li ricava automaticamente. Se la lista non indica il giorno, viene considerato il giovedì successivo.</p><p>Le previsioni meteo vengono mostrate solo quando la lista è stata caricata e si riferiscono al giorno, all'ora e al campo della partita. Al salvataggio del risultato i dati meteo vengono registrati automaticamente; l'unico dato che si può correggere a mano è se ha piovuto o meno.</p></div>
   ${S('2. Presenze')}<p>Le presenze vengono conteggiate da settembre 2026. Le prime ${hist} partite sono state ricostruite dalle liste WhatsApp; le successive si aggiungono automaticamente a ogni risultato salvato. Ad oggi le partite registrate sono ${tot}.</p><p>Chi compare in formazione ottiene la presenza anche se si infortuna o esce prima della fine.</p><p>Nella sezione Giocatori sono elencati con scheda completa i giocatori che hanno almeno il ${pc}% delle presenze. Gli altri compaiono tra gli esterni e occasionali, con una scheda ridotta (nome, ruolo e foto).</p></div>
   ${S('3. Punteggio')}<p>Per ogni partita giocata ogni giocatore riceve:</p><p><b>Vittoria 3 punti · Pareggio 2 punti · Sconfitta 1 punto · Assenza 0 punti</b></p><p>Il punto assegnato per la sconfitta premia la partecipazione: poiché le squadre cambiano ogni settimana, sul lungo periodo ottiene più punti chi gioca con maggiore continuità e contribuisce più spesso alla vittoria della propria squadra.</p></div>
   ${S('4. Classifica e stagioni')}<p>La classifica è ordinata per punti totali. In caso di parità prevale chi ha giocato più partite e, successivamente, chi ha il valore Elo più alto.</p><p>Fino al ${esc(from)} è in corso un periodo di prova, utile a calibrare i valori: le partite confluiscono in una classifica di prova. Da quella data parte la classifica ufficiale della stagione 2026/27.</p><p>Dalla stagione successiva il campionato va dall'ultimo giovedì di settembre al primo giovedì di luglio e il cambio di stagione avviene automaticamente. Le partite giocate fuori da questo periodo sono considerate amichevoli: non assegnano punti in classifica ma contano per presenze e valore Elo. A ogni nuova stagione i punti ripartono da zero; presenze e valore Elo vengono mantenuti.</p><p>Per entrare nella classifica principale occorre aver giocato almeno il ${pc}% delle partite ufficiali della stagione; gli altri giocatori compaiono nella sezione "Occasionali".</p></div>
   ${S('5. Valore Elo')}<p>Il valore Elo è un indice di forza individuale. Il sistema è stato ideato negli anni '60 dal fisico Arpad Elo per gli scacchi ed è tuttora utilizzato per la classifica mondiale della FIDE e in molti altri sport.</p><p><b>Principio.</b> Prima di ogni partita il confronto tra i valori indica quale squadra è favorita. Dopo la partita il risultato viene confrontato con questa previsione: chi ottiene più del previsto guadagna punti Elo, chi ottiene meno ne perde. Battere un avversario più forte fa guadagnare molto; battere un avversario più debole fa guadagnare poco.</p><p><b>Applicazione alle partite a squadre.</b> Per ogni squadra si calcola la media dei valori dei suoi giocatori. Dopo la partita ogni giocatore riceve la stessa variazione della propria squadra, con queste regole:</p><ul style="margin:6px 0 8px;padding-left:18px;line-height:1.5"><li>la variazione massima per partita è di 32 punti, raddoppiata nelle prime 5 partite di ciascun giocatore per calibrare rapidamente i nuovi;</li><li>vittorie con 2-3 gol di scarto valgono 1,25 volte, con 4 o più gol di scarto 1,5 volte;</li><li>in caso di inferiorità numerica, la squadra con meno giocatori non perde valore e chi la batte guadagna la metà.</li></ul><p><b>Valori di partenza.</b> I valori iniziali sono stati stimati prima dell'avvio del sistema sulla base dello storico delle partite del gruppo, su una scala da 800 a 1200 punti (1000 è il valore medio). Da quel momento vengono aggiornati esclusivamente in base ai risultati: dopo una decina di partite dipendono quasi interamente dalle partite giocate.</p><p><b>Utilizzo.</b> Il valore Elo serve a proporre squadre equilibrate e come ultimo criterio di spareggio in classifica. Non modifica i punti della classifica.</p></div>
   ${S('6. Campi e stagioni')}<p>La grafica del campo cambia automaticamente in base al campo indicato nella lista (il campo G. Mora ha una grafica dedicata) e in base al periodo dell'anno.</p></div>
   ${S('7. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
-  ${S('8. Contatti')}<p>Per domande, segnalazioni o richieste: <a href="mailto:calciomanigenova@gmail.com"><b>calciomanigenova@gmail.com</b></a></p></div>`;
+  ${S('8. Contatti')}<p>Per domande, segnalazioni o richieste: <a href="mailto:calciomanigenova@gmail.com"><b>calciomanigenova@gmail.com</b></a></p></div>
+  ${S('9. Versione')}<p>Versione ${APP_VER} del ${APP_DATE}.</p></div>`;
 }
 
 function render(){
@@ -956,6 +967,28 @@ function party(a,b){
 document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').hidden=true});
 /* ---------- Baffo ---------- */
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
+const APP_VER='1.0',APP_DATE='16/12/2026';
+document.getElementById('ver').textContent='v'+APP_VER;
+/* ---------- easter egg del logo ---------- */
+(function(){let taps=[],busy=false;const h=document.querySelector('header.top h1'),ball=document.getElementById('logoball'),goal=document.getElementById('logon');if(!h||!ball)return;
+  ball.addEventListener('click',()=>{if(busy)return;const now=Date.now();taps=taps.filter(x=>now-x<2500);taps.push(now);
+    if(taps.length<5){ball.classList.remove('spin');void ball.getBoundingClientRect();ball.classList.add('spin');return}
+    taps=[];busy=true;ball.classList.remove('spin');h.classList.add('egg');
+    const hr=h.getBoundingClientRect(),br=ball.getBoundingClientRect(),gr=goal.getBoundingClientRect();
+    const k=document.createElementNS('http://www.w3.org/2000/svg','svg');k.setAttribute('class','kicker');k.setAttribute('viewBox','0 0 34 48');
+    k.innerHTML='<ellipse cx="17" cy="45" rx="9" ry="1.6" fill="#000" opacity=".3"/><path d="M14 30 l-4 12 M20 30 l7 10" stroke="#f2c9a0" stroke-width="3.4" stroke-linecap="round"/><path d="M10.5 39 l-1 4 M26 38 l2.5 3" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M7 43.5 h5 M27.5 41.5 l3.5 1.5" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M11 24 h12 l1.5 8 h-15z" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M10 13 q7 -3 14 0 l1 12 h-16z" fill="#111" stroke="#000" stroke-width="1"/><text x="17" y="22.5" text-anchor="middle" font-size="7" font-weight="700" fill="#e6ff3a" font-family="Arial">10</text><path d="M10.5 14 l-5 7 M23.5 14 l5 -5" stroke="#111" stroke-width="3.6" stroke-linecap="round"/><path d="M5.5 21 l-1 1.5 M28.5 9 l1.5 -1" stroke="#f2c9a0" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="7" r="6" fill="#f2c9a0" stroke="#111" stroke-width="1.2"/><path d="M11 6 q1 -6 6 -5.5 q5 -.5 6 5.5 q-2 -2.5 -6 -2.5 q-4 0 -6 2.5z" fill="#3a2414"/><path d="M14 6.3 h2 M18.5 6.3 h2" stroke="#111" stroke-width="1.1" stroke-linecap="round"/><path d="M14.5 9.5 q3 2.4 6 -.8" stroke="#111" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M20.3 8.4 l.8 1.2" stroke="#111" stroke-width=".9"/>';
+    h.appendChild(k);const kx=br.left-hr.left-24;
+    k.animate([{transform:'translateX(-60px)'},{transform:`translateX(${kx}px)`}],{duration:700,easing:'ease-out',fill:'forwards'}).onfinish=()=>{
+      k.animate([{transform:`translateX(${kx}px) rotate(0)`},{transform:`translateX(${kx}px) rotate(-18deg)`},{transform:`translateX(${kx}px) rotate(0)`}],{duration:250,fill:'forwards'});
+      const dx=(gr.left+gr.width/2)-(br.left+br.width/2);
+      ball.animate([{transform:'translate(0,0) rotate(-12deg)'},{transform:`translate(${dx/2}px,-22px) rotate(360deg)`},{transform:`translate(${dx}px,0) scale(.8) rotate(720deg)`}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=()=>{
+        goal.classList.remove('shake');void goal.getBoundingClientRect();goal.classList.add('shake');
+        const g=document.createElement('span');g.className='golmsg';g.textContent='GOOOL!';h.appendChild(g);
+        setTimeout(()=>{g.remove();k.remove();ball.getAnimations().forEach(a=>a.cancel());h.classList.remove('egg');busy=false},1800);
+      };
+    };
+  });
+})();
 /* ---------- immagine della formazione ---------- */
 function formSvg(m,photos){
   const T=themeOf(m),S=seasonOf(m.date);
@@ -1156,7 +1189,6 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a,[data-pedit]');if(!t)return;
   const d=t.dataset;
   if(t.id==='h-copy'){const m=shown();const txt=waText(m);try{await navigator.clipboard.writeText(txt);toast('Copiato: incollalo nel gruppo')}catch(_){const b=$('#copybox');b.hidden=false;b.value=txt;b.select();toast('Seleziona e copia il testo')}return}
-  if(t.closest&&t.closest('#logoball')){const b=$('#logoball');b.classList.remove('spin');void b.getBoundingClientRect();b.classList.add('spin');return}
   if(t.closest&&t.closest('.chl')){const c=t.closest('.chl'),fx=pick(['jmp','spn','spl','toss']);['jmp','spn','spl','toss'].forEach(x=>c.classList.remove(x));void c.offsetWidth;c.classList.add(fx);
     c.querySelectorAll('.bub2').forEach(x=>x.remove());{const pm=planned(),ids=pm?[...(pm.teamA||[]),...(pm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Piantala!','Sono qui solo per il Baffo!','Alex, smettila!',who+', smettila!','Giù le mani!','Ehi, non si tocca!','Adesso chiamo il Baffo!','Pensa a giocare, tu!','Guarda che sei sposato!','Hai una moglie a casa!','Lo dico al Baffo!','Lo dico a tua moglie!','Forza Bianchi!','Vai Scuri!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
   if(t.id==='baffo'){characterTap();return}
