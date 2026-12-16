@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ol:light-dark(#111,#000);color-scheme:light dark;--bg:light-dark(#f2f5ee,#0b110d);--ink:light-dark(#0f1a12,#e8eee8);--mut:light-dark(#566358,#9aa99e);--card:light-dark(#fff,#141d17);--line:light-dark(#dae1d6,#25312a);--pitch:#1c7a3a;--pitch2:#1a6f35;--acc:#e6ff3a;--red:#d5392c}
+:root{--ol:#111;--bg:#f2f5ee;--ink:#0f1a12;--mut:#566358;--card:#fff;--line:#dae1d6;--pitch:#1c7a3a;--pitch2:#1a6f35;--acc:#e6ff3a;--red:#d5392c}
+@supports (color:light-dark(#000,#fff)){:root{--ol:light-dark(#111,#000);color-scheme:light dark;--bg:light-dark(#f2f5ee,#0b110d);--ink:light-dark(#0f1a12,#e8eee8);--mut:light-dark(#566358,#9aa99e);--card:light-dark(#fff,#141d17);--line:light-dark(#dae1d6,#25312a);--pitch:#1c7a3a;--pitch2:#1a6f35;--acc:#e6ff3a;--red:#d5392c}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -143,6 +144,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .pchip .av{width:32px;height:32px;font-size:13px;border-width:2px;border-color:#fff;background:#145c2b;color:#fff}
   .pchip.new{border-style:dashed;border-color:#e6ff3a}
   .rule{border-radius:10px;padding:8px 10px;margin:8px 0 0;font-size:14px}
+  .rule.ok{background:#e3f4e7}.rule.warn{background:#fff3cd}.rule.bad{background:#fde2df}
   .rule.ok{background:light-dark(#e3f4e7,#173222)}.rule.warn{background:light-dark(#fff3cd,#3a3214)}.rule.bad{background:light-dark(#fde2df,#3d1c19)}
   .fs{font-size:14px;margin:6px 0 0}
   .fld{position:relative;width:100%;aspect-ratio:400/320;margin:4px 0 0}
@@ -320,9 +322,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
     <div class="bt"><span class="tn b">SCURI</span><div class="flip" id="fb">0</div><div class="pm"><button data-sc="b" data-dv="-1" aria-label="Meno gol Scuri">−</button><button data-sc="b" data-dv="1" aria-label="Più gol Scuri">+</button></div></div>
   </div>
   <div class="rainq"><span class="small mut">Ha piovuto?</span><button data-rain="0">No</button><button data-rain="1">Sì</button><span class="small mut" id="r-wxinfo"></span></div>
-  <label>Inferiorità numerica<select id="r-short"><option value="">No</option><option value="A">Bianchi in meno</option><option value="B">Scuri in meno</option></select></label>
-  <p class="small mut" style="margin:12px 0 4px">Infortunati o usciti prima (prendono comunque la presenza)</p>
-  <div class="chips" id="r-inj"></div>
+  <label>Una squadra ha giocato con uno in meno? (es. infortunio a inizio partita)<select id="r-short"><option value="">No, eravamo pari</option><option value="A">Bianchi con uno in meno</option><option value="B">Scuri con uno in meno</option></select></label>
   <div class="row"><button class="btn pri" id="r-save">Salva risultato</button><button class="btn warn" id="r-skip">Partita saltata</button></div>
 </div>
 <div class="party" id="party" hidden><div class="msg" id="party-msg"></div><div class="cheers" id="cheers"></div></div>
@@ -674,7 +674,6 @@ function renderPrep(){
       injSet=new Set(m.injured||[]);
     }
     {const w=wxOf(m);if(rainSel===null&&w&&w.sky)rainSel=/Pioggia|Temporale/.test(w.sky)?'1':'0';document.querySelectorAll('[data-rain]').forEach(b=>b.classList.toggle('on',b.dataset.rain===rainSel));$('#r-wxinfo').textContent=w&&wxText(w)?wxText(w):''}
-    $('#r-inj').innerHTML=[...m.teamA,...m.teamB].map(i=>`<button class="chip${injSet.has(i)?' on':''}" data-inj="${esc(i)}">${esc(nm(byId(i)))}</button>`).join('');
   }
 }
 let injSet=new Set(),scA=0,scB=0,rainSel=null;
@@ -696,7 +695,7 @@ function renderSettings(){
 
 function render(){
   stats=compute();
-  renderHero();renderLista();renderTable();renderPlayers();renderMatches();renderPrep();renderSettings();
+  renderHero();prepImg(shown());renderLista();renderTable();renderPlayers();renderMatches();renderPrep();renderSettings();
 }
 
 /* ---------- routing ---------- */
@@ -934,13 +933,25 @@ async function formPng(m,photos){
     return await new Promise((ok,ko)=>{try{c.toBlob(b=>b?ok(b):ko(new Error('blob')),'image/png')}catch(e){ko(e)}});
   }finally{URL.revokeObjectURL(url)}
 }
+const imgKey=m=>m?JSON.stringify([m.date,m.ora,m.campo,m.slotA,m.slotB,m.form,(m.presenti||[]).length,wxText(wxOf(m)),curSeason]):'';
+let imgCache={k:'',b:null,p:null};
+function makeImg(m){const k=imgKey(m);if(imgCache.k===k&&(imgCache.b||imgCache.p))return imgCache.p||Promise.resolve(imgCache.b);
+  const p=formPng(m,true).catch(()=>formPng(m,false));imgCache={k,b:null,p};
+  p.then(b=>{if(imgCache.k===k)imgCache={k,b,p:null}}).catch(()=>{if(imgCache.k===k)imgCache={k:'',b:null,p:null}});return p}
+function prepImg(m){clearTimeout(prepImg.t);if(!admin||!m||!((m.teamA||[]).length+(m.teamB||[]).length))return;prepImg.t=setTimeout(()=>makeImg(m).catch(()=>{}),700)}
 async function shareImg(m){
-  if(!m)return;toast('Preparo l\'immagine…');
-  let b;try{b=await formPng(m,true)}catch(_){try{b=await formPng(m,false)}catch(e){toast('Immagine non riuscita: usa "Copia testo"');return}}
-  const f=new File([b],'formazione-'+m.date+'.png',{type:'image/png'});
+  if(!m)return;
+  const ready=imgCache.k===imgKey(m)&&imgCache.b;
+  const name='formazione-'+m.date+'.png';
+  if(ready){const f=new File([imgCache.b],name,{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}}
+  else toast('Preparo l\'immagine…');
+  const pr=makeImg(m);
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':pr})]);toast('Immagine copiata: incollala su WhatsApp');return}catch(_){}
+  let b;try{b=await pr}catch(e){toast('Immagine non riuscita: usa "Copia testo"');return}
+  const f=new File([b],name,{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Immagine copiata: incollala su WhatsApp');return}catch(_){}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('Immagine scaricata: allegala su WhatsApp');
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Immagine scaricata: allegala su WhatsApp');
 }
 /* ---------- campi e stagioni ---------- */
 const QS=new URLSearchParams(location.search);
@@ -1126,7 +1137,7 @@ document.addEventListener('click',async e=>{
     const base={...(wxOf(m)||{})};delete base.fc;
     if(rainSel==='1'&&!/Pioggia|Temporale/.test(base.sky||''))base.sky='Pioggia';
     if(rainSel==='0'&&/Pioggia|Temporale/.test(base.sky||''))base.sky='Nuvoloso';
-    let o={...m,weather:base,injured:[...injSet],short:$('#r-short').value,updated:Date.now()};
+    let o={...m,weather:base,short:$('#r-short').value,updated:Date.now()};
     if(t.id==='r-save')o={...o,scoreA:scA,scoreB:scB,status:'played'};
     if(t.id==='r-skip'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi? Tocca di nuovo';return}o.status='cancelled'}
     if(await put('matches/'+m.id,o)){if(t.id==='r-save')party(scA,scB);else toast('Partita segnata come saltata')}
