@@ -409,6 +409,12 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .pgrid .pc:has(.gedit){grid-column:1/-1}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
 .pc .head{display:flex;gap:8px;align-items:center}
+#psheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#psheet[hidden]{display:none}
+#psheet .pc{min-height:100%;border-radius:0;max-width:560px;margin:0 auto;padding:0 12px 60px;border:0}
+.sheetbar{position:sticky;top:0;z-index:3;display:flex;gap:10px;justify-content:space-between;align-items:center;background:var(--card);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;margin:0 -12px 8px;border-bottom:3px solid var(--ol)}
+.sheetbar .btn{padding:6px 12px;min-height:0}
+body.lock{overflow:hidden}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mbox{display:grid;place-items:center;aspect-ratio:1/1;border:3px solid #111;border-radius:14px;overflow:hidden;background:#dff0e3;box-shadow:3px 3px 0 #111;text-align:center;color:#555;font-weight:600;font-size:14px}
 .mbox svg{width:100%;height:100%;display:block;border-radius:0}
@@ -417,9 +423,11 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .inuso .mbox{border-color:#1c7a3a;box-shadow:3px 3px 0 #1c7a3a}.mbox.ph.empty{border-style:dashed;box-shadow:none;cursor:pointer}
 .mbox img{width:100%;height:100%;object-fit:cover;display:block}
 .mbtn{color:#111;width:100%;margin-top:8px;padding:6px 4px;font-size:14px;display:block;text-align:center;cursor:pointer}
-.avpanel{display:grid;gap:6px;background:#f3f1ea;border:2px solid #111;border-radius:12px;padding:10px}
+.avpanel{color:#111;display:grid;gap:6px;background:#f3f1ea;border:2px solid #111;border-radius:12px;padding:10px}
 .avrow{display:grid;grid-template-columns:1fr auto minmax(92px,auto) auto;align-items:center;gap:6px;font-size:14px}
-.avrow b{text-align:center;font-size:14px}.avrow .btn{padding:3px 10px;min-height:0}
+.avrow b{text-align:center;font-size:14px;color:#111}.avrow span{color:#111}
+.avpanel .btn:not(.pri),.mbtn{background:#fff!important;color:#111!important;border-color:#111}
+.avpanel .btn.pri{color:#fff!important}.avrow .btn{padding:3px 10px;min-height:0}
 .phbox{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border:3px solid #111;border-radius:12px;overflow:hidden;background:#f3f1ea;color:#555;font-weight:600;text-align:center;box-shadow:3px 3px 0 #111}
 .phbox.empty{border-style:dashed;box-shadow:none;cursor:pointer;aspect-ratio:auto;min-height:90px;padding:10px}
 .phbox img{width:100%;height:100%;object-fit:cover;display:block}
@@ -712,14 +720,14 @@ function lastSeen(id){const m=M.filter(m=>m.status==='played'&&[...(m.teamA||[])
 function card(p,s,lite){
   const f=(s.F[p.id]||[]).slice(-5);const ed=admin&&editing===p.id;
   const sel=ROLES.map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('');
-  return `<div class="pc${admin?' ed':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}><div class="head">${(ed||PHRE.test(p.photo||''))?'':avatarSvg(avOf(p),'av2')}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${PH[p.id]?`<a class="wa" href="https://wa.me/${esc((PH[p.id].startsWith('+')?PH[p.id].slice(1):(PH[p.id].startsWith('00')?PH[p.id].slice(2):'39'+PH[p.id])))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 17.5l.8-2.6A5.6 5.6 0 1 1 10 17l-3 .5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.3c.2 1.6 1.7 3.4 3.6 3.9l.8-.9 1.2.6-.3 1c-2.6.3-5.6-2.5-5.6-5l1-.3.6 1.2z" fill="#fff"/></svg></a>`:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
+  return `<div class="pc${admin?' ed':''}${ed?' sheet':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}>${ed?`<div class="sheetbar"><button class="btn" data-pcancel>← Indietro</button><b>Scheda giocatore</b><button class="btn pri" data-psave="${esc(p.id)}">Salva</button></div>`:''}<div class="head">${(ed||PHRE.test(p.photo||''))?'':avatarSvg(avOf(p),'av2')}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${PH[p.id]?`<a class="wa" href="https://wa.me/${esc((PH[p.id].startsWith('+')?PH[p.id].slice(1):(PH[p.id].startsWith('00')?PH[p.id].slice(2):'39'+PH[p.id])))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 17.5l.8-2.6A5.6 5.6 0 1 1 10 17l-3 .5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.3c.2 1.6 1.7 3.4 3.6 3.9l.8-.9 1.2.6-.3 1c-2.6.3-5.6-2.5-5.6-5l1-.3.6 1.2z" fill="#fff"/></svg></a>`:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
     ${mediaRow(p,ed)}
     ${lite?`<div class="small">${p.role?esc(p.role):'<span class="mut">Ruolo da inserire</span>'}${lastSeen(p.id)?` · <span class="mut">ultima volta ${esc(fmtS(lastSeen(p.id)))}</span>`:''}</div>`:info(p)?`<div class="small">${info(p)}</div>`:(admin?'<div class="small mut">Scheda da completare</div>':'')}
     <div class="row" style="justify-content:space-between"><div><div class="elo">${pres(p.id)}</div><span class="small mut">presenze</span></div><div class="dots" title="Ultime partite">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div></div>
     ${ed&&lite?`<div class="gedit"><div class="grid2">
       <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
       <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label></div>
-      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Indietro</button></div></div>`:''}
     ${ed&&!lite?`<div class="gedit"><div class="grid2">
       <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
       <label>Soprannome / mestiere<input data-f="nick" value="${esc(p.nick||'')}" placeholder="es. Il Bomber"></label>
@@ -728,7 +736,7 @@ function card(p,s,lite){
       <label>Altezza (cm)<input data-f="height" type="number" inputmode="numeric" value="${esc(p.height||'')}"></label>
       <label>Peso (kg)<input data-f="weight" type="number" inputmode="numeric" value="${esc(p.weight||'')}"></label>
       <label>Cellulare (WhatsApp)<input data-f="phone" type="tel" inputmode="tel" value="${esc(PH[p.id]||'')}" placeholder="es. 333 1234567"></label></div>
-      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Indietro</button></div></div>`:''}
   </div>`;
 }
 function renderPlayers(){
@@ -740,8 +748,12 @@ function renderPlayers(){
   $('#pnote').textContent=tot?`Ci sono i giocatori con almeno ${minP} presenze su ${tot} partite (${+C.minPct||0}%).`:'';
   $('#plist').innerHTML=list.length?list.map(p=>card(p,s)).join(''):'<p class="mut">Nessun giocatore ancora.</p>';
   $('#psub').innerHTML=rest.length?`<h3 class="sub">Esterni e occasionali</h3><p class="small mut">Sono giocatori che non hanno ancora abbastanza presenze per entrare in classifica (è richiesto il ${+C.minPct||30}% delle presenze).</p><div class="pgrid">${rest.map(p=>card(p,s,1)).join('')}</div>`:'';
+  sheetSync();
 }
 function renderGlist(){renderPlayers()}
+function sheetSync(){let SH=document.getElementById('psheet');if(!SH){SH=document.createElement('div');SH.id='psheet';document.body.appendChild(SH)}
+  const keep=SH.scrollTop,sc=document.querySelector('#plist .pc.sheet,#psub .pc.sheet');SH.innerHTML='';
+  if(sc){SH.appendChild(sc);SH.hidden=false;document.body.classList.add('lock');SH.scrollTop=keep}else{SH.hidden=true;document.body.classList.remove('lock')}}
 let editing=null;
 
 function renderMatches(){
@@ -1542,7 +1554,7 @@ document.addEventListener('click',async e=>{
   if(d.pedit){delete AVTMP[d.pedit];delete AVOPEN[d.pedit];delete SHOWTMP[d.pedit];editing=d.pedit;renderPlayers();return}
   if('pcancel' in d){editing=null;renderGlist();return}
   if(d.pshow){const p=byId(d.id);if(d.pshow==='foto'&&!PHRE.test(p&&p.photo||'')){toast('Prima carica una foto');return}SHOWTMP[d.id]=d.pshow;t.closest('.showrow').querySelectorAll('[data-pshow]').forEach(b=>b.classList.toggle('pri',b.dataset.pshow===d.pshow));return}
-  if(d.avopen){AVOPEN[d.avopen]=!AVOPEN[d.avopen];renderPlayers();return}
+  if(d.avopen){const id=d.avopen;AVOPEN[id]=!AVOPEN[id];const pc=t.closest('.pc');const old=pc.querySelector('.avpanel');if(old)old.remove();if(AVOPEN[id])pc.querySelector('.showrow').insertAdjacentHTML('afterend',avPanel(id));t.textContent='✏️ '+(AVOPEN[id]?'Chiudi avatar':'Modifica avatar');return}
   if(d.avrand){const id=d.avrand;AVTMP[id]=genAv(Math.random().toString(36)+Date.now());avRefresh(id);return}
   if(d.avstep){const id=d.id,k=d.avstep,o=avOpts(k);const cur={...avOf(byId(id)||{id}),...(AVTMP[id]||{})};let ix=o.findIndex(v=>String(v)===String(cur[k]));ix=((ix<0?0:ix)+(+d.d)+o.length)%o.length;cur[k]=o[ix];AVTMP[id]=cur;avRefresh(id);return}
   if(d.psave){
