@@ -1120,7 +1120,7 @@ document.addEventListener('click',async e=>{
   if(t.id==='h-copy'){const m=shown();const txt=waText(m);try{await navigator.clipboard.writeText(txt);toast('Copiato: incollalo nel gruppo')}catch(_){const b=$('#copybox');b.hidden=false;b.value=txt;b.select();toast('Seleziona e copia il testo')}return}
   if(t.closest&&t.closest('#logoball')){const b=$('#logoball');b.classList.remove('spin');void b.getBoundingClientRect();b.classList.add('spin');return}
   if(t.closest&&t.closest('.chl')){const c=t.closest('.chl'),fx=pick(['jmp','spn','spl','toss']);['jmp','spn','spl','toss'].forEach(x=>c.classList.remove(x));void c.offsetWidth;c.classList.add(fx);
-    c.querySelectorAll('.bub2').forEach(x=>x.remove());if(Math.random()<.6){const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Forza Bianchi!','Vai Scuri!','Dai ragazzi!','C-A-L-C-I-O!','Olè!','Un altro gol!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
+    c.querySelectorAll('.bub2').forEach(x=>x.remove());{const pm=planned(),ids=pm?[...(pm.teamA||[]),...(pm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Piantala!','Sono qui solo per il Baffo!','Alex, smettila!',who+', smettila!','Giù le mani!','Ehi, non si tocca!','Adesso chiamo il Baffo!','Pensa a giocare, tu!','Forza Bianchi!','Vai Scuri!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
   if(t.id==='baffo'){characterTap();return}
   if(t.id==='h-img'){shareImg(shown());return}
   if(t.id==='l-reset'){const m=planned();if(!m)return;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sicuro? Si cancellano lista e formazione';return}if(await del('matches/'+m.id))toast('Lista annullata');return}
