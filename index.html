@@ -1072,7 +1072,7 @@ const CAR_SAY='Bip bip!|Pèèè!|Spostati!|Cerco parcheggio…|Quanto state?|Baf
 const TH={
 mora:{id:'mora',who:'Baffo il custode',g0:'#1a6f35',g1:'#1c7a3a',bot:[268,22],
   btn:'right:13%;left:auto;top:0;width:12%;height:14%',bub:'right:24%;top:-2%',rx:'20%',
-  lines:['Bfff!','Pfff…','Uffa!','Mah!','Si chiude alle 22:30!','Pulitevi le scarpe!','Chi ha lasciato la luce accesa?','Ai miei tempi si giocava a 11!'],
+  lines:['Bfff!','Pfff…','Uffa!','Mah!','Si chiude alle 22:30!','Pulitevi le scarpe!','Chi ha lasciato la luce accesa?','Ai miei tempi si giocava a 11!','Ragazzi, è l\'ora!','Uscite, che chiudo!','Chi c\'è nello spogliatoio?','Sono 8 euro!','Dov\'è la mia focaccia?'],
   deco:S=>`<line x1="388" y1="44" x2="388" y2="26" stroke="#ddd" stroke-width="1.5"/><path d="M388 26 l12 4 -12 4z" fill="#e6ff3a"/>
 <g transform="translate(330 6)"><path d="M-2 10 L50 4 L53 8 L-5 14Z" fill="#3c3f44" stroke="#111" stroke-width="1"/><rect x="0" y="12" width="48" height="24" fill="#a7abb0" stroke="#111" stroke-width="1"/><rect x="6" y="20" width="10" height="16" fill="#7a4a26" stroke="#111" stroke-width="1"/><rect x="22" y="19" width="12" height="9" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width="1"/>
 ${S==='natale'?`<path d="M-5 13 L-2 9 L50 3 L54 7 Q44 10 36 8 Q26 12 16 9 Q6 13 -5 13Z" fill="#fff"/>`+Array.from({length:7},(_,i)=>`<circle class="xl" cx="${2+i*7.5}" cy="13.5" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}
