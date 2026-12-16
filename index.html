@@ -289,7 +289,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 <style>
 .boardw{display:flex;align-items:flex-end;gap:2px;margin:10px 0}
 .boardw .board{flex:1;margin:0}
-.chl{width:52px;flex:none;background:none;border:0;padding:0;position:relative;-webkit-tap-highlight-color:transparent}
+.chs{display:flex;align-items:flex-end;flex:none}.chs .chl+.chl{margin-left:-10px}
+.chl{width:40px;flex:none;background:none;border:0;padding:0;position:relative;-webkit-tap-highlight-color:transparent}
 .chl svg{width:100%;height:auto;display:block;transform-origin:50% 100%}
 .chl.jmp svg{animation:cjmp .7s ease}.chl.spn svg{animation:cspn .8s ease}.chl.spl svg{animation:cspl .9s ease}.chl.toss .pp:first-child{animation:ctoss 1s ease}
 @keyframes cjmp{40%{transform:translateY(-34px) scaleY(1.05)}70%{transform:translateY(0) scaleY(.9)}}
@@ -301,11 +302,11 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .bt{display:grid;justify-items:center;gap:8px}
 .bt .tn{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:2px;padding:1px 10px;border-radius:4px}
 .bt .tn.a{background:#fff;color:#111}.bt .tn.b{background:#000;color:#fff;border:1px solid #666}
-.flip{position:relative;width:58px;height:76px;background:#fff;color:#111;border-radius:8px;font:700 62px/76px "Barlow Condensed",sans-serif;text-align:center;box-shadow:0 3px 0 #999;perspective:300px}
+.flip{position:relative;width:52px;height:72px;background:#fff;color:#111;border-radius:8px;font:700 58px/72px "Barlow Condensed",sans-serif;text-align:center;box-shadow:0 3px 0 #999;perspective:300px}
 .flip::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #1b1b1b}
 .flip.go{animation:flp .45s ease}
 @keyframes flp{0%{transform:rotateX(0)}45%{transform:rotateX(-90deg)}55%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
-.pm{display:flex;gap:6px}.pm button{width:38px;height:38px;border-radius:8px;border:0;background:#3a3a3a;color:#fff;font:700 22px/1 Inter,sans-serif}
+.pm{display:flex;gap:4px}.pm button{width:34px;height:36px;border-radius:8px;border:0;background:#3a3a3a;color:#fff;font:700 22px/1 Inter,sans-serif}
 .board .sep{font:700 44px "Barlow Condensed",sans-serif;color:#fff}
 .rainq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .rainq button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:14px}
@@ -315,8 +316,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 #l-reset[hidden]{display:none!important}
 .party .msg{position:absolute;top:14%;left:0;right:0;text-align:center;color:#fff;font:700 40px/1.05 "Barlow Condensed",sans-serif;text-shadow:0 2px 6px #000;padding:0 12px}
 .party .cheers{display:flex;gap:4vw;align-items:flex-end}
-.party .cheers svg{width:26vw;max-width:130px;height:auto;animation:jump .6s ease-in-out infinite alternate}
-.party .cheers svg:nth-child(2){animation-delay:.3s}.party .cheers svg:nth-child(3){animation-delay:.15s}
+.party .cheers{gap:1vw}.party .cheers svg{width:18vw;max-width:110px;height:auto;animation:jump .6s ease-in-out infinite alternate}
+.party .cheers svg:nth-child(2n){animation-delay:.3s}.party .cheers svg:nth-child(3n){animation-delay:.15s}
 @keyframes jump{from{transform:translateY(0)}to{transform:translateY(-26px)}}
 .party .pp{transform-box:fill-box;transform-origin:center;animation:shake .3s ease-in-out infinite alternate}
 @keyframes shake{from{transform:rotate(-15deg) scale(.95)}to{transform:rotate(15deg) scale(1.08)}}
@@ -326,13 +327,13 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 <div class="panel adm" id="res" hidden>
   <h3>Com'è finita?</h3>
   <p class="small mut" id="r-when"></p>
-  <div class="boardw"><button class="chl" aria-label="Cheerleader"></button>
+  <div class="boardw"><div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div>
   <div class="board">
     <div class="bt"><span class="tn a">BIANCHI</span><div class="flip" id="fa">0</div><div class="pm"><button data-sc="a" data-dv="-1" aria-label="Meno gol Bianchi">−</button><button data-sc="a" data-dv="1" aria-label="Più gol Bianchi">+</button></div></div>
     <div class="sep">–</div>
     <div class="bt"><span class="tn b">SCURI</span><div class="flip" id="fb">0</div><div class="pm"><button data-sc="b" data-dv="-1" aria-label="Meno gol Scuri">−</button><button data-sc="b" data-dv="1" aria-label="Più gol Scuri">+</button></div></div>
   </div>
-  <button class="chl" aria-label="Cheerleader"></button></div>
+  <div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div></div>
   <div class="rainq"><span class="small mut">Ha piovuto?</span><button data-rain="0">No</button><button data-rain="1">Sì</button><span class="small mut" id="r-wxinfo"></span></div>
   <label>Una squadra ha giocato con uno in meno? (es. infortunio a inizio partita)<select id="r-short"><option value="">No, eravamo pari</option><option value="A">Bianchi con uno in meno</option><option value="B">Scuri con uno in meno</option></select></label>
   <div class="row"><button class="btn pri" id="r-save">Salva risultato</button><button class="btn warn" id="r-skip">Partita saltata</button></div>
@@ -677,7 +678,7 @@ function renderPrep(){
   const m=planned();
   $('#prep').hidden=!admin||!!(m&&(m.teamA||[]).length&&(m.teamB||[]).length);
   if(!admin)return;
-  document.querySelectorAll('.chl:empty').forEach((b,i)=>b.innerHTML=cheerSvg(i?'#1e88e5':'#e6ff3a'));
+  document.querySelectorAll('.chl:empty').forEach((b,i)=>b.innerHTML=cheerSvg(CHEERS[i%CHEERS.length]));
   if(m&&m.teamA&&m.teamA.length){
     $('#res').hidden=false;
     $('#r-when').textContent=fmtD(m.date)+(m.campo?' · '+m.campo:'');
@@ -906,11 +907,29 @@ document.addEventListener('click',e=>{
     else say(['Miao!','Miaooo…'])
   }
 });
-function cheerSvg(c){return `<svg viewBox="0 0 80 130"><g class="pp"><circle cx="12" cy="14" r="11" fill="${c}"/><path d="M3 10l18 8M4 19l17-9M12 3v22" stroke="#fff" stroke-width="1.5" opacity=".6"/></g><g class="pp"><circle cx="68" cy="14" r="11" fill="${c}"/><path d="M59 10l18 8M60 19l17-9M68 3v22" stroke="#fff" stroke-width="1.5" opacity=".6"/></g><path d="M16 22 L30 50 M64 22 L50 50" stroke="#f2c9a0" stroke-width="6" stroke-linecap="round"/><path d="M28 44 Q40 40 52 44 L56 84 Q40 90 24 84Z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M28 54 H52" stroke="${c}" stroke-width="6"/><path d="M24 82 L18 98 Q40 104 62 98 L56 82Z" fill="${c}" stroke="#111" stroke-width="2"/><path d="M33 98 V122 M47 98 V122" stroke="#f2c9a0" stroke-width="6" stroke-linecap="round"/><path d="M28 124 h9 M43 124 h9" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="30" r="12" fill="#f2c9a0" stroke="#111" stroke-width="2"/><path d="M28 28 Q30 15 40 16 Q51 15 52 28 Q48 21 40 22 Q32 21 28 28Z" fill="#6b3a1f"/><path d="M51 24 q12 2 8 16" stroke="#6b3a1f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="30" r="1.6" fill="#111"/><circle cx="44" cy="30" r="1.6" fill="#111"/><path d="M35 35 q5 5 10 0" stroke="#111" stroke-width="1.8" fill="#d5392c"/></svg>`}
+const CHEERS=[
+ {top:'#e6ff3a',sh:'#111',pp:'#e6ff3a',hair:'pony',hc:'#6b3a1f',sk:'#f2c9a0'},
+ {top:'#1e88e5',sh:'#fff',pp:'#1e88e5',hair:'curly',hc:'#1b1b1b',sk:'#8d5a3b'},
+ {top:'#d5392c',sh:'#fff',pp:'#fff',hair:'bun',hc:'#e8c35a',sk:'#f2c9a0'},
+ {top:'#fff',sh:'#1c7a3a',pp:'#1c7a3a',hair:'braids',hc:'#b4452a',sk:'#f5d2b0'},
+ {top:'#ff7eb6',sh:'#111',pp:'#ff7eb6',hair:'bob',hc:'#2b1a10',sk:'#d9a27a'}];
+function cheerSvg(o){if(typeof o==='string')o={...CHEERS[0],top:o,pp:o};const {top,sh,pp,hair,hc,sk}=o;
+  const H={pony:`<path d="M28 28 Q29 15 40 16 Q52 15 52 28 Q48 21 40 22 Q32 21 28 28Z" fill="${hc}"/><path d="M51 23 q13 2 8 18" stroke="${hc}" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="51" cy="22" r="2" fill="${pp}"/>`,
+   curly:`<g fill="${hc}"><circle cx="30" cy="22" r="6"/><circle cx="36" cy="16" r="6"/><circle cx="44" cy="16" r="6"/><circle cx="50" cy="22" r="6"/><circle cx="27" cy="30" r="5"/><circle cx="53" cy="30" r="5"/></g>`,
+   bun:`<circle cx="40" cy="13" r="6" fill="${hc}"/><path d="M28 29 Q29 16 40 17 Q51 16 52 29 Q47 22 40 23 Q33 22 28 29Z" fill="${hc}"/><rect x="35" y="16" width="10" height="2.5" rx="1" fill="${pp}"/>`,
+   braids:`<path d="M28 28 Q29 15 40 16 Q52 15 52 28 Q46 21 40 22 Q34 21 28 28Z" fill="${hc}"/><path d="M29 28 q-4 8 -2 16 M51 28 q4 8 2 16" stroke="${hc}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="4 1.5"/>`,
+   bob:`<path d="M27 34 Q25 15 40 15 Q55 15 53 34 L49 34 Q49 23 40 23 Q31 23 31 34Z" fill="${hc}"/>`}[hair]||'';
+  const pom=(x)=>`<g class="pp"><circle cx="${x}" cy="14" r="11" fill="${pp}" stroke="#0003"/><path d="M${x-9} 10l18 8M${x-8} 19l17-9M${x} 3v22" stroke="#fff" stroke-width="1.4" opacity=".6"/></g>`;
+  return `<svg viewBox="0 0 80 130">${pom(12)}${pom(68)}<path d="M17 22 L30 47 M63 22 L50 47" stroke="${sk}" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M29 45 Q40 41 51 45 L50 59 Q40 61 30 59Z" fill="${top}" stroke="#111" stroke-width="1.6"/><path d="M33 51 H47" stroke="${pp===top?'#fff':pp}" stroke-width="3"/>
+<path d="M31 59 Q40 61 49 59 L48 71 Q40 73 32 71Z" fill="${sk}" stroke="#0004" stroke-width=".8"/><circle cx="40" cy="66" r=".9" fill="#0005"/>
+<path d="M31 71 Q40 73 49 71 L52 88 L42 89 L40 82 L38 89 L28 88Z" fill="${sh}" stroke="#111" stroke-width="1.6"/>
+<path d="M33 88 V117 M47 88 V117" stroke="${sk}" stroke-width="6" stroke-linecap="round"/><path d="M28 120 h10 M42 120 h10" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 120 h10 M42 120 h10" stroke="#111" stroke-width="7.5" stroke-linecap="round" opacity=".25"/>
+<circle cx="40" cy="31" r="11" fill="${sk}" stroke="#111" stroke-width="1.6"/>${H}<circle cx="36" cy="31" r="1.5" fill="#111"/><circle cx="44" cy="31" r="1.5" fill="#111"/><path d="M35.5 36 q4.5 4 9 0" stroke="#111" stroke-width="1.6" fill="#d5392c"/><circle cx="33" cy="35" r="2" fill="#ff7eb6" opacity=".5"/><circle cx="47" cy="35" r="2" fill="#ff7eb6" opacity=".5"/></svg>`}
 function party(a,b){
   const p=$('#party');const win=a>b?'Vincono i Bianchi!':b>a?'Vincono gli Scuri!':'Pareggio!';
   $('#party-msg').textContent=`${win}\nBianchi ${a} – ${b} Scuri`;$('#party-msg').style.whiteSpace='pre-line';
-  $('#cheers').innerHTML=cheerSvg('#e6ff3a')+cheerSvg('#1e88e5')+cheerSvg('#e6ff3a');
+  $('#cheers').innerHTML=CHEERS.map(cheerSvg).join('');
   p.querySelectorAll('.conf').forEach(x=>x.remove());
   const cols=['#e6ff3a','#fff','#1e88e5','#d5392c','#1c7a3a'];
   for(let i=0;i<60;i++){const c=document.createElement('span');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%5];c.style.animationDelay=(Math.random()*1.2)+'s';p.appendChild(c)}
@@ -1120,7 +1139,7 @@ document.addEventListener('click',async e=>{
   if(t.id==='h-copy'){const m=shown();const txt=waText(m);try{await navigator.clipboard.writeText(txt);toast('Copiato: incollalo nel gruppo')}catch(_){const b=$('#copybox');b.hidden=false;b.value=txt;b.select();toast('Seleziona e copia il testo')}return}
   if(t.closest&&t.closest('#logoball')){const b=$('#logoball');b.classList.remove('spin');void b.getBoundingClientRect();b.classList.add('spin');return}
   if(t.closest&&t.closest('.chl')){const c=t.closest('.chl'),fx=pick(['jmp','spn','spl','toss']);['jmp','spn','spl','toss'].forEach(x=>c.classList.remove(x));void c.offsetWidth;c.classList.add(fx);
-    c.querySelectorAll('.bub2').forEach(x=>x.remove());{const pm=planned(),ids=pm?[...(pm.teamA||[]),...(pm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Piantala!','Sono qui solo per il Baffo!','Alex, smettila!',who+', smettila!','Giù le mani!','Ehi, non si tocca!','Adesso chiamo il Baffo!','Pensa a giocare, tu!','Forza Bianchi!','Vai Scuri!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
+    c.querySelectorAll('.bub2').forEach(x=>x.remove());{const pm=planned(),ids=pm?[...(pm.teamA||[]),...(pm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Piantala!','Sono qui solo per il Baffo!','Alex, smettila!',who+', smettila!','Giù le mani!','Ehi, non si tocca!','Adesso chiamo il Baffo!','Pensa a giocare, tu!','Guarda che sei sposato!','Hai una moglie a casa!','Lo dico al Baffo!','Lo dico a tua moglie!','Forza Bianchi!','Vai Scuri!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
   if(t.id==='baffo'){characterTap();return}
   if(t.id==='h-img'){shareImg(shown());return}
   if(t.id==='l-reset'){const m=planned();if(!m)return;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sicuro? Si cancellano lista e formazione';return}if(await del('matches/'+m.id))toast('Lista annullata');return}
