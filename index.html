@@ -288,7 +288,11 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 
 <style>
 .boardw{display:flex;align-items:flex-end;gap:2px;margin:10px 0}
-.boardw .board{flex:1;margin:0}
+.boardw .bcol{flex:1;min-width:0}.boardw .board{margin:0}
+.sponsor{display:flex;align-items:center;justify-content:center;gap:5px;background:#14213d;color:#fdf6e3;border-radius:10px 10px 0 0;padding:3px 6px;margin:0 6px -2px;border:2px solid #c9a54b;border-bottom:0}
+.sponsor .bclk{width:22px;height:22px;flex:none}
+.sponsor .sname{font:italic 700 14px Georgia,"Times New Roman",serif;letter-spacing:.5px;white-space:nowrap}
+.sponsor .stime{font:700 13px "Barlow Condensed",sans-serif;background:#000;color:#e6ff3a;padding:0 5px;border-radius:4px;letter-spacing:1px}
 .chs{display:flex;align-items:flex-end;flex:none}.chs .chl+.chl{margin-left:-16px}
 .chl{width:44px;flex:none;background:none;border:0;padding:0;position:relative;-webkit-tap-highlight-color:transparent}
 .chl svg{width:100%;height:auto;display:block;transform-origin:50% 100%}
@@ -328,10 +332,12 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   <h3>Com'è finita?</h3>
   <p class="small mut" id="r-when"></p>
   <div class="boardw"><div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div>
+  <div class="bcol"><div class="sponsor"><svg class="bclk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fdf6e3" stroke="#c9a54b" stroke-width="3"/><g stroke="#14213d" stroke-width="1.6"><path d="M20 4v3M20 33v3M4 20h3M33 20h3"/></g><g class="bhands" style="transform-origin:20px 20px"><path d="M20 21 q-4 -1 -7 -5 q1 4 7 7 q6 -3 7 -7 q-3 4 -7 5z" fill="#5a5a5a"/></g><circle cx="20" cy="21" r="1.8" fill="#14213d"/></svg><span class="sname">Ora del Baffo</span></div>
   <div class="board">
     <div class="bt"><span class="tn a">BIANCHI</span><div class="flip" id="fa">0</div><div class="pm"><button data-sc="a" data-dv="-1" aria-label="Meno gol Bianchi">−</button><button data-sc="a" data-dv="1" aria-label="Più gol Bianchi">+</button></div></div>
     <div class="sep">–</div>
     <div class="bt"><span class="tn b">SCURI</span><div class="flip" id="fb">0</div><div class="pm"><button data-sc="b" data-dv="-1" aria-label="Meno gol Scuri">−</button><button data-sc="b" data-dv="1" aria-label="Più gol Scuri">+</button></div></div>
+  </div>
   </div>
   <div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div></div>
   <div class="rainq"><span class="small mut">Ha piovuto?</span><button data-rain="0">No</button><button data-rain="1">Sì</button><span class="small mut" id="r-wxinfo"></span></div>
@@ -937,6 +943,7 @@ function party(a,b){
 }
 document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').hidden=true});
 /* ---------- Baffo ---------- */
+(function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
 /* ---------- immagine della formazione ---------- */
 function formSvg(m,photos){
   const T=themeOf(m),S=seasonOf(m.date),form=(FORMS.includes(m.form)&&m.form)||DEF_FORM;
