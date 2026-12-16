@@ -248,7 +248,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .bub2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#111;font:700 13px "Barlow Condensed",sans-serif;padding:2px 7px;border-radius:8px;white-space:nowrap;animation:pop 1.4s ease forwards;pointer-events:none;z-index:9}
   .strip button:has(.bub2){z-index:8}
   .ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);opacity:.92}
-  .forms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .forms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
   .forms button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:13px}
   .forms button.on{background:#fff;color:#111}
   </style>
@@ -258,10 +258,10 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
     <div class="pchips" id="l-chips"></div>
     <button class="btn" id="l-reset" hidden style="margin-top:10px;min-height:38px;background:#fff;color:#d5392c;border-color:#d5392c">Annulla lista</button>
   </div>
-  <div class="fld" id="fld"></div>
-  <div id="below"></div>
   <p class="hint" id="swaphint" hidden>Trascina i nomi dalla lista sul campo. Puoi spostarli tra i posti o rimetterli nella lista.</p>
   <div class="forms" id="forms"></div>
+  <div class="fld" id="fld"></div>
+  <div id="below"></div>
   <div class="actions" id="h-actions"></div>
   <textarea id="copybox" hidden readonly rows="6" style="margin-top:10px;color:#111;background:#fff"></textarea>
 </div></div>
