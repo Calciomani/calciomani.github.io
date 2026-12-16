@@ -66,7 +66,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .infob .where{font-size:15px;opacity:.95;margin-top:2px}
 .infob .wx2{font-size:14px;opacity:.9;margin-top:4px}
 </style>
-<div class="infob"><div class="wrap"><div class="when" id="b-when">Giovedì</div><div class="where" id="b-where"></div><div class="wx2" id="b-wx"></div></div></div>
+<div class="infob"><div class="wrap"><div class="when" id="b-when">Prossima partita</div><div class="where" id="b-where"></div><div class="wx2" id="b-wx"></div></div></div>
 <div class="dlg" id="pindlg" hidden><div>
   <h3>Accesso senatori</h3>
   <p class="small mut" style="margin:0">Con il PIN del gruppo puoi fare le formazioni, inserire risultati e gestire i giocatori.</p>
@@ -157,7 +157,18 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   @keyframes pop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
   .rb{position:absolute;width:4%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #111;pointer-events:none;animation:roll 2.2s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes roll{from{right:20%;top:14%;transform:rotate(0)}to{right:60%;top:62%;transform:rotate(-720deg)}}
-  .strip{display:flex;justify-content:space-between;align-items:center;gap:2px;background:#8b9096;border-top:6px solid #c9ccce;padding:6px;margin:0 0 4px;border-radius:0 0 10px 10px;position:relative;overflow:visible}
+  .road{position:relative;height:72px;background:#3b3f44;border-top:5px solid #c9ccce;border-bottom:4px solid #c9ccce;overflow:hidden}
+  .road::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #e8e8e8;opacity:.85}
+  .road .car{position:absolute;width:46px;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent;animation-timing-function:linear;animation-iteration-count:infinite}
+  .road .car svg{width:100%;height:auto;display:block}
+  .road .car.r{top:9px;animation-name:carR}.road .car.l{top:41px;animation-name:carL}.road .car svg{transform:scaleX(var(--sx,1))}.road .car.l{--sx:-1}
+  @keyframes carR{from{left:-60px}to{left:100%}}@keyframes carL{from{left:100%}to{left:-60px}}
+  .road .car .bub2{bottom:auto;top:-2px;font-size:12px}.road .car.r .bub2{top:auto;bottom:-22px}.road .car.l .bub2{top:-22px;bottom:auto}
+  .road .car.flash .hl{animation:hl .25s 4 alternate}
+  @keyframes hl{to{fill:#fff36a}}
+  .road .car.hop svg{animation:hop .5s ease 2}
+  @keyframes hop{50%{transform:scaleX(var(--sx,1)) scale(1.25) rotate(-6deg)}}
+  .strip{display:flex;justify-content:space-between;align-items:center;gap:2px;background:#a7ad9f;padding:8px 6px 6px;margin:0 0 4px;border-radius:0 0 10px 10px;position:relative;overflow:visible}
   .strip button{background:none;border:0;padding:0;position:relative;z-index:1;-webkit-tap-highlight-color:transparent;width:15%;display:grid;place-items:end center}
   .strip svg{width:100%;height:auto;overflow:visible}
   .strip .tree svg{max-width:48px}.strip .bld svg{max-width:64px}
@@ -182,7 +193,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
     <button class="btn" id="l-reset" hidden style="margin-top:10px;min-height:38px;background:#fff;color:#d5392c;border-color:#d5392c">Annulla lista</button>
   </div>
   <div class="fld" id="fld"></div>
-  <div class="strip" id="strip"><button class="bld" aria-label="Palazzo"><svg viewBox="0 0 64 50"><rect x="6" y="6" width="56" height="42" fill="#000" opacity=".25"/><rect x="3" y="3" width="56" height="42" fill="#5f6670" stroke="#222" stroke-width="1.5"/><rect x="10" y="9" width="10" height="7" fill="#8d949c" stroke="#333" stroke-width="1"/><circle cx="44" cy="30" r="4" fill="#9aa1a8" stroke="#333" stroke-width="1"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 50"><circle cx="27" cy="27" r="20" fill="#000" opacity=".25"/><circle cx="25" cy="25" r="20" fill="#2f7d3b"/><circle cx="18" cy="20" r="9" fill="#3d9a4b" opacity=".8"/><circle cx="31" cy="30" r="8" fill="#246a30" opacity=".8"/><circle cx="29" cy="17" r="6" fill="#4caf5a" opacity=".7"/></svg></button><button class="bld" aria-label="Palazzo"><svg viewBox="0 0 64 50"><rect x="6" y="6" width="56" height="42" fill="#000" opacity=".25"/><rect x="3" y="3" width="56" height="42" fill="#b4593b" stroke="#222" stroke-width="1.5"/><path d="M6 25 H58" stroke="#8e3f27" stroke-width="2"/><rect x="40" y="8" width="8" height="8" fill="#7a2f1b"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 50"><circle cx="27" cy="27" r="20" fill="#000" opacity=".25"/><circle cx="25" cy="25" r="20" fill="#2a6e34"/><circle cx="18" cy="20" r="9" fill="#3d9a4b" opacity=".8"/><circle cx="31" cy="30" r="8" fill="#246a30" opacity=".8"/><circle cx="29" cy="17" r="6" fill="#4caf5a" opacity=".7"/></svg></button><button class="bld" aria-label="Palazzo"><svg viewBox="0 0 64 50"><rect x="6" y="6" width="56" height="42" fill="#000" opacity=".25"/><rect x="3" y="3" width="56" height="42" fill="#6d747e" stroke="#222" stroke-width="1.5"/><rect x="36" y="8" width="18" height="12" fill="#1f3c66" stroke="#9db7d9" stroke-width="1"/><path d="M42 8v12M48 8v12M36 14h18" stroke="#9db7d9" stroke-width=".8"/><rect x="10" y="30" width="8" height="6" fill="#8d949c"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 50"><circle cx="27" cy="27" r="20" fill="#000" opacity=".25"/><circle cx="25" cy="25" r="20" fill="#358a42"/><circle cx="18" cy="20" r="9" fill="#3d9a4b" opacity=".8"/><circle cx="31" cy="30" r="8" fill="#246a30" opacity=".8"/><circle cx="29" cy="17" r="6" fill="#4caf5a" opacity=".7"/></svg></button></div>
+  <div class="road" id="road"><button class="car r" style="animation-duration:9s;animation-delay:0s" aria-label="Macchina"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#d5392c" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#d5392c" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg></button><button class="car r" style="animation-duration:9s;animation-delay:-4.5s" aria-label="Macchina"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#1e88e5" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#1e88e5" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg></button><button class="car l" style="animation-duration:12s;animation-delay:-2s" aria-label="Macchina"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#f2c230" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#f2c230" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg></button><button class="car l" style="animation-duration:12s;animation-delay:-8s" aria-label="Macchina"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#e6e8ea" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#e6e8ea" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg></button></div>
+  <div class="strip" id="strip"><button class="bld" aria-label="Palazzo"><svg viewBox="0 0 64 60"><rect x="9" y="17" width="54" height="42" fill="#000" opacity=".22"/><polygon points="2,2 58,2 62,15 6,15" fill="#d8c7a3" stroke="#222" stroke-width="1.2"/><g transform="skewX(17) translate(-3 0)"><rect x="6" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="15" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="24" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="33" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="42" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="51" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/></g><rect x="6" y="15" width="56" height="41" fill="#5f6670" stroke="#222" stroke-width="1.5"/><rect x="13" y="21" width="10" height="7" fill="#8d949c" stroke="#333" stroke-width="1"/><circle cx="47" cy="42" r="4" fill="#9aa1a8" stroke="#333" stroke-width="1"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 50"><circle cx="27" cy="27" r="20" fill="#000" opacity=".25"/><circle cx="25" cy="25" r="20" fill="#2f7d3b"/><circle cx="18" cy="20" r="9" fill="#3d9a4b" opacity=".8"/><circle cx="31" cy="30" r="8" fill="#246a30" opacity=".8"/><circle cx="29" cy="17" r="6" fill="#4caf5a" opacity=".7"/></svg></button><button class="bld" aria-label="Palazzo"><svg viewBox="0 0 64 60"><rect x="9" y="17" width="54" height="42" fill="#000" opacity=".22"/><polygon points="2,2 58,2 62,15 6,15" fill="#e8d9b8" stroke="#222" stroke-width="1.2"/><g transform="skewX(17) translate(-3 0)"><rect x="6" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="15" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="24" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="33" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="42" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="51" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/></g><rect x="6" y="15" width="56" height="41" fill="#b4593b" stroke="#222" stroke-width="1.5"/><path d="M9 36 H61" stroke="#8e3f27" stroke-width="2"/><rect x="43" y="20" width="8" height="8" fill="#7a2f1b"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 50"><circle cx="27" cy="27" r="20" fill="#000" opacity=".25"/><circle cx="25" cy="25" r="20" fill="#2a6e34"/><circle cx="18" cy="20" r="9" fill="#3d9a4b" opacity=".8"/><circle cx="31" cy="30" r="8" fill="#246a30" opacity=".8"/><circle cx="29" cy="17" r="6" fill="#4caf5a" opacity=".7"/></svg></button><button class="bld" aria-label="Palazzo"><svg viewBox="0 0 64 60"><rect x="9" y="17" width="54" height="42" fill="#000" opacity=".22"/><polygon points="2,2 58,2 62,15 6,15" fill="#cdb79a" stroke="#222" stroke-width="1.2"/><g transform="skewX(17) translate(-3 0)"><rect x="6" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="15" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="24" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="33" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="42" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/><rect x="51" y="5" width="5" height="6" fill="#cfe3f5" stroke="#333" stroke-width=".6"/></g><rect x="6" y="15" width="56" height="41" fill="#6d747e" stroke="#222" stroke-width="1.5"/><rect x="39" y="20" width="18" height="12" fill="#1f3c66" stroke="#9db7d9" stroke-width="1"/><path d="M45 20v12M51 20v12M39 26h18" stroke="#9db7d9" stroke-width=".8"/><rect x="13" y="42" width="8" height="6" fill="#8d949c"/></svg></button><button class="tree" aria-label="Albero"><svg viewBox="0 0 50 50"><circle cx="27" cy="27" r="20" fill="#000" opacity=".25"/><circle cx="25" cy="25" r="20" fill="#358a42"/><circle cx="18" cy="20" r="9" fill="#3d9a4b" opacity=".8"/><circle cx="31" cy="30" r="8" fill="#246a30" opacity=".8"/><circle cx="29" cy="17" r="6" fill="#4caf5a" opacity=".7"/></svg></button></div>
   <p class="hint" id="swaphint" hidden>Trascina i nomi dalla lista sul campo. Puoi spostarli tra i posti o rimetterli nella lista.</p>
   <div class="forms" id="forms"></div>
   <div class="actions" id="h-actions"></div>
@@ -200,8 +212,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .score input{font:700 32px "Barlow Condensed",sans-serif;text-align:center}
 </style>
 <div class="panel adm" id="prep" hidden>
-  <h3>Prepara Giovedì</h3>
-  <p class="small mut">Incolla qui l'ultima "Lista presenze" copiata dal gruppo WhatsApp. Giorno e campo li legge dalla lista (se non c'è il giorno, vale il prossimo giovedì). I nomi nuovi vengono aggiunti da soli come ospiti.</p>
+  <h3>Prepara partita</h3>
+  <p class="small mut">Incolla qui l'ultima "Lista presenze" copiata dal gruppo WhatsApp. Giorno, ora e campo li legge dalla lista (se il giorno non c'è scritto, mette il prossimo giovedì). I nomi nuovi vengono aggiunti da soli come ospiti.</p>
   <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="5" placeholder="Incolla qui la lista"></textarea></label>
   <p class="small" id="p-count" style="margin:8px 0"></p>
   <div class="row"><button class="btn pri" id="p-pres">Salva presenze</button></div>
@@ -321,21 +333,7 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 <section id="v-gestione" class="view">
 <div class="wrap">
   <h2 style="margin-top:20px">Gestione</h2>
-  <p class="mut" id="g-no" hidden>Per cambiare le impostazioni entra come senatore con il PIN del gruppo (pulsante in alto).</p>
-  <div class="adm" id="g-yes" hidden>
-    <div class="panel">
-      <h3>Impostazioni</h3>
-      <div class="grid2" style="margin-top:10px">
-        <label>Campo abituale<input id="s-campo"></label>
-        <label>Ora<input id="s-ora" placeholder="21:00"></label>
-        <label>Classifica ufficiale dal<input id="s-from" type="date"></label>
-        <label>Presenze minime %<input id="s-min" type="number" min="0" max="100"></label>
-        <label>Fattore K Elo<input id="s-k" type="number" min="8" max="64"></label>
-      </div>
-      <p class="small mut">Le partite prima della data ufficiale sono di prova: servono a tarare il valore Elo ma non danno punti in classifica.</p>
-      <button class="btn pri" id="s-save">Salva impostazioni</button>
-    </div>
-  </div>
+  <div id="g-info"></div>
 </div>
 </section>
 </main>
@@ -448,12 +446,22 @@ const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-
 const shown=()=>planned();
 const planned=()=>M.filter(m=>m.status==='planned').sort(byDate)[0]||null;
 const SKY=c=>c===0?'Sole':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
-async function getFc(date){
-  if(fc[date]!==undefined)return;fc[date]=null;
+getFc.k={};
+async function where(campo){
+  if(!campo||/mora|prasca/i.test(campo)||campo===C.campo)return[LAT,LON];
+  if(where[campo])return where[campo];
+  try{const q=campo.replace(/^(campo|campetto|centro sportivo)\s+/i,'');const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=5&language=it&countryCode=IT&name='+encodeURIComponent(q)).then(r=>r.json());
+    const g=(r.results||[]).find(x=>x.admin1==='Liguria');if(g)return where[campo]=[g.latitude,g.longitude]}catch(_){}
+  return where[campo]=[LAT,LON];
+}
+async function getFc(date,m){
+  const key=date+'|'+((m&&m.campo)||'')+'|'+((m&&m.ora)||'');
+  if(getFc.k[date]===key)return;getFc.k[date]=key;delete fc[date];
   const days=(dObj(date)-dObj(ymd(new Date())))/864e5;if(days<0||days>15)return;
   try{
-    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation_probability,weather_code&timezone=Europe%2FRome&start_date=${date}&end_date=${date}`).then(r=>r.json());
-    const h=parseInt(String(C.ora||'21').split(':')[0],10)||21;
+    const [la,lo]=await where(m&&m.campo);
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation_probability,weather_code&timezone=Europe%2FRome&start_date=${date}&end_date=${date}`).then(r=>r.json());
+    const h=parseInt(String((m&&m.ora)||C.ora||'21').split(':')[0],10)||21;
     const i=r.hourly.time.indexOf(date+'T'+pad(h)+':00');if(i<0)return;
     const H=r.hourly;
     fc[date]={sky:SKY(H.weather_code[i]),t:Math.round(H.temperature_2m[i]),h:Math.round(H.relative_humidity_2m[i]),w:Math.round(H.wind_speed_10m[i]),p:H.precipitation_probability[i]??'',fc:1};
@@ -486,10 +494,11 @@ function scene(w,date){
 function renderHero(){
   const m=planned();
   const d=m?m.date:nextThu();
-  const dd=dObj(d);const wd=dd.toLocaleDateString('it-IT',{weekday:'long'});
-  $('#b-when').textContent=wd.charAt(0).toUpperCase()+wd.slice(1)+' '+dd.getDate()+' · '+(C.ora||'21:30');
-  $('#b-where').textContent=((m&&m.campo)||C.campo||'')+' (GE)';
-  getFc(d);const w=m?wxOf(m):fc[d];
+  if(m){const dd=dObj(d);const wd=dd.toLocaleDateString('it-IT',{weekday:'long'});
+    $('#b-when').textContent=wd.charAt(0).toUpperCase()+wd.slice(1)+' '+dd.getDate()+' · '+(m.ora||C.ora||'21:30');
+    $('#b-where').textContent=(m.campo||C.campo||'')+' (GE)';getFc(d,m)}
+  else{$('#b-when').textContent='Prossima partita';$('#b-where').textContent='In attesa della lista da WhatsApp'}
+  const w=m?wxOf(m):null;
   $('#b-wx').textContent=wxText(w)?((w.fc?'Previsione: ':'')+wxText(w)):'';
   {const sc=scene(w,d);if(sc!==null){$('#scene').outerHTML=sc.replace('id="scene-in"','id="scene"')}const cap=$('#scene .cap');if(cap)cap.textContent='Via Prasca, Quarto'}
   const form=(m&&FORMS.includes(m.form)&&m.form)||DEF_FORM;
@@ -519,13 +528,19 @@ function renderTable(){
 }
 
 function info(p){const a=[];if(p.role)a.push(esc(p.role));if(p.age)a.push(esc(p.age)+' anni');if(p.height)a.push(esc(p.height)+' cm');if(p.weight)a.push(esc(p.weight)+' kg');return a.join(' · ')}
-function card(p,s){
+function lastSeen(id){const m=M.filter(m=>m.status==='played'&&[...(m.teamA||[]),...(m.teamB||[])].includes(id)).sort(byDate).pop();return m?m.date:''}
+function card(p,s,lite){
   const f=(s.F[p.id]||[]).slice(-5);const ed=admin&&editing===p.id;
   const sel=ROLES.map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('');
   return `<div class="pc${admin?' ed':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}><div class="head">${avatar(p)}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
-    ${info(p)?`<div class="small">${info(p)}</div>`:(admin?'<div class="small mut">Scheda da completare</div>':'')}
+    ${lite?`<div class="small">${p.role?esc(p.role):'<span class="mut">Ruolo da inserire</span>'}${lastSeen(p.id)?` · <span class="mut">ultima volta ${esc(fmtS(lastSeen(p.id)))}</span>`:''}</div>`:info(p)?`<div class="small">${info(p)}</div>`:(admin?'<div class="small mut">Scheda da completare</div>':'')}
     <div class="row" style="justify-content:space-between"><div><div class="elo">${pres(p.id)}</div><span class="small mut">presenze</span></div><div class="dots" title="Ultime partite">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div></div>
-    ${ed?`<div class="gedit"><div class="grid2">
+    ${ed&&lite?`<div class="gedit"><div class="grid2">
+      <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
+      <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label>
+      <label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label></div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
+    ${ed&&!lite?`<div class="gedit"><div class="grid2">
       <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
       <label>Soprannome<input data-f="nick" value="${esc(p.nick||'')}"></label>
       <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label>
@@ -545,7 +560,7 @@ function renderPlayers(){
   const rest=admin?P.filter(p=>!(pres(p.id)>=minP&&pres(p.id)>0)).sort(by):[];
   $('#pnote').textContent=tot?`Ci sono i giocatori con almeno ${minP} presenze su ${tot} partite (${+C.minPct||0}%).`:'';
   $('#plist').innerHTML=list.length?list.map(p=>card(p,s)).join(''):'<p class="mut">Nessun giocatore ancora.</p>';
-  $('#psub').innerHTML=rest.length?`<h3 class="sub">Sotto soglia</h3><p class="small mut">Visibili solo ai senatori.</p><div class="pgrid">${rest.map(p=>card(p,s)).join('')}</div>`:'';
+  $('#psub').innerHTML=rest.length?`<h3 class="sub">Esterni e occasionali</h3><p class="small mut">Chi non ha ancora abbastanza presenze. Bastano nome, ruolo e se possibile una foto, per riconoscerli quando tornano. Visibili solo ai senatori.</p><div class="pgrid">${rest.map(p=>card(p,s,1)).join('')}</div>`:'';
 }
 function renderGlist(){renderPlayers()}
 let editing=null;
@@ -566,7 +581,7 @@ function renderMatches(){
 
 let picked=new Set();
 function renderPrep(){
-  $('#prep').hidden=!admin;$('#res').hidden=true;$('#g-yes').hidden=!admin;$('#g-no').hidden=admin;
+  $('#prep').hidden=!admin;$('#res').hidden=true;
   if(!admin)return;
   const m=planned();
   if(m&&m.teamA&&m.teamA.length){
@@ -585,9 +600,15 @@ function renderPrep(){
 let injSet=new Set(),scA=0,scB=0,rainSel=null;
 
 function renderSettings(){
-  if(!admin)return;
-  const f=(id,v)=>{const el=$(id);if(document.activeElement!==el)el.value=v??''};
-  f('#s-campo',C.campo);f('#s-ora',C.ora);f('#s-from',C.officialFrom);f('#s-min',C.minPct);f('#s-k',C.k);
+  const s=stats||{nOff:0,nTest:0},pc=+C.minPct||0,hist=+C.histN||0,from=fmtD(C.officialFrom);
+  const tot=hist+s.nOff+s.nTest;
+  $('#g-info').innerHTML=`
+  <div class="panel"><h3>La partita</h3><p>Giorno, ora e campo arrivano dalla "Lista presenze" del gruppo WhatsApp: un senatore la incolla in Home e l'app capisce da sola quando e dove si gioca. Se nella lista non c'è scritto il giorno, vale il prossimo giovedì. Il meteo compare solo quando c'è la lista, ed è quello del giorno, dell'ora e del campo della partita.</p><p class="small mut">Servono 14 giocatori: gli esterni si chiamano da martedì pomeriggio; se il mercoledì sera non siamo in 14 si dà disdetta al campo.</p></div>
+  <div class="panel"><h3>Le presenze</h3><p>Le presenze si contano da settembre 2026: le prime ${hist} partite sono state ricostruite dalle liste di WhatsApp, poi si aggiungono da sole a ogni risultato salvato (ora sono ${tot} in tutto). Chi è in formazione prende la presenza anche se si fa male o esce prima.</p><p class="small mut">Nella sezione Giocatori ci sono quelli con almeno il ${pc}% delle presenze; gli altri sono in fondo, sotto soglia.</p></div>
+  <div class="panel"><h3>I punti</h3><p>A ogni partita ognuno prende, qualunque sia la sua squadra:</p><p><b>Vittoria 3 · Pareggio 2 · Sconfitta 1 · Assente 0</b></p><p class="small mut">Anche la sconfitta dà un punto: chi viene sempre è premiato rispetto a chi viene poco, anche se perde. Con le squadre che cambiano ogni settimana, alla lunga vince chi c'è di più e chi fa vincere la squadra in cui gioca.</p></div>
+  <div class="panel"><h3>La classifica</h3><p>Si ordina per punti totali. A parità di punti passa avanti chi ha giocato più partite, poi chi ha il valore più alto (vedi sotto).</p><p>Fino a ${esc(from)} è un <b>periodo di prova</b>: le partite servono a tarare i valori e vanno nella classifica di prova. Da quella data la classifica ufficiale riparte da zero.</p><p class="small mut">Chi ha giocato meno del ${pc}% delle partite ufficiali finisce negli "Occasionali", sotto la classifica, così non basta venire poche volte e vincerle tutte per stare in testa.</p></div>
+  <div class="panel"><h3>Il valore nascosto (Elo)</h3><p>È il sistema inventato negli anni '60 dal fisico Arpad Elo per gli <b>scacchi</b>, ed è ancora oggi quello usato per stilare la classifica mondiale dei giocatori di scacchi. L'idea è semplice: ognuno ha un numero che misura quanto è forte. Prima di una partita i due numeri dicono chi è favorito. Dopo la partita si confronta il pronostico con il risultato: chi fa meglio del previsto guadagna punti, chi fa peggio ne perde. Battere uno molto più forte fa guadagnare tanto; battere uno più debole quasi niente, perché era scontato.</p><p>Da noi funziona uguale, ma a squadre: ognuno ha un valore che non è visibile a nessuno. Si parte da circa 1000 (il livello iniziale dato a ognuno) e dopo ogni partita il valore sale o scende:</p><ul class="small" style="margin:6px 0 8px;padding-left:18px;line-height:1.5"><li>si confronta la media della propria squadra con quella avversaria: battere una squadra più forte fa salire di più, perdere con una più debole fa scendere di più;</li><li>le prime 5 partite di ognuno pesano doppio, per tarare in fretta i nuovi;</li><li>vincere con 2-3 gol di scarto pesa un po' di più, con 4 o più ancora di più;</li><li>se una squadra gioca in meno, chi è in inferiorità non perde valore e chi vince ne prende solo metà.</li></ul><p class="small mut">Dopo una decina di partite il valore rispecchia soprattutto i risultati veri e non più il livello di partenza. Serve a proporre squadre equilibrate e come ultimo spareggio in classifica. Non cambia i punti della classifica.</p></div>
+  <div class="panel"><h3>Chi può fare cosa</h3><p class="small">Tutti vedono il giorno, il campo, il meteo e la formazione. I senatori, con il PIN, incollano la lista, fanno le squadre, salvano i risultati e completano le schede dei giocatori. Regole, date e cancellazioni di giocatori si cambiano solo su richiesta all'amministratore.</p></div>`;
 }
 
 function render(){
@@ -652,6 +673,13 @@ function listDate(text){
     if(m[2]){for(let i=0;i<40;i++){if(d.getDate()===+m[2])return ymd(d);d.setDate(d.getDate()+1)}d.setTime(today)}
     d.setDate(d.getDate()+((wd-d.getDay()+7)%7));return ymd(d)}
   return nextThu();
+}
+function listOra(text){
+  let t=String(text).replace(/^\s*\[?\d{1,2}\/\d{1,2}\/\d{2,4},?\s*\d{1,2}[:.]\d{2}\]?\s*(-\s*)?[^:\n]{1,40}:/gm,' ');
+  const g=t.search(/\*?Giocatori\*?/i);const h=g>0?t.slice(0,g):t.split('\n').slice(0,3).join('\n');
+  let m=h.match(/\b(?:ore|alle)\s*(\d{1,2})(?:[:.](\d{2}))?/i)||h.match(/\b(\d{1,2}):(\d{2})\b/);
+  if(m&&+m[1]<24)return pad(+m[1])+':'+(m[2]||'00');
+  return C.ora||'21:30';
 }
 function listCampo(text){
   const t=String(text),g=t.search(/\*?Giocatori\*?/i),h=(g>0?t.slice(0,g):'').toLowerCase().replace(/\s/g,'');
@@ -741,6 +769,13 @@ document.addEventListener('pointerup',endDrag);
 document.addEventListener('pointercancel',()=>{if(drag){drag.g.remove();drag=null}});
 
 document.addEventListener('click',e=>{
+  const c=e.target.closest('#road .car');
+  if(c){const say=a=>{c.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=a[Math.floor(Math.random()*a.length)];c.appendChild(t);setTimeout(()=>t.remove(),1600)};
+    const r=Math.random();
+    if(r<.5){say(['Bip bip!','Pèèè!','Spostati!','Cerco parcheggio…','Quanto state?']);c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}
+    else if(r<.8){say(['Vrooom!','Sgommo!']);c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop')}
+    else say(['Chi ha parcheggiato davanti al cancello?','Baffo, apri!']);
+    return}
   const b=e.target.closest('#strip button');if(!b)return;
   const svg=b.querySelector('svg');
   if(b.classList.contains('tree')){
@@ -799,7 +834,7 @@ document.addEventListener('click',async e=>{
     const old=M.find(m=>m.status==='planned'&&m.date===date)||planned();
     const id=old?old.id:'m'+date.replace(/-/g,'')+Math.random().toString(36).slice(2,5);
     const keepA=slots(old,'A').map(x=>x&&ids.includes(x)?x:null),keepB=slots(old,'B').map(x=>x&&ids.includes(x)?x:null);
-    const o={...(old||{}),id,date,campo:listCampo($('#p-list').value),status:'planned',form:(old&&old.form)||DEF_FORM,presenti:ids,extra:[],forse:r.forse,assenti:r.assenti,slotA:keepA,slotB:keepB,teamA:keepA.filter(Boolean),teamB:keepB.filter(Boolean),updated:Date.now()};
+    const o={...(old||{}),id,date,campo:listCampo($('#p-list').value),ora:listOra($('#p-list').value),status:'planned',form:(old&&old.form)||DEF_FORM,presenti:ids,extra:[],forse:r.forse,assenti:r.assenti,slotA:keepA,slotB:keepB,teamA:keepA.filter(Boolean),teamB:keepB.filter(Boolean),updated:Date.now()};
     if(await put('matches/'+id,o)){$('#p-list').value='';$('#p-count').textContent='';toast(`Presenze salvate: ${ids.length}`+(r.unk.length?` (${r.unk.length} nuovi)`:''));location.hash='';window.scrollTo(0,0)}return;
   }
   if(d.inj){injSet.has(d.inj)?injSet.delete(d.inj):injSet.add(d.inj);renderPrep();return}
@@ -821,14 +856,10 @@ document.addEventListener('click',async e=>{
   if(d.pedit){editing=d.pedit;renderPlayers();return}
   if('pcancel' in d){editing=null;renderGlist();return}
   if(d.psave){
-    const card=t.closest('.gedit'),p=byId(d.psave);const g=f=>card.querySelector(`[data-f="${f}"]`).value;
+    const card=t.closest('.gedit'),p=byId(d.psave);const g=f=>{const el=card.querySelector(`[data-f="${f}"]`);return el?el.value:(f==='guest'?(p.guest?'1':''):(p[f]??''))};
     if(!g('name').trim()){toast('Il nome è obbligatorio');return}
     const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};
     if(await put('players/'+p.id,o)){editing=null;toast('Scheda salvata');renderGlist()}return;
-  }
-  if(t.id==='s-save'){
-    const o={...C,campo:$('#s-campo').value.trim(),ora:$('#s-ora').value.trim(),officialFrom:$('#s-from').value||C.officialFrom,minPct:+$('#s-min').value||0,k:+$('#s-k').value||32};
-    if(await put('config/main',o))toast('Impostazioni salvate');return;
   }
 });
 
@@ -884,7 +915,7 @@ document.addEventListener('click',async e=>{
   }
 });
 $('#pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pin-ok').click()});
-$('#p-list').addEventListener('input',()=>{const v=$('#p-list').value;if(!v.trim()){$('#p-count').textContent='';return}const r=parseList(v);$('#p-count').textContent=`${fmtD(listDate(v)).replace(/^./,c=>c.toUpperCase())}, ${listCampo(v)} · ${r.found.size+r.unk.length} presenti: ${r.found.size} riconosciuti`+(r.unk.length?`, ${r.unk.length} nuovi (${r.unk.join(', ')})`:'')+(r.forse.length?` · forse: ${r.forse.join(', ')}`:'')});
+$('#p-list').addEventListener('input',()=>{const v=$('#p-list').value;if(!v.trim()){$('#p-count').textContent='';return}const r=parseList(v);$('#p-count').textContent=`${fmtD(listDate(v)).replace(/^./,c=>c.toUpperCase())} alle ${listOra(v)}, ${listCampo(v)} · ${r.found.size+r.unk.length} presenti: ${r.found.size} riconosciuti`+(r.unk.length?`, ${r.unk.length} nuovi (${r.unk.join(', ')})`:'')+(r.forse.length?` · forse: ${r.forse.join(', ')}`:'')});
 }
 </script>
 </body>
