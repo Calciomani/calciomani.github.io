@@ -433,10 +433,13 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:4px solid var(--ol);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs a{min-height:56px;display:grid;place-items:center;text-decoration:none;color:var(--mut);font:400 20px Bangers,sans-serif;letter-spacing:1px}
 nav.tabs a.on{background:var(--acc);color:#111}
+nav.tabs a>span{display:grid;justify-items:center;line-height:1.05}
+#online{font:600 10px Fredoka,sans-serif;letter-spacing:0;color:#1c7a3a;white-space:nowrap}
+#online:empty{display:none}
 #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
 #toast:empty{display:none}
 </style>
-<nav class="tabs"><a href="#" data-v="home" class="on">Home</a><a href="#classifica" data-v="classifica">Classifica</a><a href="#giocatori" data-v="giocatori">Giocatori</a><a href="#gestione" data-v="gestione">Info</a></nav>
+<nav class="tabs"><a href="#" data-v="home" class="on"><span>Home<small id="online"></small></span></a><a href="#classifica" data-v="classifica">Classifica</a><a href="#giocatori" data-v="giocatori">Giocatori</a><a href="#gestione" data-v="gestione">Info</a></nav>
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -1242,6 +1245,9 @@ render();
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   try{const sp=localStorage.getItem('cm_pin');if(sp){const {data}=await sb.rpc('check_pin',{p:sp});if(data){pin=sp;admin=true}}}catch(_){}
   await load();
+  try{const me=Math.random().toString(36).slice(2);const ch=sb.channel('online',{config:{presence:{key:me}}});
+    ch.on('presence',{event:'sync'},()=>{const n=Object.keys(ch.presenceState()).length;$('#online').textContent=n?'● '+n+' online':''})
+      .subscribe(st=>{if(st==='SUBSCRIBED')ch.track({at:Date.now()})});}catch(_){}
   setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea,select'))load()},30000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 })();
