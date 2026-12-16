@@ -499,7 +499,7 @@ function balance(ids,variant){
 const FORMS=['1-3-2-1','1-3-1-2','1-2-3-1','1-2-2-2'];const DEF_FORM='1-3-2-1';
 function slotPos(form,side){
   const cols=String(form||DEF_FORM).split('-').map(Number);const out=[];
-  const x0=6,x1=42,y0=4,y1=96;
+  const x0=8,x1=42,y0=4,y1=96;
   const X5=[4,15,26,33,44];
   cols.forEach((k,ci)=>{const x=cols.length===5?X5[ci]:cols.length>1?x0+(x1-x0)*ci/(cols.length-1):x0;const wide=cols.length===5&&ci===2&&k===2;for(let j=0;j<k;j++){const y=wide?(j?90:10):y0+(y1-y0)*(j+1)/(k+1);out.push([side==='A'?x:100-x,y])}});
   return out;
@@ -821,19 +821,27 @@ document.addEventListener('pointerdown',e=>{
   const g=el.cloneNode(true);g.classList.add('ghost');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.width=el.offsetWidth+'px';document.body.appendChild(g);
   drag={src:el.dataset.drag,g,x:e.clientX,y:e.clientY,moved:false};
 });
+function dropAt(x,y){
+  const t=document.elementFromPoint(x,y);let dz=t&&t.closest('[data-drop]');
+  if(dz&&dz.dataset.drop.startsWith('slot'))return dz;
+  const f=$('#fld');if(!f)return dz;const r=f.getBoundingClientRect(),pad=30;
+  if(x<r.left-pad||x>r.right+pad||y<r.top-pad||y>r.bottom+pad)return dz;
+  let best=null,bd=Infinity;f.querySelectorAll('.sl[data-drop]').forEach(s=>{const b=s.getBoundingClientRect(),d=Math.hypot(x-(b.left+b.width/2),y-(b.top+b.height/2));if(d<bd){bd=d;best=s}});
+  return bd<Math.max(48,r.width*.13)?best:dz;
+}
 document.addEventListener('pointermove',e=>{
   if(!drag)return;
   drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
   if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6)drag.moved=true;
   document.querySelectorAll('.sl.hot').forEach(x=>x.classList.remove('hot'));
-  const t=document.elementFromPoint(e.clientX,e.clientY);const d=t&&t.closest('[data-drop^="slot"]');if(d)d.classList.add('hot');
+  const d=dropAt(e.clientX,e.clientY);if(d&&d.dataset.drop.startsWith('slot'))d.classList.add('hot');
 });
 async function endDrag(e){
   if(!drag)return;const dr=drag;drag=null;dr.g.remove();
   document.querySelectorAll('.sl.hot').forEach(x=>x.classList.remove('hot'));
   if(!dr.moved)return;
   const m=planned();if(!m)return;
-  const t=document.elementFromPoint(e.clientX,e.clientY);const dz=t&&t.closest('[data-drop]');if(!dz)return;
+  const dz=dropAt(e.clientX,e.clientY);if(!dz)return;
   const A=slots(m,'A'),B=slots(m,'B');const arr=s=>s==='A'?A:B;
   const src=dr.src.split(':'),dst=dz.dataset.drop.split(':');
   let id=null;
