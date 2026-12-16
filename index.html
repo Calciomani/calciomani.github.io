@@ -250,7 +250,11 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .bub2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#111;font:700 13px "Barlow Condensed",sans-serif;padding:2px 7px;border-radius:8px;white-space:nowrap;animation:pop 1.4s ease forwards;pointer-events:none;z-index:9}
   .strip button:has(.bub2){z-index:8}
   .ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);opacity:.92}
-  .forms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+  .forms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;align-items:center}
+  .fsel{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:2px 4px 2px 10px;font:400 16px Bangers,sans-serif;letter-spacing:1px;border:2px solid #111;color:#111}
+  .fsel.A{background:#fff}.fsel.B{background:#111;color:#fff;border-color:#555}
+  .fsel select{min-height:32px;width:auto;padding:2px 6px;border-radius:14px;border:0;font:600 15px Fredoka,sans-serif;background:rgba(127,127,127,.18);color:inherit}
+  .fsel.B select option{color:#111}
   .forms button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:13px}
   .forms button.on{background:#fff;color:#111}
   </style>
@@ -516,6 +520,7 @@ function balance(ids,variant){
 
 /* ---------- campo ---------- */
 const FORMS=['1-3-2-1','1-3-1-2','1-2-3-1','1-2-2-2'];const DEF_FORM='1-3-2-1';
+const formOf=(m,k)=>(m&&FORMS.includes(m['form'+k])&&m['form'+k])||(m&&FORMS.includes(m.form)&&m.form)||DEF_FORM;
 function slotPos(form,side){
   const cols=String(form||DEF_FORM).split('-').map(Number);const out=[];
   const x0=8,x1=42,y0=4,y1=96;
@@ -596,17 +601,18 @@ function renderHero(){
   const w=m?wxOf(m):null;
   $('#b-wx').textContent=wxText(w)?((w.fc?'Previsione: ':'')+wxText(w)):'';
   {const sc=scene(w,d);if(sc!==null){$('#scene').outerHTML=sc.replace('id="scene-in"','id="scene"')}const cap=$('#scene .cap');if(cap)cap.textContent='Via Prasca, Quarto'}
-  const form=(m&&FORMS.includes(m.form)&&m.form)||DEF_FORM;
-  const A=slots(m,'A'),B=slots(m,'B'),pa=slotPos(form,'A'),pb=slotPos(form,'B');
+  const fA=formOf(m,'A'),fB=formOf(m,'B');
+  const A=slots(m,'A'),B=slots(m,'B'),pa=slotPos(fA,'A'),pb=slotPos(fB,'B');
   const T=themeOf(m),S=seasonOf(m&&m.date);curTheme=T;curSeason=S;
   $('#fld').className='fld '+S+' th-'+T.id;
   {const bl=$('#below'),k=T.id+'|'+S;if(bl.dataset.k!==k){bl.dataset.k=k;bl.innerHTML=T.below(S)}}
   $('#fld').innerHTML=fieldSvg(T,S)+seasonFx(S)+A.map((id,i)=>slotHtml(id,'A',i,pa[i][0],pa[i][1])).join('')+B.map((id,i)=>slotHtml(id,'B',i,pb[i][0],pb[i][1])).join('')+`<span class="tl a">Bianchi</span><span class="tl b">Scuri</span><button id="baffo" style="${T.btn}" aria-label="${T.who}"></button>`+(!admin&&!(A.some(Boolean)||B.some(Boolean))?'<div class="nof">Formazione non ancora pronta</div>':'');
   $('#swaphint').hidden=!(admin&&m);
-  $('#forms').innerHTML=admin&&m?FORMS.map(f=>`<button data-form="${f}" class="${f===form?'on':''}">${f.slice(2)}</button>`).join('')+'<button id="p-make">Proponi squadre</button><button id="p-clear">Svuota campo</button>':'';
+  const fsel=(k,cur)=>`<label class="fsel ${k}"><span>${k==='A'?'Bianchi':'Scuri'}</span><select data-fs="${k}" aria-label="Modulo ${k==='A'?'Bianchi':'Scuri'}">${FORMS.map(f=>`<option value="${f}"${f===cur?' selected':''}>${f.slice(2)}</option>`).join('')}</select></label>`;
+  $('#forms').innerHTML=admin&&m?fsel('A',fA)+fsel('B',fB)+'<button id="p-make">Proponi squadre</button><button id="p-clear">Svuota campo</button>':'';
   const has=m&&(A.some(Boolean)||B.some(Boolean));
   const txt=has?waText(m):'';
-  $('#h-actions').innerHTML=has?`<button class="btn acc" id="h-img">Condividi immagine per WhatsApp</button><button class="btn" id="h-copy" style="margin-top:8px;background:#fff;color:#111">Copia testo per WhatsApp</button>`:'';
+  $('#h-actions').innerHTML=has?`<button class="btn acc" id="h-img">Condividi su WhatsApp</button>`:'';
 }
 
 function renderTable(){
@@ -877,6 +883,9 @@ async function endDrag(e){
   await saveSlots(m,A,B);
 }
 document.addEventListener('pointerup',endDrag);
+document.addEventListener('change',async e=>{const el=e.target.closest&&e.target.closest('select[data-fs]');if(!el)return;const m=planned();if(!m)return;
+  const k=el.dataset.fs,cur=slots(m,k).filter(Boolean),n=Array(7).fill(null);cur.forEach((x,i)=>n[i]=x);
+  const A=k==='A'?n:slots(m,'A'),B=k==='B'?n:slots(m,'B');await saveSlots(m,A,B,{['form'+k]:el.value});});
 document.addEventListener('pointercancel',()=>{if(drag){drag.g.remove();drag=null}});
 
 document.addEventListener('click',e=>{
@@ -946,8 +955,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
 /* ---------- immagine della formazione ---------- */
 function formSvg(m,photos){
-  const T=themeOf(m),S=seasonOf(m.date),form=(FORMS.includes(m.form)&&m.form)||DEF_FORM;
-  const A=slots(m,'A'),B=slots(m,'B'),pa=slotPos(form,'A'),pb=slotPos(form,'B');
+  const T=themeOf(m),S=seasonOf(m.date);
+  const A=slots(m,'A'),B=slots(m,'B'),pa=slotPos(formOf(m,'A'),'A'),pb=slotPos(formOf(m,'B'),'B');
   const X=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const okPh=p=>photos&&p&&/^data:image\/(jpeg|png|webp);base64,/.test(p.photo||'');
   let n=0;const tok=(id,side,x,y)=>{if(!id)return'';const p=byId(id),cx=x*4,cy=44+y*2.68,w=side==='A';const k='c'+(n++);
