@@ -287,15 +287,25 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 </div>
 
 <style>
-.board{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:#1b1b1b;border-radius:14px;padding:14px 10px;margin:10px 0;box-shadow:inset 0 0 0 4px #3a3a3a}
+.boardw{display:flex;align-items:flex-end;gap:2px;margin:10px 0}
+.boardw .board{flex:1;margin:0}
+.chl{width:52px;flex:none;background:none;border:0;padding:0;position:relative;-webkit-tap-highlight-color:transparent}
+.chl svg{width:100%;height:auto;display:block;transform-origin:50% 100%}
+.chl.jmp svg{animation:cjmp .7s ease}.chl.spn svg{animation:cspn .8s ease}.chl.spl svg{animation:cspl .9s ease}.chl.toss .pp:first-child{animation:ctoss 1s ease}
+@keyframes cjmp{40%{transform:translateY(-34px) scaleY(1.05)}70%{transform:translateY(0) scaleY(.9)}}
+@keyframes cspn{to{transform:rotate(360deg)}}
+@keyframes cspl{30%,70%{transform:scaleY(.72) scaleX(1.18)}}
+@keyframes ctoss{40%{transform:translateY(-60px) rotate(240deg)}100%{transform:none}}
+.chl .bub2{bottom:100%;font-size:12px;z-index:3}
+.board{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center;background:#1b1b1b;border-radius:14px;padding:12px 6px;box-shadow:inset 0 0 0 4px #3a3a3a}
 .bt{display:grid;justify-items:center;gap:8px}
 .bt .tn{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:2px;padding:1px 10px;border-radius:4px}
 .bt .tn.a{background:#fff;color:#111}.bt .tn.b{background:#000;color:#fff;border:1px solid #666}
-.flip{position:relative;width:76px;height:96px;background:#fff;color:#111;border-radius:8px;font:700 78px/96px "Barlow Condensed",sans-serif;text-align:center;box-shadow:0 3px 0 #999;perspective:300px}
+.flip{position:relative;width:58px;height:76px;background:#fff;color:#111;border-radius:8px;font:700 62px/76px "Barlow Condensed",sans-serif;text-align:center;box-shadow:0 3px 0 #999;perspective:300px}
 .flip::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #1b1b1b}
 .flip.go{animation:flp .45s ease}
 @keyframes flp{0%{transform:rotateX(0)}45%{transform:rotateX(-90deg)}55%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
-.pm{display:flex;gap:8px}.pm button{width:44px;height:40px;border-radius:8px;border:0;background:#3a3a3a;color:#fff;font:700 22px/1 Inter,sans-serif}
+.pm{display:flex;gap:6px}.pm button{width:38px;height:38px;border-radius:8px;border:0;background:#3a3a3a;color:#fff;font:700 22px/1 Inter,sans-serif}
 .board .sep{font:700 44px "Barlow Condensed",sans-serif;color:#fff}
 .rainq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .rainq button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:14px}
@@ -316,11 +326,13 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 <div class="panel adm" id="res" hidden>
   <h3>Com'è finita?</h3>
   <p class="small mut" id="r-when"></p>
+  <div class="boardw"><button class="chl" aria-label="Cheerleader"></button>
   <div class="board">
     <div class="bt"><span class="tn a">BIANCHI</span><div class="flip" id="fa">0</div><div class="pm"><button data-sc="a" data-dv="-1" aria-label="Meno gol Bianchi">−</button><button data-sc="a" data-dv="1" aria-label="Più gol Bianchi">+</button></div></div>
     <div class="sep">–</div>
     <div class="bt"><span class="tn b">SCURI</span><div class="flip" id="fb">0</div><div class="pm"><button data-sc="b" data-dv="-1" aria-label="Meno gol Scuri">−</button><button data-sc="b" data-dv="1" aria-label="Più gol Scuri">+</button></div></div>
   </div>
+  <button class="chl" aria-label="Cheerleader"></button></div>
   <div class="rainq"><span class="small mut">Ha piovuto?</span><button data-rain="0">No</button><button data-rain="1">Sì</button><span class="small mut" id="r-wxinfo"></span></div>
   <label>Una squadra ha giocato con uno in meno? (es. infortunio a inizio partita)<select id="r-short"><option value="">No, eravamo pari</option><option value="A">Bianchi con uno in meno</option><option value="B">Scuri con uno in meno</option></select></label>
   <div class="row"><button class="btn pri" id="r-save">Salva risultato</button><button class="btn warn" id="r-skip">Partita saltata</button></div>
@@ -661,9 +673,11 @@ function renderMatches(){
 
 let picked=new Set();
 function renderPrep(){
-  $('#prep').hidden=!admin;$('#res').hidden=true;
-  if(!admin)return;
+  $('#res').hidden=true;
   const m=planned();
+  $('#prep').hidden=!admin||!!(m&&(m.teamA||[]).length&&(m.teamB||[]).length);
+  if(!admin)return;
+  document.querySelectorAll('.chl:empty').forEach((b,i)=>b.innerHTML=cheerSvg(i?'#1e88e5':'#e6ff3a'));
   if(m&&m.teamA&&m.teamA.length){
     $('#res').hidden=false;
     $('#r-when').textContent=fmtD(m.date)+(m.campo?' · '+m.campo:'');
@@ -1105,6 +1119,8 @@ document.addEventListener('click',async e=>{
   const d=t.dataset;
   if(t.id==='h-copy'){const m=shown();const txt=waText(m);try{await navigator.clipboard.writeText(txt);toast('Copiato: incollalo nel gruppo')}catch(_){const b=$('#copybox');b.hidden=false;b.value=txt;b.select();toast('Seleziona e copia il testo')}return}
   if(t.closest&&t.closest('#logoball')){const b=$('#logoball');b.classList.remove('spin');void b.getBoundingClientRect();b.classList.add('spin');return}
+  if(t.closest&&t.closest('.chl')){const c=t.closest('.chl'),fx=pick(['jmp','spn','spl','toss']);['jmp','spn','spl','toss'].forEach(x=>c.classList.remove(x));void c.offsetWidth;c.classList.add(fx);
+    c.querySelectorAll('.bub2').forEach(x=>x.remove());if(Math.random()<.6){const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Forza Bianchi!','Vai Scuri!','Dai ragazzi!','C-A-L-C-I-O!','Olè!','Un altro gol!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
   if(t.id==='baffo'){characterTap();return}
   if(t.id==='h-img'){shareImg(shown());return}
   if(t.id==='l-reset'){const m=planned();if(!m)return;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sicuro? Si cancellano lista e formazione';return}if(await del('matches/'+m.id))toast('Lista annullata');return}
