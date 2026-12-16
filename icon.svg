@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="110" fill="#111"/>
+<defs><clipPath id="sq"><rect width="512" height="512" rx="110"/></clipPath><radialGradient id="bgr" cx=".3" cy=".25" r=".95"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfc4c9"/></radialGradient></defs><g clip-path="url(#sq)"><rect width="512" height="512" fill="url(#bgr)"/><path d="M64.9 3.7L79.2 -49.4 M101.9 49.4L156.9 46.5 M69.9 98.7L89.6 150.0 M13.1 83.5L-29.6 118.1 M10.1 24.8L-36.1 -5.2 M447.1 3.7L432.8 -49.4 M501.9 24.8L548.1 -5.2 M498.9 83.5L541.6 118.1 M442.1 98.7L422.4 150.0 M410.1 49.4L355.1 46.5 M30.0 250.0L30.0 195.0 M77.6 284.5L129.9 267.6 M59.4 340.5L91.7 384.9 M0.6 340.5L-31.7 384.9 M-17.6 284.5L-69.9 267.6 M482.0 250.0L482.0 195.0 M529.6 284.5L581.9 267.6 M511.4 340.5L543.7 384.9 M452.6 340.5L420.3 384.9 M434.4 284.5L382.1 267.6 M139.4 447.5L171.7 403.1 M157.6 503.5L209.9 520.4 M110.0 538.0L110.0 593.0 M62.4 503.5L10.1 520.4 M80.6 447.5L48.3 403.1 M372.6 447.5L340.3 403.1 M431.4 447.5L463.7 403.1 M449.6 503.5L501.9 520.4 M402.0 538.0L402.0 593.0 M354.4 503.5L302.1 520.4 M285.4 -60.5L317.7 -104.9 M303.6 -4.5L355.9 12.4 M256.0 30.0L256.0 85.0 M208.4 -4.5L156.1 12.4 M226.6 -60.5L194.3 -104.9" stroke="#2a2a2a" stroke-width="7" fill="none" stroke-linecap="round"/><polygon points="64.9,3.7 101.9,49.4 69.9,98.7 13.1,83.5 10.1,24.8" fill="#111"/><polygon points="447.1,3.7 501.9,24.8 498.9,83.5 442.1,98.7 410.1,49.4" fill="#111"/><polygon points="30.0,250.0 77.6,284.5 59.4,340.5 0.6,340.5 -17.6,284.5" fill="#111"/><polygon points="482.0,250.0 529.6,284.5 511.4,340.5 452.6,340.5 434.4,284.5" fill="#111"/><polygon points="139.4,447.5 157.6,503.5 110.0,538.0 62.4,503.5 80.6,447.5" fill="#111"/><polygon points="372.6,447.5 431.4,447.5 449.6,503.5 402.0,538.0 354.4,503.5" fill="#111"/><polygon points="285.4,-60.5 303.6,-4.5 256.0,30.0 208.4,-4.5 226.6,-60.5" fill="#111"/></g><rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="#111" stroke-width="8"/><g>
 <defs><clipPath id="sh"><path d="M256 26 L470 88 V250 Q470 410 256 492 Q42 410 42 250 V88Z"/></clipPath></defs>
-<path d="M256 26 L470 88 V250 Q470 410 256 492 Q42 410 42 250 V88Z" fill="#1c7a3a"/>
+<path d="M256 26 L470 88 V250 Q470 410 256 492 Q42 410 42 250 V88Z" fill="#1c7a3a" stroke="#111" stroke-width="16" stroke-linejoin="round"/>
 <g clip-path="url(#sh)">
 <rect width="256" height="512" fill="#fff" opacity=".08"/>
 <rect y="380" width="512" height="140" fill="#17692f"/><path d="M0 380 H512" stroke="#fff" stroke-width="7" opacity=".8"/>
@@ -18,10 +18,18 @@
 <rect x="60" y="440" width="102" height="30" rx="8" fill="#d5392c" stroke="#111" stroke-width="6"/>
 <path d="M66 470 v18 M78 470 v20 M90 470 v18 M102 470 v20 M114 470 v18 M126 470 v20 M138 470 v18 M150 470 v20" stroke="#e8c070" stroke-width="5"/>
 <path d="M216 420 L208 470" stroke="#1b3a6b" stroke-width="22" stroke-linecap="round"/>
+
 <path d="M192 472 h34" stroke="#111" stroke-width="16" stroke-linecap="round"/>
+
+
 <circle cx="352" cy="452" r="36" fill="#fff" stroke="#111" stroke-width="6"/><polygon points="352,432 371,446 364,468 340,468 333,446" fill="#111"/><path d="M333 446 L318 441 M371 446 L386 441 M340 468 L332 481 M364 468 L372 481" stroke="#111" stroke-width="4"/><path d="M296 420 L330 414" stroke="#1b3a6b" stroke-width="22" stroke-linecap="round"/><path d="M326 414 h40" stroke="#111" stroke-width="18" stroke-linecap="round"/><rect x="196" y="320" width="120" height="110" rx="30" fill="#fff" stroke="#111" stroke-width="8"/><path d="M310 345 Q340 360 350 400" stroke="#fff" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="352" cy="408" r="17" fill="#f2c9a0" stroke="#111" stroke-width="6"/>
 <path d="M200 345 Q160 330 120 300" stroke="#fff" stroke-width="26" stroke-linecap="round" fill="none"/>
 <circle cx="113" cy="298" r="18" fill="#f2c9a0" stroke="#111" stroke-width="6"/>
+
+
+
+
+
 <circle cx="256" cy="215" r="112" fill="#f2c9a0" stroke="#111" stroke-width="9"/>
 <path d="M144 205 Q140 160 160 140 Q172 112 205 106 Q230 92 256 98 Q284 90 310 104 Q342 112 354 138 Q374 160 368 205 Q356 186 344 192 Q336 168 314 172 Q298 156 278 164 Q262 150 246 162 Q226 152 210 168 Q188 166 178 186 Q160 182 144 205Z" fill="#8c8c8c" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M190 128 q14 -10 28 0 M240 116 q14 -10 28 0 M292 124 q14 -10 28 0" stroke="#6a6a6a" stroke-width="4" fill="none"/>
 <ellipse cx="146" cy="222" rx="14" ry="22" fill="#f2c9a0" stroke="#111" stroke-width="7"/>
@@ -35,9 +43,10 @@
 <circle cx="200" cy="250" r="12" fill="#e9a98a" opacity=".55"/><circle cx="312" cy="250" r="12" fill="#e9a98a" opacity=".55"/><ellipse cx="256" cy="242" rx="16" ry="13" fill="#e8a882" stroke="#111" stroke-width="5"/>
 <path d="M256 258 Q226 248 196 264 Q180 274 172 264 Q182 298 218 288 Q240 282 256 272 Q272 282 294 288 Q330 298 340 264 Q332 274 316 264 Q286 248 256 258Z" fill="#8c8c8c" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
 <path d="M232 300 Q256 314 280 300" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+
 </g>
 </g>
 <path d="M256 26 L470 88 V250 Q470 410 256 492 Q42 410 42 250 V88Z" fill="none" stroke="#fff" stroke-width="12"/>
 <path d="M96 70 H416 L436 128 H76Z" fill="#e6ff3a" stroke="#111" stroke-width="6"/>
 <text x="256" y="117" font-family="Arial Black,Arial" font-weight="900" font-size="44" text-anchor="middle" fill="#111">CALCIOMANI</text>
-</svg>
+</g></svg>

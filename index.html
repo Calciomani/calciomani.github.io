@@ -408,6 +408,8 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .pgrid .pc:has(.gedit){grid-column:1/-1}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
 .pc .head{display:flex;gap:8px;align-items:center}
+.wa{display:inline-flex;vertical-align:middle;margin-left:4px}
+svg.avs{border-radius:50%;flex:none;display:inline-block;vertical-align:middle;padding:0;background:none}
 .av2{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--pitch);background:#dff0e3}
 .av2.big{width:64px;height:64px}
 .hofc{background:var(--card);border:3px solid var(--ol);border-radius:16px;padding:14px;margin:14px 5px 14px 0;box-shadow:5px 5px 0 var(--ol)}
@@ -513,7 +515,7 @@ const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;
 const SB_URL='https://besfkfqrmqksagymazlu.supabase.co',SB_KEY='sb_publishable_PeV5UxOj7tQD_MLuhuleAA_BsIw0od1';
 let sb=null,assets=true,admin=false,pin='';
 const LAT=44.3965,LON=8.9974,fc={}; // Campo: Via Stefano Prasca 64, Genova Quarto
-let P=[],M=[],C={campo:'Campo G. Mora, Via Stefano Prasca 64',ora:'21:30',officialFrom:'2027-02-04',minPct:30,k:32,histN:13};
+let PH={};let P=[],M=[],C={campo:'Campo G. Mora, Via Stefano Prasca 64',ora:'21:30',officialFrom:'2027-02-04',minPct:30,k:32,histN:13};
 let draft=null,sel=null,filledFor=null,stats=null,HID={};
 const ROLES=['Portiere','Difensore','Ala','Centrocampista','Attaccante','Jolly'];
 const got={p:0,m:0};
@@ -521,7 +523,7 @@ const got={p:0,m:0};
 const byId=id=>P.find(p=>p.id===id);
 const nm=p=>p?(p.nick||p.name||'?'):'?';
 const initials=p=>{const s=nm(p).trim();const w=s.split(/\s+/);return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase()};
-const avatar=(p,cls='av')=>p&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo||'')?`<img class="${cls}" src="${p.photo}" alt="">`:`<span class="${cls}">${esc(initials(p))}</span>`;
+const avatar=(p,cls='av')=>p&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo||'')?`<img class="${cls}" src="${p.photo}" alt="">`:avatarSvg(avOf(p||{}),cls+' avs');
 const toast=t=>{$('#toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',2600)};
 
 /* ---------- punteggi ---------- */
@@ -585,7 +587,7 @@ function slotPos(form,side){
   return out;
 }
 const slots=(m,side)=>{const a=(m&&(side==='A'?m.slotA:m.slotB))||[];const r=Array(7).fill(null);for(let i=0;i<7;i++)r[i]=a[i]||null;return r};
-const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&p.av&&!p.photo?avatarSvg({...p.av,shirt:side==='A'?'bianca':'nera'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
+const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!p.photo?avatarSvg({...avOf(p),shirt:side==='A'?'bianca':'nera'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
 const shown=()=>planned();
 const planned=()=>M.filter(m=>m.status==='planned').sort(byDate)[0]||null;
 const SKY=c=>c===0?'Sole':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
@@ -683,7 +685,7 @@ function renderTable(){
   const ids=Object.keys(tab).filter(i=>tab[i].pg>0);
   const sorter=(a,b)=>tab[b].pt-tab[a].pt||tab[b].pg-tab[a].pg||rating(b)-rating(a);
   const q=ids.filter(i=>tab[i].pg>=min).sort(sorter),o=ids.filter(i=>tab[i].pg<min).sort(sorter);
-  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th>V-N-P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${(p&&p.av&&!p.photo?avatarSvg(p.av,'av av2'):avatar(p))}<div><b>${esc(nm(p))}</b><span class="small mut">${role(i)?esc(role(i))+' · ':''}Elo ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td>${r.v}-${r.n}-${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
+  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th>V-N-P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${(p&&!p.photo?avatarSvg(avOf(p),'av av2'):avatar(p))}<div><b>${esc(nm(p))}</b><span class="small mut">${role(i)?esc(role(i))+' · ':''}Elo ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td>${r.v}-${r.n}-${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
   $('#c-table').innerHTML=q.length?tbl(q):'<p class="mut">Ancora nessuna partita: il pallone è fermo a centrocampo ⚽</p>';
   $('#c-occ').innerHTML=o.length?`<h3 style="margin:18px 0 6px">Occasionali</h3><p class="small mut">Meno di ${min} presenze su ${n}.</p>`+tbl(o):'';
 }
@@ -693,7 +695,7 @@ function lastSeen(id){const m=M.filter(m=>m.status==='played'&&[...(m.teamA||[])
 function card(p,s,lite){
   const f=(s.F[p.id]||[]).slice(-5);const ed=admin&&editing===p.id;
   const sel=ROLES.map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('');
-  return `<div class="pc${admin?' ed':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}><div class="head">${avatar(p)}${p.av?avatarSvg(p.av,'av2'):''}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
+  return `<div class="pc${admin?' ed':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}><div class="head">${p.photo?avatar(p):''}${ed?'':avatarSvg(avOf(p),'av2')}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${PH[p.id]?`<a class="wa" href="https://wa.me/${esc((PH[p.id].startsWith('+')?PH[p.id].slice(1):(PH[p.id].startsWith('00')?PH[p.id].slice(2):'39'+PH[p.id])))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 17.5l.8-2.6A5.6 5.6 0 1 1 10 17l-3 .5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.3c.2 1.6 1.7 3.4 3.6 3.9l.8-.9 1.2.6-.3 1c-2.6.3-5.6-2.5-5.6-5l1-.3.6 1.2z" fill="#fff"/></svg></a>`:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
     ${lite?`<div class="small">${p.role?esc(p.role):'<span class="mut">Ruolo da inserire</span>'}${lastSeen(p.id)?` · <span class="mut">ultima volta ${esc(fmtS(lastSeen(p.id)))}</span>`:''}</div>`:info(p)?`<div class="small">${info(p)}</div>`:(admin?'<div class="small mut">Scheda da completare</div>':'')}
     <div class="row" style="justify-content:space-between"><div><div class="elo">${pres(p.id)}</div><span class="small mut">presenze</span></div><div class="dots" title="Ultime partite">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div></div>
     ${ed&&lite?`<div class="gedit"><div class="grid2">
@@ -703,13 +705,13 @@ function card(p,s,lite){
       <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
     ${ed&&!lite?`<div class="gedit"><div class="grid2">
       <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
-      <label>Soprannome<input data-f="nick" value="${esc(p.nick||'')}"></label>
+      <label>Soprannome / mestiere<input data-f="nick" value="${esc(p.nick||'')}" placeholder="es. Panettiere"></label>
       <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label>
       <label>Età<input data-f="age" type="number" inputmode="numeric" value="${esc(p.age||'')}"></label>
       <label>Altezza (cm)<input data-f="height" type="number" inputmode="numeric" value="${esc(p.height||'')}"></label>
       <label>Peso (kg)<input data-f="weight" type="number" inputmode="numeric" value="${esc(p.weight||'')}"></label>
-      <label>Tipo<select data-f="guest"><option value=""${p.guest?'':' selected'}>Fisso</option><option value="1"${p.guest?' selected':''}>Ospite</option></select></label>
-      <label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label></div>${avEditor(p)}
+      <label>Cellulare (WhatsApp)<input data-f="phone" type="tel" inputmode="tel" value="${esc(PH[p.id]||'')}" placeholder="es. 333 1234567"></label>
+      <label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label></div>
       <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
   </div>`;
 }
@@ -1011,9 +1013,10 @@ document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').
 /* ---------- Baffo ---------- */
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
 const CHANGELOG=[
+ {v:'1.4',d:'16/12/2026',c:['Ogni giocatore ha un avatar diverso (provvisorio, poi personalizzato in base a foto e mestiere)','Scheda giocatore: campo "Soprannome / mestiere", cellulare con pulsante WhatsApp (visibile solo ai senatori)','Tolta la scelta fisso/ospite: la decide l\'app in base alle presenze']},
  {v:'1.3',d:'16/12/2026',c:['Hall of Fame spostata in una scheda dedicata (HOF) nel menu in basso, visibile a tutti','In campo ogni giocatore compare con il suo avatar disegnato','Immagine per WhatsApp: sotto il campo, l\'elenco dei Bianchi e degli Scuri con il modulo']},
  {v:'1.2',d:'16/12/2026',c:['Logo e animazione del gol cambiano con le stagioni (neve e cappello a Natale, berretto d\'inverno, fiori in primavera, sole e occhiali d\'estate, foglie d\'autunno)']},
- {v:'1.1',d:'16/12/2026',c:['Toccando il numero di versione si apre questo registro delle novità','Easter egg del logo: a volte compare un portiere e il tiro fa esplodere la porta','Hall of Fame in fondo alla Classifica: podio con le coppe di ogni campionato e premio presenza','Avatar disegnati nelle schede giocatori (capelli, barba, occhiali, cappello, dettagli del mestiere)']},
+ {v:'1.1',d:'16/12/2026',c:['Toccando il numero di versione si apre questo registro delle novità','Easter egg del logo: a volte compare un portiere e il tiro fa esplodere la porta','Hall of Fame in fondo alla Classifica: podio con le coppe di ogni campionato e premio presenza','Avatar disegnati per ogni giocatore']},
  {v:'1.0',d:'16/12/2026',c:['Lista presenze incollata da WhatsApp: giorno, ora, campo e giocatori letti in automatico','Formazione trascinando i nomi, modulo diverso per ogni squadra, "Proponi squadre" con valore Elo','Tabellone a numeri che girano con cheerleader e targhetta "Ora del Baffo"','Classifica a punti, stagioni da settembre a luglio, amichevoli, storico partite','Meteo automatico, tre campi con grafiche diverse e stagioni (Natale, inverno, primavera, estate, autunno)','Immagine della formazione da condividere su WhatsApp','Pagina Info con regole, valore Elo e contatti','Logo con pallone e porta, contatore delle persone online']}];
 const APP_VER=CHANGELOG[0].v,APP_DATE=CHANGELOG[0].d;
 document.getElementById('ver').textContent='v'+APP_VER;
@@ -1065,7 +1068,7 @@ function formSvg(m,photos){
   const X=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const okPh=p=>photos&&p&&/^data:image\/(jpeg|png|webp);base64,/.test(p.photo||'');
   let n=0;const tok=(id,side,x,y)=>{if(!id)return'';const p=byId(id),cx=x*4,cy=44+y*2.68,w=side==='A';const k='c'+(n++);
-    const face=(!okPh(p)&&p&&p.av)?avatarSvg({...p.av,shirt:w?'bianca':'nera'},'',w?'#ffffff':'#2a2a2a').replace(/^<svg class="[^"]*"/,`<svg x="${cx-13}" y="${cy-13}" width="26" height="26"`):okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
+    const face=(!okPh(p)&&p)?avatarSvg({...avOf(p),shirt:w?'bianca':'nera'},'',w?'#ffffff':'#2a2a2a').replace(/^<svg class="[^"]*"/,`<svg x="${cx-13}" y="${cy-13}" width="26" height="26"`):okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
     return `<circle cx="${cx}" cy="${cy}" r="14" fill="${w?'#fff':'#111'}" stroke="${w?'#cfd3d6':'#555'}" stroke-width="2"/>${face}<text x="${cx}" y="${cy+25}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${w?'#fff':'#111'}" stroke="${w?'#000':'#fff'}" stroke-width="2.2" paint-order="stroke">${X(nm(p))}</text>`};
   const field=fieldSvg(T,S).replace(/^<svg[^>]*>/,'<svg x="0" y="250" width="1080" height="864" viewBox="0 0 400 320" preserveAspectRatio="none" font-family="Arial,Helvetica,sans-serif">').replace(/<\/svg>$/,
     A.map((id,i)=>tok(id,'A',pa[i][0],pa[i][1])).join('')+B.map((id,i)=>tok(id,'B',pb[i][0],pb[i][1])).join('')
@@ -1269,6 +1272,11 @@ const AVO={
   extra:['nessuno','cravatta','stetoscopio','fischietto','matita','cuffie','grembiule'],
   shirt:{verde:'#1c7a3a',nera:'#1b1b1b',bianca:'#f4f4f4',blu:'#1e88e5',rossa:'#d5392c',gialla:'#e6ff3a'}
 };
+function avOf(p){if(p&&p.av)return p.av;let h=0;for(const ch of String(p&&p.id||'x'))h=(h*131+ch.charCodeAt(0))>>>0;
+  const r=n=>{h=(h*1103515245+12345)>>>0;return (h>>>8)%n};
+  const sk=Object.keys(AVO.skin),hc=Object.keys(AVO.hc);
+  const hair=['corti','corti','rasati','ricci','lunghi','codino','cresta','calvo'][r(8)];
+  return {skin:sk[[0,0,1,1,1,2,2,3][r(8)]],hair,hc:hc[[0,0,0,1,1,2,3,4][r(8)]],beard:['nessuna','nessuna','nessuna','barba','baffi','pizzetto','barba'][r(7)],glasses:['no','no','no','no','vista','sole'][r(6)]}}
 function avatarSvg(a,cls,bg){
   a=a||{};const sk=AVO.skin[a.skin]||AVO.skin.media,hc=AVO.hc[a.hc]||AVO.hc.castani,sh=AVO.shirt[a.shirt]||AVO.shirt.verde;
   const hair=a.hair||'corti',beard=a.beard||'nessuna',hat=a.hat||'nessuno',ex=a.extra||'nessuno',gl=a.glasses||'no';
@@ -1335,7 +1343,7 @@ const cupSvg=(c,s)=>`<svg viewBox="0 0 40 48" width="${s}" height="${s*1.2}" ari
 function renderHof(){
   const el=$('#hof');if(!el)return;const st=seasonTables(),today=ymd(new Date());
   const keys=Object.keys(st).map(Number).sort((a,b)=>b-a);
-  const ph=(i)=>{const p=byId(i)||{};return p.av?avatarSvg(p.av,'av2'):avatar(p)};
+  const ph=(i)=>{const p=byId(i)||{};return p.photo?avatar(p):avatarSvg(avOf(p),'av2')};
   const podium=t=>{const [a,b,c]=t.rank;const col=(i,pos,cl,h)=>i?`<div class="pod ${cl}"><div class="pcup">${cupSvg(['#f4c430','#c9ced6','#cd7f32'][pos-1],pos===1?34:26)}</div>${ph(i)}<b>${esc(nm(byId(i)))}</b><span class="small">${t.T[i].pt} pt</span><div class="step" style="height:${h}px">${pos}</div></div>`:'';
     return `<div class="podium">${col(b,2,'s',34)}${col(a,1,'g',50)}${col(c,3,'b',24)}</div>`};
   let html='';
@@ -1399,7 +1407,8 @@ document.addEventListener('click',async e=>{
   if(d.psave){
     const card=t.closest('.gedit'),p=byId(d.psave);const g=f=>{const el=card.querySelector(`[data-f="${f}"]`);return el?el.value:(f==='guest'?(p.guest?'1':''):(p[f]??''))};
     if(!g('name').trim()){toast('Il nome è obbligatorio');return}
-    const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};if(card.querySelector('.avedit')){const av=readAv(card);if(av)o.av=av;else delete o.av}
+    const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};
+    const phEl=card.querySelector('[data-f="phone"]');if(phEl){const ph=phEl.value.replace(/[^\d+]/g,'');if(ph!==(PH[p.id]||'')){try{const {error}=await sb.rpc('save_contact',{p_pin:pin,p_id:p.id,p_phone:ph});if(!error){if(ph)PH[p.id]=ph;else delete PH[p.id]}}catch(_){}}}
     if(await put('players/'+p.id,o)){editing=null;toast('Scheda salvata');renderGlist()}return;
   }
 });
@@ -1428,7 +1437,7 @@ async function load(){
   if(a.error||b.error){$('#status').textContent='Non riesco a leggere i dati. Riprova più tardi.';return}
   P=a.data.map(r=>({...r.data,id:r.id}));M=b.data.map(r=>{const m={...r.data,id:r.id};if(m.slotA)m.teamA=m.slotA.filter(Boolean);if(m.slotB)m.teamB=m.slotB.filter(Boolean);m.teamA=m.teamA||[];m.teamB=m.teamB||[];return m});
   const cf=(c.data||[]).find(r=>r.id==='main');if(cf)C={...C,...cf.data};
-  if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}}
+  if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}try{const {data:cd}=await sb.rpc('get_contacts',{p_pin:pin});PH={};(cd||[]).forEach(r=>PH[r.id]=r.phone)}catch(_){}}
   $('#status').textContent='';render();
 }
 function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&!['#','#classifica','#hof'].includes(location.hash))location.hash='';route()}
