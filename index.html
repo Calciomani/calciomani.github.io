@@ -37,7 +37,7 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .panel{background:var(--card);border:3px solid var(--ol);border-radius:16px;padding:16px;margin:18px 5px 18px 0;box-shadow:5px 5px 0 var(--ol)}
 .view{display:none}.view.on{display:block}
 body.guest #pool,body.guest #swaphint,body.guest #h-actions,body.guest nav.tabs a[data-v=giocatori],body.guest nav.tabs a[data-v=gestione]{display:none!important}
-body.guest nav.tabs{grid-template-columns:repeat(2,1fr)}
+body.guest nav.tabs{grid-template-columns:repeat(3,1fr)}
 .nof{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;text-align:center;width:80%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -410,7 +410,6 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .pc .head{display:flex;gap:8px;align-items:center}
 .av2{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--pitch);background:#dff0e3}
 .av2.big{width:64px;height:64px}
-.demob{position:sticky;top:0;z-index:40;background:#ff7a1a;color:#111;text-align:center;font:700 13px Fredoka,sans-serif;padding:4px}
 .hofc{background:var(--card);border:3px solid var(--ol);border-radius:16px;padding:14px;margin:14px 5px 14px 0;box-shadow:5px 5px 0 var(--ol)}
 .hofc.live{border-style:dashed;box-shadow:none}
 .hofc h3{margin-bottom:8px}
@@ -462,10 +461,14 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 </section>
   <h2 style="margin-top:20px">Partite giocate</h2>
   <div id="mlist"></div>
-  <h2 style="margin-top:24px">Hall of Fame</h2>
-  <div id="hof"></div>
 </div>
 </section>
+
+<!-- HALL OF FAME -->
+<section id="v-hof" class="view"><div class="wrap"><div style="height:14px"></div>
+  <h2>Hall of Fame 🏆</h2><p class="small mut">I podi di ogni campionato e i premi di fine stagione.</p>
+  <div id="hof"></div>
+</div></section>
 
 <!-- GESTIONE -->
 <section id="v-gestione" class="view">
@@ -480,8 +483,8 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 #g-info .panel{box-shadow:none;border-width:1px;border-color:var(--line)}
 #g-info h3{font:700 19px/1.3 Fredoka,sans-serif;letter-spacing:0;margin-bottom:6px}
 #g-info p{margin:0 0 8px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:4px solid var(--ol);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{min-height:56px;display:grid;place-items:center;text-decoration:none;color:var(--mut);font:400 20px Bangers,sans-serif;letter-spacing:1px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:4px solid var(--ol);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{min-height:56px;display:grid;place-items:center;text-decoration:none;color:var(--mut);font:400 17px Bangers,sans-serif;letter-spacing:.5px}
 nav.tabs a.on{background:var(--acc);color:#111}
 nav.tabs a>span{display:grid;justify-items:center;line-height:1.05}
 #online{font:600 10px Fredoka,sans-serif;letter-spacing:0;color:#1c7a3a;white-space:nowrap}
@@ -489,7 +492,7 @@ nav.tabs a>span{display:grid;justify-items:center;line-height:1.05}
 #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
 #toast:empty{display:none}
 </style>
-<nav class="tabs"><a href="#" data-v="home" class="on"><span>Home<small id="online"></small></span></a><a href="#classifica" data-v="classifica">Classifica</a><a href="#giocatori" data-v="giocatori">Giocatori</a><a href="#gestione" data-v="gestione">Info</a></nav>
+<nav class="tabs"><a href="#" data-v="home" class="on"><span>Home<small id="online"></small></span></a><a href="#classifica" data-v="classifica">Classifica</a><a href="#hof" data-v="hof">HOF</a><a href="#giocatori" data-v="giocatori">Giocatori</a><a href="#gestione" data-v="gestione">Info</a></nav>
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -582,7 +585,7 @@ function slotPos(form,side){
   return out;
 }
 const slots=(m,side)=>{const a=(m&&(side==='A'?m.slotA:m.slotB))||[];const r=Array(7).fill(null);for(let i=0;i<7;i++)r[i]=a[i]||null;return r};
-const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${avatar(p)}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
+const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&p.av&&!p.photo?avatarSvg({...p.av,shirt:side==='A'?'bianca':'nera'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
 const shown=()=>planned();
 const planned=()=>M.filter(m=>m.status==='planned').sort(byDate)[0]||null;
 const SKY=c=>c===0?'Sole':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
@@ -782,7 +785,7 @@ function render(){
 /* ---------- routing ---------- */
 function route(){
   const v=(location.hash||'').slice(1)||'home';
-  const ok=(document.body.classList.contains('guest')?['home','classifica']:['home','classifica','giocatori','gestione']).includes(v)?v:'home';
+  const ok=(document.body.classList.contains('guest')?['home','classifica','hof']:['home','classifica','hof','giocatori','gestione']).includes(v)?v:'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
   window.scrollTo(0,0);
@@ -791,7 +794,6 @@ addEventListener('hashchange',route);route();
 
 /* ---------- scritture ---------- */
 async function put(path,data,quiet){
-  if(DEMO){const [t,id]=path.split('/');const L=t==='players'?P:M;const i=L.findIndex(x=>x.id===id);const o={...data,id};if(t==='matches'){if(o.slotA)o.teamA=o.slotA.filter(Boolean);if(o.slotB)o.teamB=o.slotB.filter(Boolean)}if(i>=0)L[i]=o;else L.push(o);if(!quiet)render();return true}
   if(!sb){toast('Database non collegato');return false}
   const [t,id]=path.split('/');
   const {error}=await sb.rpc('save_doc',{p_pin:pin,p_table:t,p_id:id,p_data:data});
@@ -799,7 +801,6 @@ async function put(path,data,quiet){
   if(!quiet)await load();return true;
 }
 async function del(path){
-  if(DEMO){const [t,id]=path.split('/');if(t==='matches')M=M.filter(x=>x.id!==id);render();return true}
   const [t,id]=path.split('/');
   const {error}=await sb.rpc('delete_doc',{p_pin:pin,p_table:t,p_id:id});
   if(error){toast('Eliminazione non riuscita');return false}
@@ -1010,8 +1011,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').
 /* ---------- Baffo ---------- */
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
 const CHANGELOG=[
+ {v:'1.3',d:'16/12/2026',c:['Hall of Fame spostata in una scheda dedicata (HOF) nel menu in basso, visibile a tutti','In campo ogni giocatore compare con il suo avatar disegnato','Immagine per WhatsApp: sotto il campo, l\'elenco dei Bianchi e degli Scuri con il modulo']},
  {v:'1.2',d:'16/12/2026',c:['Logo e animazione del gol cambiano con le stagioni (neve e cappello a Natale, berretto d\'inverno, fiori in primavera, sole e occhiali d\'estate, foglie d\'autunno)']},
- {v:'1.1',d:'16/12/2026',c:['Toccando il numero di versione si apre questo registro delle novità','Easter egg del logo: a volte compare un portiere e il tiro fa esplodere la porta','Hall of Fame in fondo alla Classifica: podio con le coppe di ogni campionato e premio presenza','Avatar disegnati nelle schede giocatori (capelli, barba, occhiali, cappello, dettagli del mestiere)','Modalità demo con dati inventati: aggiungi ?demo=1 all\'indirizzo']},
+ {v:'1.1',d:'16/12/2026',c:['Toccando il numero di versione si apre questo registro delle novità','Easter egg del logo: a volte compare un portiere e il tiro fa esplodere la porta','Hall of Fame in fondo alla Classifica: podio con le coppe di ogni campionato e premio presenza','Avatar disegnati nelle schede giocatori (capelli, barba, occhiali, cappello, dettagli del mestiere)']},
  {v:'1.0',d:'16/12/2026',c:['Lista presenze incollata da WhatsApp: giorno, ora, campo e giocatori letti in automatico','Formazione trascinando i nomi, modulo diverso per ogni squadra, "Proponi squadre" con valore Elo','Tabellone a numeri che girano con cheerleader e targhetta "Ora del Baffo"','Classifica a punti, stagioni da settembre a luglio, amichevoli, storico partite','Meteo automatico, tre campi con grafiche diverse e stagioni (Natale, inverno, primavera, estate, autunno)','Immagine della formazione da condividere su WhatsApp','Pagina Info con regole, valore Elo e contatti','Logo con pallone e porta, contatore delle persone online']}];
 const APP_VER=CHANGELOG[0].v,APP_DATE=CHANGELOG[0].d;
 document.getElementById('ver').textContent='v'+APP_VER;
@@ -1063,29 +1065,35 @@ function formSvg(m,photos){
   const X=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const okPh=p=>photos&&p&&/^data:image\/(jpeg|png|webp);base64,/.test(p.photo||'');
   let n=0;const tok=(id,side,x,y)=>{if(!id)return'';const p=byId(id),cx=x*4,cy=44+y*2.68,w=side==='A';const k='c'+(n++);
-    const face=okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
+    const face=(!okPh(p)&&p&&p.av)?avatarSvg({...p.av,shirt:w?'bianca':'nera'},'',w?'#ffffff':'#2a2a2a').replace(/^<svg class="[^"]*"/,`<svg x="${cx-13}" y="${cy-13}" width="26" height="26"`):okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
     return `<circle cx="${cx}" cy="${cy}" r="14" fill="${w?'#fff':'#111'}" stroke="${w?'#cfd3d6':'#555'}" stroke-width="2"/>${face}<text x="${cx}" y="${cy+25}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${w?'#fff':'#111'}" stroke="${w?'#000':'#fff'}" stroke-width="2.2" paint-order="stroke">${X(nm(p))}</text>`};
   const field=fieldSvg(T,S).replace(/^<svg[^>]*>/,'<svg x="0" y="250" width="1080" height="864" viewBox="0 0 400 320" preserveAspectRatio="none" font-family="Arial,Helvetica,sans-serif">').replace(/<\/svg>$/,
     A.map((id,i)=>tok(id,'A',pa[i][0],pa[i][1])).join('')+B.map((id,i)=>tok(id,'B',pb[i][0],pb[i][1])).join('')
     +`<rect x="10" y="7" width="62" height="17" rx="4" fill="#fff"/><text x="41" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#111">BIANCHI</text><rect x="208" y="7" width="54" height="17" rx="4" fill="#111"/><text x="235" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">SCURI</text></svg>`);
   const d=fmtD(m.date).replace(/^./,c=>c.toUpperCase()),w=wxOf(m),nP=(m.presenti||[]).length;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1194" viewBox="0 0 1080 1194" font-family="Arial,Helvetica,sans-serif">
-<rect width="1080" height="1194" fill="#1c7a3a"/><rect width="1080" height="250" fill="#1e88e5"/>
+  const RL=(ids,k)=>ids.map((id,i)=>id?((i===0?'Portiere: ':'')+nm(byId(id))):null).filter(Boolean);
+  const la=RL(A,'A'),lb=RL(B,'B'),rows=Math.max(la.length,lb.length,1),LH=48,LT=1150,H=LT+90+rows*LH+90;
+  const col=(x,title,list,bgc,fg)=>`<rect x="${x}" y="${LT}" width="486" height="${70+rows*LH}" rx="22" fill="${bgc}" stroke="#111" stroke-width="5"/><text x="${x+30}" y="${LT+52}" font-size="38" font-weight="700" fill="${fg}" font-family="Arial Black,Arial,sans-serif">${title}</text>`+list.map((t,i)=>`<text x="${x+30}" y="${LT+108+i*LH}" font-size="32" fill="${fg}">${i+1}. ${X(t)}</text>`).join('');
+  const lists=col(36,'BIANCHI · '+formOf(m,'A').slice(2),la,'#ffffff','#111')+col(558,'SCURI · '+formOf(m,'B').slice(2),lb,'#1b1b1b','#fff');
+  formSvg.h=H;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" viewBox="0 0 1080 ${H}" font-family="Arial,Helvetica,sans-serif">
+<rect width="1080" height="${H}" fill="#1c7a3a"/><rect width="1080" height="250" fill="#1e88e5"/>
 <text x="48" y="80" font-size="64" font-weight="700" fill="#111" font-family="Arial Black,Arial,sans-serif">CALCIO<tspan fill="#111">MANI</tspan></text><text x="44" y="76" font-size="64" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">CALCIO<tspan fill="#e6ff3a">MANI</tspan></text>
 <text x="48" y="140" font-size="40" font-weight="700" fill="#fff">${X(d)} · ore ${X(m.ora||C.ora||'21:30')}</text>
 <text x="48" y="186" font-size="30" fill="#fff">${X(m.campo||C.campo||'')}</text>
 <text x="48" y="228" font-size="28" fill="#dff0ff">${X((wxText(w)?(w.fc?'Previsione: ':'')+wxText(w):'')+(nP?(wxText(w)?'   ·   ':'')+(nP>=LIST_N?'Si gioca: siamo in '+nP:'Siamo in '+nP+' su '+LIST_N):''))}</text>
 ${field}
-<text x="1032" y="1168" text-anchor="end" font-size="28" fill="#fff" opacity=".9">calciomani.github.io</text></svg>`;
+${lists}
+<text x="1032" y="${H-34}" text-anchor="end" font-size="28" fill="#fff" opacity=".9">calciomani.github.io</text></svg>`;
 }
 async function formPng(m,photos){
-  const url=URL.createObjectURL(new Blob([formSvg(m,photos)],{type:'image/svg+xml'}));
+  const svg=formSvg(m,photos),H=formSvg.h||1194;const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   try{const img=new Image();img.src=url;await img.decode();
-    const c=document.createElement('canvas');c.width=1080;c.height=1194;c.getContext('2d').drawImage(img,0,0);
+    const c=document.createElement('canvas');c.width=1080;c.height=H;c.getContext('2d').drawImage(img,0,0);
     return await new Promise((ok,ko)=>{try{c.toBlob(b=>b?ok(b):ko(new Error('blob')),'image/png')}catch(e){ko(e)}});
   }finally{URL.revokeObjectURL(url)}
 }
-const imgKey=m=>m?JSON.stringify([m.date,m.ora,m.campo,m.slotA,m.slotB,m.form,(m.presenti||[]).length,wxText(wxOf(m)),curSeason]):'';
+const imgKey=m=>m?JSON.stringify([m.date,m.ora,m.campo,m.slotA,m.slotB,m.form,m.formA,m.formB,(P.filter(p=>p.av).length),(m.presenti||[]).length,wxText(wxOf(m)),curSeason]):'';
 let imgCache={k:'',b:null,p:null};
 function makeImg(m){const k=imgKey(m);if(imgCache.k===k&&(imgCache.b||imgCache.p))return imgCache.p||Promise.resolve(imgCache.b);
   const p=formPng(m,true).catch(()=>formPng(m,false));imgCache={k,b:null,p};
@@ -1261,7 +1269,7 @@ const AVO={
   extra:['nessuno','cravatta','stetoscopio','fischietto','matita','cuffie','grembiule'],
   shirt:{verde:'#1c7a3a',nera:'#1b1b1b',bianca:'#f4f4f4',blu:'#1e88e5',rossa:'#d5392c',gialla:'#e6ff3a'}
 };
-function avatarSvg(a,cls){
+function avatarSvg(a,cls,bg){
   a=a||{};const sk=AVO.skin[a.skin]||AVO.skin.media,hc=AVO.hc[a.hc]||AVO.hc.castani,sh=AVO.shirt[a.shirt]||AVO.shirt.verde;
   const hair=a.hair||'corti',beard=a.beard||'nessuna',hat=a.hat||'nessuno',ex=a.extra||'nessuno',gl=a.glasses||'no';
   let back='',front='';
@@ -1294,7 +1302,7 @@ function avatarSvg(a,cls){
   if(ex==='matita')x=`<path d="M42 26 l9 -7" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><path d="M50.5 19.5 l1.8 -1.4" stroke="#333" stroke-width="3"/>`;
   if(ex==='cuffie')x=`<path d="M15 28 Q15 6 30 6 Q45 6 45 28" stroke="#222" stroke-width="3" fill="none"/><rect x="11" y="24" width="7" height="10" rx="3" fill="#d5392c" stroke="#222"/><rect x="42" y="24" width="7" height="10" rx="3" fill="#d5392c" stroke="#222"/>`;
   if(ex==='grembiule')x=`<path d="M20 49 h20 v11 h-20z" fill="#fff" stroke="#bbb"/><path d="M22 49 l-3 -4 M38 49 l3 -4" stroke="#bbb" stroke-width="1.2"/>`;
-  return `<svg class="${cls||'av2'}" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="#dff0e3"/>${back}
+  return `<svg class="${cls||'av2'}" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="${bg||'#dff0e3'}"/>${back}
 <path d="M6 60 Q8 46 30 45 Q52 46 54 60Z" fill="${sh}" stroke="#0002"/><rect x="26" y="38" width="8" height="8" fill="${sk}"/>
 <circle cx="16.5" cy="28" r="3.2" fill="${sk}"/><circle cx="43.5" cy="28" r="3.2" fill="${sk}"/>
 <ellipse cx="30" cy="27" rx="13" ry="15" fill="${sk}" stroke="#0003"/>${front}
@@ -1337,42 +1345,6 @@ function renderHof(){
   el.innerHTML=html||`<p class="mut">Ancora nessuna coppa in bacheca: il primo campionato si chiude a luglio ${seasonKey(C.officialFrom)+1}. 🏆</p>`;
 }
 
-/* ---------- modalità demo (?demo=1): dati inventati, niente salvato ---------- */
-const DEMO=QS.get('demo')==='1';
-function buildDemo(){
-  let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};const pickR=a=>a[Math.floor(rnd()*a.length)];
-  const PL=[
-   ['Gigi','Panettiere','Centrocampista',47,172,1100,{skin:'chiara',hair:'calvo',hc:'castani',beard:'baffi',hat:'panettiere',extra:'grembiule',shirt:'bianca'}],
-   ['Toni','Muratore','Difensore',39,181,1050,{skin:'olivastra',hair:'rasati',hc:'neri',beard:'barba',hat:'casco',shirt:'blu'}],
-   ['Sandro','Medico','Portiere',44,188,1000,{skin:'chiara',hair:'corti',hc:'grigi',glasses:'vista',extra:'stetoscopio',shirt:'bianca'}],
-   ['Fabio','Impiegato','Ala',36,176,950,{skin:'media',hair:'corti',hc:'castani',glasses:'vista',extra:'cravatta',shirt:'blu'}],
-   ['Ricky','DJ','Attaccante',27,179,1150,{skin:'media',hair:'cresta',hc:'biondi',glasses:'sole',extra:'cuffie',shirt:'nera'}],
-   ['Paolo','Cuoco','Difensore',41,170,950,{skin:'chiara',hair:'ricci',hc:'neri',beard:'pizzetto',hat:'bandana',shirt:'rossa'}],
-   ['Marco','Vigile','Jolly',38,183,1000,{skin:'media',hair:'corti',hc:'neri',hat:'cappellino',extra:'fischietto',shirt:'gialla'}],
-   ['Luca','Studente','Ala',22,178,1100,{skin:'chiara',hair:'lunghi',hc:'castani',shirt:'verde'}],
-   ['Andrea','Architetto','Centrocampista',34,175,1000,{skin:'chiara',hair:'codino',hc:'castani',beard:'barba',glasses:'vista',extra:'matita',shirt:'nera'}],
-   ['Davide','Arbitro mancato','Difensore',45,180,900,{skin:'olivastra',hair:'calvo',hc:'neri',extra:'fischietto',shirt:'nera'}],
-   ['Nico','Pescatore','Attaccante',50,174,950,{skin:'olivastra',hair:'corti',hc:'bianchi',beard:'barba lunga',hat:'berretto',shirt:'blu'}],
-   ['Kofi','Infermiere','Ala',30,185,1150,{skin:'scura',hair:'ricci',hc:'neri',beard:'pizzetto',extra:'stetoscopio',shirt:'verde'}],
-   ['Beppe','Pensionato','Difensore',63,168,850,{skin:'chiara',hair:'corti',hc:'bianchi',beard:'baffi',glasses:'vista',hat:'cappellino',shirt:'rossa'}],
-   ['Simo','Barista','Centrocampista',29,177,1050,{skin:'media',hair:'corti',hc:'rossi',beard:'barba',shirt:'gialla'}],
-   ['Ale','Programmatore','Jolly',33,182,1000,{skin:'chiara',hair:'lunghi',hc:'biondi',glasses:'vista',extra:'cuffie',shirt:'nera'}],
-   ['Matte','Personal trainer','Attaccante',31,186,1200,{skin:'media',hair:'rasati',hc:'neri',shirt:'rossa'}]];
-  P=PL.map((r,i)=>({id:'d'+i,name:r[0],job:r[1],role:r[2],age:r[3],height:r[4],weight:60+Math.round(rnd()*35),level:r[5],av:r[6],pres0:0}));
-  ['Gianni','Ospite Pino','Ugo'].forEach((n,i)=>P.push({id:'g'+i,name:n,guest:true,level:1000,pres0:0}));
-  C={...C,officialFrom:'2025-09-25',histN:0};
-  const thu=(from,to)=>{const d=dObj(from),out=[];while(ymd(d)<=to){out.push(ymd(d));d.setDate(d.getDate()+7)}return out};
-  const dates=[...thu('2025-09-25','2026-07-02'),...thu('2026-09-24','2026-12-10')];
-  const lvl=id=>byId(id).level;M=[];
-  dates.forEach((d,n)=>{const pool=P.map(p=>p.id).filter(id=>id[0]==='d'?rnd()<.88:rnd()<.12);while(pool.length<14)pool.push(pickR(P.map(p=>p.id).filter(x=>!pool.includes(x))));
-    pool.sort(()=>rnd()-.5);const ids=pool.slice(0,14),A=ids.slice(0,7),B=ids.slice(7);
-    const d0=(A.reduce((s,i)=>s+lvl(i),0)-B.reduce((s,i)=>s+lvl(i),0))/250;
-    const sa=Math.max(0,Math.round(4+d0+rnd()*5-2)),sb=Math.max(0,Math.round(4-d0+rnd()*5-2));
-    M.push({id:'dm'+n,date:d,status:'played',campo:C.campo,ora:'21:30',formA:'1-3-2-1',formB:'1-2-2-2',slotA:A,slotB:B,teamA:A,teamB:B,presenti:ids,scoreA:sa,scoreB:sb,
-      weather:{sky:pickR(['Sereno','Nuvoloso','Pioggia','Poco nuvoloso']),t:8+Math.round(rnd()*18),h:60+Math.round(rnd()*30),w:Math.round(rnd()*20),p:Math.round(rnd()*80)}});});
-  const nx=P.filter(p=>p.id[0]==='d').slice(0,14).map(p=>p.id);
-  M.push({id:'dnext',date:nextThu(),status:'planned',campo:C.campo,ora:'21:30',formA:'1-3-2-1',formB:'1-2-3-1',presenti:nx,forse:[],assenti:[],slotA:nx.slice(0,7),slotB:nx.slice(7),teamA:nx.slice(0,7),teamB:nx.slice(7)});
-}
 
 
 document.addEventListener('click',async e=>{
@@ -1459,17 +1431,16 @@ async function load(){
   if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}}
   $('#status').textContent='';render();
 }
-function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&!['#','#classifica'].includes(location.hash))location.hash='';route()}
+function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&!['#','#classifica','#hof'].includes(location.hash))location.hash='';route()}
 function setPinBtn(){setGuest();const b=$('#pinbtn');b.textContent=admin?'Senatore ✓':'Senatori';b.classList.toggle('on',admin)}
 const _render=render;render=function(){setPinBtn();_render()};
 render();
 (async()=>{
-  if(DEMO){buildDemo();admin=true;pin='demo';$('#status').textContent='';document.body.insertAdjacentHTML('afterbegin','<div class="demob">MODALITÀ DEMO · dati inventati, niente viene salvato</div>');render();return}
   if(!window.supabase||SB_URL.startsWith('__')){$('#status').textContent='Database non ancora collegato.';return}
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   try{const sp=localStorage.getItem('cm_pin');if(sp){const {data}=await sb.rpc('check_pin',{p:sp});if(data){pin=sp;admin=true}}}catch(_){}
   await load();
-  if(!DEMO)try{const me=Math.random().toString(36).slice(2);const ch=sb.channel('online',{config:{presence:{key:me}}});
+  try{const me=Math.random().toString(36).slice(2);const ch=sb.channel('online',{config:{presence:{key:me}}});
     ch.on('presence',{event:'sync'},()=>{const n=Object.keys(ch.presenceState()).length;$('#online').textContent=n?'● '+n+' online':''})
       .subscribe(st=>{if(st==='SUBSCRIBED')ch.track({at:Date.now()})});}catch(_){}
   setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea,select'))load()},30000);
