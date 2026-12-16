@@ -1546,10 +1546,7 @@ document.addEventListener('click',async e=>{
   if(d.avrand){const id=d.avrand;AVTMP[id]=genAv(Math.random().toString(36)+Date.now());avRefresh(id);return}
   if(d.avstep){const id=d.id,k=d.avstep,o=avOpts(k);const cur={...avOf(byId(id)||{id}),...(AVTMP[id]||{})};let ix=o.findIndex(v=>String(v)===String(cur[k]));ix=((ix<0?0:ix)+(+d.d)+o.length)%o.length;cur[k]=o[ix];AVTMP[id]=cur;avRefresh(id);return}
   if(d.psave){
-    const card=t.closest('.gedit'),p=byId(d.psave);const g=f=>{const el=card.querySelector(`[data-f="${f}"]`);return el?el.value:(f==='guest'?(p.guest?'1':''):(p[f]??''))};
-    if(!g('name').trim()){toast('Il nome è obbligatorio');return}
-    const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};if(AVTMP[p.id])o.av=AVTMP[p.id];if(SHOWTMP[p.id])o.show=SHOWTMP[p.id];
-    const phEl=card.querySelector('[data-f="phone"]');if(phEl){const ph=phEl.value.replace(/[^\d+]/g,'');if(ph!==(PH[p.id]||'')){try{const {error}=await sb.rpc('save_contact',{p_pin:pin,p_id:p.id,p_phone:ph});if(!error){if(ph)PH[p.id]=ph;else delete PH[p.id]}}catch(_){}}}
+    const card=t.closest('.gedit'),p=byId(d.psave);const o=await cardData(card,p);if(!o){toast('Il nome è obbligatorio');return}
     if(await put('players/'+p.id,o)){delete AVTMP[p.id];delete AVOPEN[p.id];delete SHOWTMP[p.id];editing=null;toast('Scheda salvata');renderGlist()}return;
   }
 });
@@ -1559,9 +1556,16 @@ document.addEventListener('change',async e=>{
   const p=byId(el.dataset.photo);toast('Carico la foto…');
   try{
     const url=await shrink(el.files[0]);
-    delete SHOWTMP[p.id];if(await put('players/'+p.id,{...p,photo:url,show:'foto'})){toast('Foto salvata');renderPlayers()}
+    const pc=el.closest('.pc');let o=await cardData(pc&&pc.querySelector('.gedit'),p);if(!o)o={...p};
+    o.photo=url;o.show='foto';
+    if(await put('players/'+p.id,o)){delete AVTMP[p.id];delete SHOWTMP[p.id];toast('Foto e scheda salvate');renderPlayers()}
   }catch(err){toast('Foto non caricata')}
 });
+async function cardData(card,p){if(!card)return {...p};const g=f=>{const el=card.querySelector(`[data-f="${f}"]`);return el?el.value:(f==='guest'?(p.guest?'1':''):(p[f]??''))};
+  if(!g('name').trim())return null;
+  const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};if(AVTMP[p.id])o.av=AVTMP[p.id];if(SHOWTMP[p.id])o.show=SHOWTMP[p.id];
+  const phEl=card.querySelector('[data-f="phone"]');if(phEl){const ph=phEl.value.replace(/[^\d+]/g,'');if(ph!==(PH[p.id]||'')){try{const {error}=await sb.rpc('save_contact',{p_pin:pin,p_id:p.id,p_phone:ph});if(!error){if(ph)PH[p.id]=ph;else delete PH[p.id]}}catch(_){}}}
+  return o}
 function shrink(file){
   return new Promise((res,rej)=>{
     const img=new Image(),url=URL.createObjectURL(file);
