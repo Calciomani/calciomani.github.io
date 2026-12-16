@@ -50,7 +50,10 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 header.top h1{font:400 38px/1 "Luckiest Guy",Bangers,sans-serif;letter-spacing:1px;color:#fff;text-shadow:3px 3px 0 #111;display:flex;align-items:center;white-space:nowrap}
 header.top h1{position:relative}
 header.top .wrap{position:relative}
-.ver{position:absolute;top:2px;right:16px;font:600 10px/1 Fredoka,sans-serif;color:#fff;opacity:.75;letter-spacing:.3px;pointer-events:none}
+.ver{position:absolute;top:0;right:12px;font:600 10px/1 Fredoka,sans-serif;color:#fff;opacity:.8;letter-spacing:.3px;background:none;border:0;padding:3px 4px;text-decoration:underline dotted;cursor:pointer;z-index:2}
+#logdlg .lg{max-height:60vh;overflow:auto;display:grid;gap:12px}
+#logdlg h4{margin:0;font:400 20px Bangers,sans-serif;letter-spacing:1px}
+#logdlg ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.45}
 header.top h1 .lt{transition:opacity .35s,transform .35s;display:inline-block}
 header.top h1 .lt.yel{color:var(--acc)}
 header.top h1.egg .lt{opacity:0;transform:translateY(-8px)}
@@ -58,6 +61,11 @@ header.top h1 .goaln{width:24px;height:31px;margin:0 2px 1px;overflow:visible}
 header.top h1 .goaln.shake{animation:gshake .5s ease 2}
 @keyframes gshake{25%{transform:scaleX(1.15) translateX(2px)}75%{transform:scaleX(.95)}}
 .kicker{position:absolute;left:0;bottom:-4px;width:32px;height:45px;pointer-events:none;z-index:2}
+.keeper{position:absolute;bottom:-4px;width:30px;height:42px;pointer-events:none;z-index:2;animation:kjump .45s ease-in-out infinite alternate}
+@keyframes kjump{to{transform:translateY(-6px)}}
+.boom{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;z-index:4;background:radial-gradient(circle,#fff 0 18%,#ffe14d 19% 40%,#ff7a1a 41% 60%,transparent 61%);clip-path:polygon(50% 0,61% 30%,95% 20%,72% 45%,100% 62%,66% 66%,72% 100%,50% 74%,26% 100%,32% 66%,0 62%,28% 45%,5% 20%,39% 30%);animation:boom .8s ease-out forwards}
+@keyframes boom{0%{transform:scale(.1) rotate(0)}40%{transform:scale(1.15) rotate(15deg)}100%{transform:scale(1.4) rotate(25deg);opacity:0}}
+.bit{position:absolute;width:6px;height:3px;border-radius:1px;pointer-events:none;z-index:3}
 .golmsg{position:absolute;right:-6px;top:-18px;font:400 24px Bangers,sans-serif;color:var(--acc);text-shadow:2px 2px 0 #111;letter-spacing:1px;animation:pop 1.6s ease forwards;pointer-events:none;z-index:3}
 header.top h1 .ball{width:34px;height:34px;margin:0 1px -3px;filter:drop-shadow(2px 2px 0 #111);transform:rotate(-12deg);cursor:pointer}
 header.top h1 .ball.spin{animation:bspin .9s ease-out}
@@ -74,7 +82,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .dlg>div{background:var(--card);border-radius:16px;padding:20px;width:min(100%,360px);display:grid;gap:12px}
 #pin-in{font:700 28px "Barlow Condensed",sans-serif;text-align:center;letter-spacing:6px}
 </style>
-<header class="top"><div class="wrap"><span class="ver" id="ver"></span><h1 aria-label="Calciomani"><span class="lt yel">CALCI</span><svg class="ball" id="logoball" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="bc"><circle cx="20" cy="20" r="17.5"/></clipPath><radialGradient id="bg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dde0"/></radialGradient></defs><circle cx="20" cy="20" r="17.5" fill="url(#bg2)"/><g clip-path="url(#bc)"><polygon points="20.00,14.00 25.71,18.15 23.53,24.85 16.47,24.85 14.29,18.15" fill="#111"/><polygon points="26.64,10.86 24.83,5.27 29.58,1.81 34.34,5.27 32.52,10.86" fill="#111"/><polygon points="30.75,23.49 35.50,20.04 40.26,23.49 38.44,29.08 32.56,29.08" fill="#111"/><polygon points="20.00,31.30 24.76,34.75 22.94,40.35 17.06,40.35 15.24,34.75" fill="#111"/><polygon points="9.25,23.49 7.44,29.08 1.56,29.08 -0.26,23.49 4.50,20.04" fill="#111"/><polygon points="13.36,10.86 7.48,10.86 5.66,5.27 10.42,1.81 15.17,5.27" fill="#111"/><path d="M20.00 14.00L20.00 10.00 M20.00 10.00L13.36 10.86 M20.00 10.00L26.64 10.86 M29.58 1.81L29.32 2.31 M34.34 5.27L33.95 5.67 M25.71 18.15L29.51 16.91 M29.51 16.91L26.64 10.86 M29.51 16.91L30.75 23.49 M38.44 29.08L37.94 28.84 M40.26 23.49L39.71 23.40 M23.53 24.85L25.88 28.09 M25.88 28.09L30.75 23.49 M25.88 28.09L20.00 31.30 M22.94 40.35L22.86 39.79 M17.06 40.35L17.14 39.79 M16.47 24.85L14.12 28.09 M14.12 28.09L20.00 31.30 M14.12 28.09L9.25 23.49 M1.56 29.08L2.06 28.84 M-0.26 23.49L0.29 23.40 M14.29 18.15L10.49 16.91 M10.49 16.91L9.25 23.49 M10.49 16.91L13.36 10.86 M10.42 1.81L10.68 2.31 M5.66 5.27L6.05 5.67" stroke="#111" stroke-width="1.1" fill="none" stroke-linecap="round"/></g><circle cx="20" cy="20" r="17.5" fill="none" stroke="#111" stroke-width="1.8"/></svg><span class="lt">MA</span><svg class="goaln" id="logon" viewBox="0 0 30 40" aria-hidden="true"><defs><pattern id="gnet" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><path d="M0 0H3.4M0 0V3.4" stroke="#fff" stroke-width=".6" opacity=".9"/></pattern></defs><polygon points="5,4 25,15 25,37 5,37" fill="#0b3d1b" opacity=".55"/><polygon points="5,4 25,15 25,37 5,37" fill="url(#gnet)"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#111" stroke-width="6.5" stroke-linecap="square" fill="none" transform="translate(3 3)"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#fff" stroke-width="6.5" stroke-linecap="square" fill="none"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#cfd3d6" stroke-width="1.5" stroke-linecap="square" fill="none" transform="translate(1.6 0)" opacity=".8"/><path d="M1 38.5 H29" stroke="#fff" stroke-width="1.4" opacity=".8"/></svg><span class="lt">I</span></h1><button id="pinbtn">Senatori</button></div></header>
+<header class="top"><div class="wrap"><button class="ver" id="ver" aria-label="Versione e novità"></button><h1 aria-label="Calciomani"><span class="lt yel">CALCI</span><svg class="ball" id="logoball" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="bc"><circle cx="20" cy="20" r="17.5"/></clipPath><radialGradient id="bg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9dde0"/></radialGradient></defs><circle cx="20" cy="20" r="17.5" fill="url(#bg2)"/><g clip-path="url(#bc)"><polygon points="20.00,14.00 25.71,18.15 23.53,24.85 16.47,24.85 14.29,18.15" fill="#111"/><polygon points="26.64,10.86 24.83,5.27 29.58,1.81 34.34,5.27 32.52,10.86" fill="#111"/><polygon points="30.75,23.49 35.50,20.04 40.26,23.49 38.44,29.08 32.56,29.08" fill="#111"/><polygon points="20.00,31.30 24.76,34.75 22.94,40.35 17.06,40.35 15.24,34.75" fill="#111"/><polygon points="9.25,23.49 7.44,29.08 1.56,29.08 -0.26,23.49 4.50,20.04" fill="#111"/><polygon points="13.36,10.86 7.48,10.86 5.66,5.27 10.42,1.81 15.17,5.27" fill="#111"/><path d="M20.00 14.00L20.00 10.00 M20.00 10.00L13.36 10.86 M20.00 10.00L26.64 10.86 M29.58 1.81L29.32 2.31 M34.34 5.27L33.95 5.67 M25.71 18.15L29.51 16.91 M29.51 16.91L26.64 10.86 M29.51 16.91L30.75 23.49 M38.44 29.08L37.94 28.84 M40.26 23.49L39.71 23.40 M23.53 24.85L25.88 28.09 M25.88 28.09L30.75 23.49 M25.88 28.09L20.00 31.30 M22.94 40.35L22.86 39.79 M17.06 40.35L17.14 39.79 M16.47 24.85L14.12 28.09 M14.12 28.09L20.00 31.30 M14.12 28.09L9.25 23.49 M1.56 29.08L2.06 28.84 M-0.26 23.49L0.29 23.40 M14.29 18.15L10.49 16.91 M10.49 16.91L9.25 23.49 M10.49 16.91L13.36 10.86 M10.42 1.81L10.68 2.31 M5.66 5.27L6.05 5.67" stroke="#111" stroke-width="1.1" fill="none" stroke-linecap="round"/></g><circle cx="20" cy="20" r="17.5" fill="none" stroke="#111" stroke-width="1.8"/></svg><span class="lt">MA</span><svg class="goaln" id="logon" viewBox="0 0 30 40" aria-hidden="true"><defs><pattern id="gnet" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><path d="M0 0H3.4M0 0V3.4" stroke="#fff" stroke-width=".6" opacity=".9"/></pattern></defs><polygon points="5,4 25,15 25,37 5,37" fill="#0b3d1b" opacity=".55"/><polygon points="5,4 25,15 25,37 5,37" fill="url(#gnet)"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#111" stroke-width="6.5" stroke-linecap="square" fill="none" transform="translate(3 3)"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#fff" stroke-width="6.5" stroke-linecap="square" fill="none"/><path d="M5 37 V4 M25 37 V4 M5 4 L25 15" stroke="#cfd3d6" stroke-width="1.5" stroke-linecap="square" fill="none" transform="translate(1.6 0)" opacity=".8"/><path d="M1 38.5 H29" stroke="#fff" stroke-width="1.4" opacity=".8"/></svg><span class="lt">I</span></h1><button id="pinbtn">Senatori</button></div></header>
 <style>
 .infob{background:#1e88e5;color:#fff;padding:10px 0 12px;border-bottom:4px solid #111}
 .infob .when{font:400 32px/1.05 Bangers,sans-serif;letter-spacing:1px;text-shadow:2px 2px 0 #0d4f8f}
@@ -87,6 +95,11 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   <p class="small mut" style="margin:0">Con il PIN del gruppo puoi fare le formazioni, inserire risultati e gestire i giocatori.</p>
   <input id="pin-in" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
   <div class="row"><button class="btn pri" id="pin-ok">Entra</button><button class="btn" id="pin-x">Annulla</button></div>
+</div></div>
+<div class="dlg" id="logdlg" hidden><div>
+  <h3>Novità dell'app</h3>
+  <div class="lg" id="loglist"></div>
+  <button class="btn" id="log-x">Chiudi</button>
 </div></div>
 <div id="status">Caricamento dati…</div>
 
@@ -382,7 +395,20 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .pgrid .pc:has(.gedit){grid-column:1/-1}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
-.pc .head{display:flex;gap:12px;align-items:center}
+.pc .head{display:flex;gap:8px;align-items:center}
+.av2{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--pitch);background:#dff0e3}
+.av2.big{width:64px;height:64px}
+.demob{position:sticky;top:0;z-index:40;background:#ff7a1a;color:#111;text-align:center;font:700 13px Fredoka,sans-serif;padding:4px}
+.hofc{background:var(--card);border:3px solid var(--ol);border-radius:16px;padding:14px;margin:14px 5px 14px 0;box-shadow:5px 5px 0 var(--ol)}
+.hofc.live{border-style:dashed;box-shadow:none}
+.hofc h3{margin-bottom:8px}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:6px 0 10px}
+.pod{display:grid;justify-items:center;gap:3px;width:31%;text-align:center}
+.pod b{font-size:14px;line-height:1.1}.pod .av,.pod .av2{width:44px;height:44px}
+.pod .step{width:100%;border-radius:8px 8px 0 0;display:grid;place-items:center;font:400 22px Bangers,sans-serif;color:#111}
+.pod.g .step{background:#f4c430}.pod.s .step{background:#c9ced6}.pod.b .step{background:#cd7f32}
+.pod .pcup{animation:cupb 2.4s ease-in-out infinite}.pod.g .pcup{animation-duration:1.8s}
+@keyframes cupb{50%{transform:translateY(-3px) rotate(-4deg)}}
 .pc .av{width:46px;height:46px;font-size:18px;border-color:var(--pitch)}
 .pc h3{font-size:20px}
 .elo{font:700 24px "Barlow Condensed",sans-serif;color:var(--pitch)}
@@ -424,6 +450,8 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 </section>
   <h2 style="margin-top:20px">Partite giocate</h2>
   <div id="mlist"></div>
+  <h2 style="margin-top:24px">Hall of Fame</h2>
+  <div id="hof"></div>
 </div>
 </section>
 
@@ -640,7 +668,7 @@ function renderTable(){
   const ids=Object.keys(tab).filter(i=>tab[i].pg>0);
   const sorter=(a,b)=>tab[b].pt-tab[a].pt||tab[b].pg-tab[a].pg||rating(b)-rating(a);
   const q=ids.filter(i=>tab[i].pg>=min).sort(sorter),o=ids.filter(i=>tab[i].pg<min).sort(sorter);
-  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th>V-N-P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${avatar(p)}<div><b>${esc(nm(p))}</b><span class="small mut">${role(i)?esc(role(i))+' · ':''}Elo ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td>${r.v}-${r.n}-${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
+  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th>V-N-P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${(p&&p.av&&!p.photo?avatarSvg(p.av,'av av2'):avatar(p))}<div><b>${esc(nm(p))}</b><span class="small mut">${role(i)?esc(role(i))+' · ':''}Elo ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td>${r.v}-${r.n}-${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
   $('#c-table').innerHTML=q.length?tbl(q):'<p class="mut">Ancora nessuna partita: il pallone è fermo a centrocampo ⚽</p>';
   $('#c-occ').innerHTML=o.length?`<h3 style="margin:18px 0 6px">Occasionali</h3><p class="small mut">Meno di ${min} presenze su ${n}.</p>`+tbl(o):'';
 }
@@ -650,7 +678,7 @@ function lastSeen(id){const m=M.filter(m=>m.status==='played'&&[...(m.teamA||[])
 function card(p,s,lite){
   const f=(s.F[p.id]||[]).slice(-5);const ed=admin&&editing===p.id;
   const sel=ROLES.map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('');
-  return `<div class="pc${admin?' ed':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}><div class="head">${avatar(p)}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
+  return `<div class="pc${admin?' ed':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}><div class="head">${avatar(p)}${p.av?avatarSvg(p.av,'av2'):''}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${p.guest?'<span class="tag">ospite</span>':''}</div></div>
     ${lite?`<div class="small">${p.role?esc(p.role):'<span class="mut">Ruolo da inserire</span>'}${lastSeen(p.id)?` · <span class="mut">ultima volta ${esc(fmtS(lastSeen(p.id)))}</span>`:''}</div>`:info(p)?`<div class="small">${info(p)}</div>`:(admin?'<div class="small mut">Scheda da completare</div>':'')}
     <div class="row" style="justify-content:space-between"><div><div class="elo">${pres(p.id)}</div><span class="small mut">presenze</span></div><div class="dots" title="Ultime partite">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div></div>
     ${ed&&lite?`<div class="gedit"><div class="grid2">
@@ -666,7 +694,7 @@ function card(p,s,lite){
       <label>Altezza (cm)<input data-f="height" type="number" inputmode="numeric" value="${esc(p.height||'')}"></label>
       <label>Peso (kg)<input data-f="weight" type="number" inputmode="numeric" value="${esc(p.weight||'')}"></label>
       <label>Tipo<select data-f="guest"><option value=""${p.guest?'':' selected'}>Fisso</option><option value="1"${p.guest?' selected':''}>Ospite</option></select></label>
-      <label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label></div>
+      <label>Foto<input type="file" accept="image/*" data-photo="${esc(p.id)}"></label></div>${avEditor(p)}
       <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Chiudi</button></div></div>`:''}
   </div>`;
 }
@@ -736,7 +764,7 @@ function renderSettings(){
 
 function render(){
   stats=compute();
-  renderHero();prepImg(shown());renderLista();renderTable();renderPlayers();renderMatches();renderPrep();renderSettings();
+  renderHero();prepImg(shown());renderLista();renderTable();renderPlayers();renderMatches();renderHof();renderPrep();renderSettings();
 }
 
 /* ---------- routing ---------- */
@@ -751,6 +779,7 @@ addEventListener('hashchange',route);route();
 
 /* ---------- scritture ---------- */
 async function put(path,data,quiet){
+  if(DEMO){const [t,id]=path.split('/');const L=t==='players'?P:M;const i=L.findIndex(x=>x.id===id);const o={...data,id};if(t==='matches'){if(o.slotA)o.teamA=o.slotA.filter(Boolean);if(o.slotB)o.teamB=o.slotB.filter(Boolean)}if(i>=0)L[i]=o;else L.push(o);if(!quiet)render();return true}
   if(!sb){toast('Database non collegato');return false}
   const [t,id]=path.split('/');
   const {error}=await sb.rpc('save_doc',{p_pin:pin,p_table:t,p_id:id,p_data:data});
@@ -758,6 +787,7 @@ async function put(path,data,quiet){
   if(!quiet)await load();return true;
 }
 async function del(path){
+  if(DEMO){const [t,id]=path.split('/');if(t==='matches')M=M.filter(x=>x.id!==id);render();return true}
   const [t,id]=path.split('/');
   const {error}=await sb.rpc('delete_doc',{p_pin:pin,p_table:t,p_id:id});
   if(error){toast('Eliminazione non riuscita');return false}
@@ -967,8 +997,14 @@ function party(a,b){
 document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').hidden=true});
 /* ---------- Baffo ---------- */
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
-const APP_VER='1.0',APP_DATE='16/12/2026';
+const CHANGELOG=[
+ {v:'1.1',d:'16/12/2026',c:['Toccando il numero di versione si apre questo registro delle novità','Easter egg del logo: a volte compare un portiere e il tiro fa esplodere la porta','Hall of Fame in fondo alla Classifica: podio con le coppe di ogni campionato e premio presenza','Avatar disegnati nelle schede giocatori (capelli, barba, occhiali, cappello, dettagli del mestiere)','Modalità demo con dati inventati: aggiungi ?demo=1 all\'indirizzo']},
+ {v:'1.0',d:'16/12/2026',c:['Lista presenze incollata da WhatsApp: giorno, ora, campo e giocatori letti in automatico','Formazione trascinando i nomi, modulo diverso per ogni squadra, "Proponi squadre" con valore Elo','Tabellone a numeri che girano con cheerleader e targhetta "Ora del Baffo"','Classifica a punti, stagioni da settembre a luglio, amichevoli, storico partite','Meteo automatico, tre campi con grafiche diverse e stagioni (Natale, inverno, primavera, estate, autunno)','Immagine della formazione da condividere su WhatsApp','Pagina Info con regole, valore Elo e contatti','Logo con pallone e porta, contatore delle persone online']}];
+const APP_VER=CHANGELOG[0].v,APP_DATE=CHANGELOG[0].d;
 document.getElementById('ver').textContent='v'+APP_VER;
+document.getElementById('ver').addEventListener('click',()=>{$('#loglist').innerHTML=CHANGELOG.map(r=>`<div><h4>v${r.v} · ${r.d}</h4><ul>${r.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');$('#logdlg').hidden=false});
+document.getElementById('log-x').addEventListener('click',()=>$('#logdlg').hidden=true);
+document.getElementById('logdlg').addEventListener('click',e=>{if(e.target.id==='logdlg')$('#logdlg').hidden=true});
 /* ---------- easter egg del logo ---------- */
 (function(){let taps=[],busy=false;const h=document.querySelector('header.top h1'),ball=document.getElementById('logoball'),goal=document.getElementById('logon');if(!h||!ball)return;
   ball.addEventListener('click',()=>{if(busy)return;const now=Date.now();taps=taps.filter(x=>now-x<2500);taps.push(now);
@@ -981,10 +1017,21 @@ document.getElementById('ver').textContent='v'+APP_VER;
     k.animate([{transform:'translateX(-60px)'},{transform:`translateX(${kx}px)`}],{duration:700,easing:'ease-out',fill:'forwards'}).onfinish=()=>{
       k.animate([{transform:`translateX(${kx}px) rotate(0)`},{transform:`translateX(${kx}px) rotate(-18deg)`},{transform:`translateX(${kx}px) rotate(0)`}],{duration:250,fill:'forwards'});
       const dx=(gr.left+gr.width/2)-(br.left+br.width/2);
+      const boom=Math.random()<.5;let kp=null;
+      if(boom){kp=document.createElementNS('http://www.w3.org/2000/svg','svg');kp.setAttribute('class','keeper');kp.setAttribute('viewBox','0 0 34 48');
+        kp.innerHTML='<circle cx="17" cy="7" r="6" fill="#f2c9a0" stroke="#111" stroke-width="1.2"/><path d="M11 5 q6 -7 12 0z" fill="#111"/><circle cx="15" cy="7" r=".9" fill="#111"/><circle cx="19.5" cy="7" r=".9" fill="#111"/><ellipse cx="17" cy="10.5" rx="1.6" ry="1.2" fill="#111"/><path d="M10 13 q7 -3 14 0 l1 13 h-16z" fill="#ff7a1a" stroke="#111" stroke-width="1"/><path d="M10 15 l-7 -7 M24 15 l7 -7" stroke="#ff7a1a" stroke-width="3.6" stroke-linecap="round"/><circle cx="3" cy="7" r="2.6" fill="#fff" stroke="#111"/><circle cx="31" cy="7" r="2.6" fill="#fff" stroke="#111"/><path d="M11 26 h12 v6 h-12z" fill="#111"/><path d="M13 32 l-3 11 M21 32 l3 11" stroke="#f2c9a0" stroke-width="3.2" stroke-linecap="round"/><path d="M8 44 h4 M23 44 h4" stroke="#111" stroke-width="3" stroke-linecap="round"/>';
+        kp.style.left=(gr.left-hr.left-4)+'px';h.appendChild(kp)}
       ball.animate([{transform:'translate(0,0) rotate(-12deg)'},{transform:`translate(${dx/2}px,-22px) rotate(360deg)`},{transform:`translate(${dx}px,0) scale(.8) rotate(720deg)`}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=()=>{
-        goal.classList.remove('shake');void goal.getBoundingClientRect();goal.classList.add('shake');
-        const g=document.createElement('span');g.className='golmsg';g.textContent='GOOOL!';h.appendChild(g);
-        setTimeout(()=>{g.remove();k.remove();ball.getAnimations().forEach(a=>a.cancel());h.classList.remove('egg');busy=false},1800);
+        const g=document.createElement('span');g.className='golmsg';
+        if(boom){g.textContent='KABOOM!';const cx=gr.left-hr.left+gr.width/2,cy=gr.top-hr.top+gr.height/2;
+          [goal,ball,kp].forEach(x=>x&&(x.style.visibility='hidden'));
+          const b=document.createElement('span');b.className='boom';b.style.left=cx+'px';b.style.top=cy+'px';h.appendChild(b);
+          const bits=[];for(let i=0;i<10;i++){const p=document.createElement('span');p.className='bit';p.style.left=cx+'px';p.style.top=cy+'px';p.style.background=['#fff','#fff','#ff7a1a','#e6ff3a','#111'][i%5];
+            const a=i/10*Math.PI*2,r=40+Math.random()*30;p.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px)) rotate(${300+i*40}deg)`,opacity:0}],{duration:900,easing:'ease-out',fill:'forwards'});h.appendChild(p);bits.push(p)}
+          setTimeout(()=>{b.remove();bits.forEach(p=>p.remove())},1000)}
+        else{g.textContent='GOOOL!';goal.classList.remove('shake');void goal.getBoundingClientRect();goal.classList.add('shake')}
+        h.appendChild(g);
+        setTimeout(()=>{g.remove();k.remove();kp&&kp.remove();ball.getAnimations().forEach(a=>a.cancel());[goal,ball].forEach(x=>x.style.visibility='');if(boom)goal.animate([{transform:'scale(0)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:400});h.classList.remove('egg');busy=false},1900);
       };
     };
   });
@@ -1183,6 +1230,130 @@ function characterTap(){
   else{T.special(f);if(Math.random()<.5)setTimeout(()=>say(pick(T.lines)),300)}
 }
 let curTheme=null,curSeason=null;
+/* ---------- avatar disegnati ---------- */
+const AVO={
+  skin:{chiara:'#f6d3b3',media:'#e8b48a',olivastra:'#c98f63',scura:'#8d5a3b'},
+  hair:['corti','rasati','ricci','lunghi','codino','cresta','calvo'],
+  hc:{castani:'#5a3a1e',neri:'#1b1b1b',biondi:'#e3c16f',rossi:'#b4452a',grigi:'#9a9a9a',bianchi:'#eeeeee'},
+  beard:['nessuna','barba','baffi','pizzetto','barba lunga'],
+  glasses:['no','vista','sole'],
+  hat:['nessuno','panettiere','cappellino','casco','berretto','bandana'],
+  extra:['nessuno','cravatta','stetoscopio','fischietto','matita','cuffie','grembiule'],
+  shirt:{verde:'#1c7a3a',nera:'#1b1b1b',bianca:'#f4f4f4',blu:'#1e88e5',rossa:'#d5392c',gialla:'#e6ff3a'}
+};
+function avatarSvg(a,cls){
+  a=a||{};const sk=AVO.skin[a.skin]||AVO.skin.media,hc=AVO.hc[a.hc]||AVO.hc.castani,sh=AVO.shirt[a.shirt]||AVO.shirt.verde;
+  const hair=a.hair||'corti',beard=a.beard||'nessuna',hat=a.hat||'nessuno',ex=a.extra||'nessuno',gl=a.glasses||'no';
+  let back='',front='';
+  if(hair==='lunghi')back=`<path d="M15 26 Q14 8 30 8 Q46 8 45 26 L47 44 Q40 40 38 34 L22 34 Q20 40 13 44Z" fill="${hc}"/>`;
+  if(hair==='codino')back=`<path d="M41 20 q9 2 7 12 q-3 -5 -7 -6z" fill="${hc}"/>`;
+  if(hair==='corti'||hair==='codino')front=`<path d="M17 24 Q16 9 30 9 Q44 9 43 24 Q40 16 30 16 Q20 16 17 24Z" fill="${hc}"/>`;
+  if(hair==='rasati')front=`<path d="M17.5 22 Q18 11 30 11 Q42 11 42.5 22 Q38 16 30 16 Q22 16 17.5 22Z" fill="${hc}" opacity=".55"/>`;
+  if(hair==='ricci')front=`<g fill="${hc}">${[[18,18],[22,12],[29,9],[36,11],[41,16],[43,23],[16,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5"/>`).join('')}</g>`;
+  if(hair==='lunghi')front=`<path d="M17 24 Q16 9 30 9 Q44 9 43 24 Q38 14 26 15 Q21 18 17 24Z" fill="${hc}"/>`;
+  if(hair==='cresta')front=`<path d="M17.5 22 Q18 13 30 13 Q42 13 42.5 22 Q38 18 30 18 Q22 18 17.5 22Z" fill="${hc}" opacity=".5"/><path d="M24 16 L27 3 L30 12 L33 2 L35 15Z" fill="${hc}"/>`;
+  if(hair==='calvo')front=`<path d="M17 25 q-1 -5 1 -8 M43 25 q1 -5 -1 -8" stroke="${hc}" stroke-width="2.5" fill="none"/><path d="M24 13 q4 -2 8 -1" stroke="#fff" stroke-width="1.5" opacity=".5" fill="none"/>`;
+  let bd='';
+  if(beard==='barba')bd=`<path d="M17 29 Q18 44 30 45 Q42 44 43 29 Q40 37 35 38 Q30 36 25 38 Q20 37 17 29Z" fill="${hc}"/>`;
+  if(beard==='barba lunga')bd=`<path d="M17 29 Q16 50 30 54 Q44 50 43 29 Q40 37 35 38 Q30 36 25 38 Q20 37 17 29Z" fill="${hc}"/>`;
+  if(beard==='baffi'||beard==='barba'||beard==='barba lunga')bd+=`<path d="M23 34.5 Q30 30.5 37 34.5 Q34 36.5 30 35 Q26 36.5 23 34.5Z" fill="${hc}"/>`;
+  if(beard==='pizzetto')bd=`<path d="M27 40 Q30 46 33 40 Q30 41.5 27 40Z" fill="${hc}"/><path d="M25 34.5 Q30 32 35 34.5" stroke="${hc}" stroke-width="2" fill="none"/>`;
+  let g='';
+  if(gl==='vista')g=`<g fill="none" stroke="#222" stroke-width="1.4"><circle cx="24.5" cy="27" r="4.2"/><circle cx="35.5" cy="27" r="4.2"/><path d="M28.7 27h2.6M20.3 26l-3 -1M39.7 26l3 -1"/></g>`;
+  if(gl==='sole')g=`<g fill="#111"><rect x="19.5" y="24" width="9" height="6" rx="2"/><rect x="31.5" y="24" width="9" height="6" rx="2"/></g><path d="M28.5 26.5h3" stroke="#111" stroke-width="1.4"/>`;
+  let h='';
+  if(hat==='panettiere')h=`<path d="M19 17 L19 9 Q14 6 18 2 Q22 -1 26 2 Q30 -2 34 2 Q38 -1 42 2 Q46 6 41 9 L41 17Z" fill="#fff" stroke="#bbb" stroke-width="1"/><rect x="18.5" y="14" width="23" height="4" fill="#f1f1f1" stroke="#bbb" stroke-width=".8"/>`;
+  if(hat==='cappellino')h=`<path d="M16 20 Q16 8 30 8 Q44 8 44 20Z" fill="#d5392c"/><path d="M40 19 q10 0 12 3 l-12 0z" fill="#a52a20"/><circle cx="30" cy="8.5" r="1.4" fill="#a52a20"/>`;
+  if(hat==='casco')h=`<path d="M14 21 Q14 6 30 6 Q46 6 46 21Z" fill="#f2c230" stroke="#b8901c" stroke-width="1"/><rect x="12" y="19.5" width="36" height="3.5" rx="1.5" fill="#e0b020"/><path d="M30 6v13" stroke="#b8901c" stroke-width="2"/>`;
+  if(hat==='berretto')h=`<path d="M16 20 Q16 6 30 6 Q44 6 44 20Z" fill="#1e88e5"/><rect x="15" y="17" width="30" height="5" rx="2" fill="#1565c0"/><circle cx="30" cy="5" r="3" fill="#fff"/>`;
+  if(hat==='bandana')h=`<path d="M16 20 Q16 9 30 9 Q44 9 44 20Z" fill="#d5392c"/><g fill="#fff"><circle cx="24" cy="14" r="1"/><circle cx="31" cy="12" r="1"/><circle cx="37" cy="15" r="1"/></g><path d="M44 18 l6 4 l-5 2z" fill="#d5392c"/>`;
+  let x='';
+  if(ex==='cravatta')x=`<path d="M27 47 h6 l-1.5 3 2 9 h-7 l2 -9z" fill="#d5392c"/><path d="M24 46 l6 3 l6 -3" stroke="#fff" stroke-width="2" fill="none"/>`;
+  if(ex==='stetoscopio')x=`<path d="M22 46 q0 9 8 9 q8 0 8 -9" stroke="#333" stroke-width="1.8" fill="none"/><circle cx="30" cy="55" r="2.6" fill="#999" stroke="#333"/>`;
+  if(ex==='fischietto')x=`<path d="M24 46 q6 6 12 0" stroke="#e6ff3a" stroke-width="1.4" fill="none"/><rect x="33" y="50" width="7" height="4" rx="2" fill="#bbb" stroke="#555"/>`;
+  if(ex==='matita')x=`<path d="M42 26 l9 -7" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><path d="M50.5 19.5 l1.8 -1.4" stroke="#333" stroke-width="3"/>`;
+  if(ex==='cuffie')x=`<path d="M15 28 Q15 6 30 6 Q45 6 45 28" stroke="#222" stroke-width="3" fill="none"/><rect x="11" y="24" width="7" height="10" rx="3" fill="#d5392c" stroke="#222"/><rect x="42" y="24" width="7" height="10" rx="3" fill="#d5392c" stroke="#222"/>`;
+  if(ex==='grembiule')x=`<path d="M20 49 h20 v11 h-20z" fill="#fff" stroke="#bbb"/><path d="M22 49 l-3 -4 M38 49 l3 -4" stroke="#bbb" stroke-width="1.2"/>`;
+  return `<svg class="${cls||'av2'}" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="#dff0e3"/>${back}
+<path d="M6 60 Q8 46 30 45 Q52 46 54 60Z" fill="${sh}" stroke="#0002"/><rect x="26" y="38" width="8" height="8" fill="${sk}"/>
+<circle cx="16.5" cy="28" r="3.2" fill="${sk}"/><circle cx="43.5" cy="28" r="3.2" fill="${sk}"/>
+<ellipse cx="30" cy="27" rx="13" ry="15" fill="${sk}" stroke="#0003"/>${front}
+<path d="M21.5 22.5 q3 -1.6 6 0 M32.5 22.5 q3 -1.6 6 0" stroke="${hc}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<circle cx="24.5" cy="27" r="1.6" fill="#222"/><circle cx="35.5" cy="27" r="1.6" fill="#222"/>
+<path d="M30 28 q-1.8 4 0 5" stroke="#0005" stroke-width="1.2" fill="none"/><path d="M25.5 36 q4.5 3.5 9 0" stroke="#7a2a20" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+${bd}${g}${h}${x}</svg>`;
+}
+function avEditor(p){const a=p.av||{};const S=(k,label,opts)=>`<label>${label}<select data-a="${k}">${opts.map(o=>`<option${(a[k]||'')===o?' selected':''}>${o}</option>`).join('')}</select></label>`;
+  return `<div class="avedit"><div class="row" style="align-items:center;gap:10px;margin:10px 0 4px"><b>Avatar</b>${avatarSvg(a,'av2 big')}</div><div class="grid2">
+  ${S('skin','Pelle',['',...Object.keys(AVO.skin)])}${S('hair','Capelli',['',...AVO.hair])}${S('hc','Colore capelli',['',...Object.keys(AVO.hc)])}${S('beard','Barba',['',...AVO.beard])}
+  ${S('glasses','Occhiali',['',...AVO.glasses])}${S('hat','Copricapo',['',...AVO.hat])}${S('extra','Dettaglio',['',...AVO.extra])}${S('shirt','Maglia',['',...Object.keys(AVO.shirt)])}</div></div>`}
+function readAv(card){const o={};card.querySelectorAll('[data-a]').forEach(s=>{if(s.value)o[s.dataset.a]=s.value});return Object.keys(o).length?o:null}
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-a]');if(!s)return;const box=s.closest('.avedit');const sv=box.querySelector('svg');sv.outerHTML=avatarSvg(readAv(box)||{},'av2 big')});
+
+/* ---------- Hall of Fame ---------- */
+function seasonTables(){
+  const out={};
+  M.filter(m=>m.status==='played'&&(m.teamA||[]).length&&(m.teamB||[]).length&&inSeason(m.date)&&m.date>=C.officialFrom).forEach(m=>{
+    const k=seasonKey(m.date);const t=out[k]||(out[k]={n:0,T:{}});t.n++;
+    const sa=+m.scoreA||0,sb=+m.scoreB||0,Sa=sa>sb?1:sa<sb?0:.5;
+    const rec=(team,s)=>team.forEach(i=>{const r=t.T[i]||(t.T[i]={pg:0,pt:0,v:0});r.pg++;r.pt+=s===1?3:s===0?1:2;if(s===1)r.v++});
+    rec(m.teamA,Sa);rec(m.teamB,1-Sa);});
+  for(const k in out){const t=out[k],min=Math.max(1,Math.ceil(t.n*(+C.minPct||0)/100));
+    t.rank=Object.keys(t.T).filter(i=>t.T[i].pg>=min).sort((a,b)=>t.T[b].pt-t.T[a].pt||t.T[b].pg-t.T[a].pg);
+    t.most=Object.keys(t.T).sort((a,b)=>t.T[b].pg-t.T[a].pg)[0];}
+  return out;
+}
+const cupSvg=(c,s)=>`<svg viewBox="0 0 40 48" width="${s}" height="${s*1.2}" aria-hidden="true"><path d="M10 4h20v10a10 10 0 0 1-20 0z" fill="${c}" stroke="#0005"/><path d="M10 7H4q0 9 7 9M30 7h6q0 9-7 9" fill="none" stroke="${c}" stroke-width="3"/><rect x="17" y="24" width="6" height="8" fill="${c}"/><rect x="11" y="32" width="18" height="5" rx="1" fill="${c}" stroke="#0005"/><rect x="8" y="37" width="24" height="7" rx="1.5" fill="#5a3a1e"/><path d="M14 7q1 8 5 10" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/></svg>`;
+function renderHof(){
+  const el=$('#hof');if(!el)return;const st=seasonTables(),today=ymd(new Date());
+  const keys=Object.keys(st).map(Number).sort((a,b)=>b-a);
+  const ph=(i)=>{const p=byId(i)||{};return p.av?avatarSvg(p.av,'av2'):avatar(p)};
+  const podium=t=>{const [a,b,c]=t.rank;const col=(i,pos,cl,h)=>i?`<div class="pod ${cl}"><div class="pcup">${cupSvg(['#f4c430','#c9ced6','#cd7f32'][pos-1],pos===1?34:26)}</div>${ph(i)}<b>${esc(nm(byId(i)))}</b><span class="small">${t.T[i].pt} pt</span><div class="step" style="height:${h}px">${pos}</div></div>`:'';
+    return `<div class="podium">${col(b,2,'s',34)}${col(a,1,'g',50)}${col(c,3,'b',24)}</div>`};
+  let html='';
+  for(const k of keys){const t=st[k],done=today>seasonTo(k);if(!t.rank.length)continue;
+    html+=`<div class="hofc${done?'':' live'}"><h3>${done?'🏆 Campionato '+seasonLbl(k):'⏳ '+seasonLbl(k)+' · in corso'}</h3>${podium(t)}
+    ${done&&t.most?`<p class="small">🎖️ Premio presenza: <b>${esc(nm(byId(t.most)))}</b> (${t.T[t.most].pg} partite su ${t.n})</p>`:''}${done?'':'<p class="small mut">Classifica provvisoria: le coppe si assegnano a luglio.</p>'}</div>`}
+  el.innerHTML=html||`<p class="mut">Ancora nessuna coppa in bacheca: il primo campionato si chiude a luglio ${seasonKey(C.officialFrom)+1}. 🏆</p>`;
+}
+
+/* ---------- modalità demo (?demo=1): dati inventati, niente salvato ---------- */
+const DEMO=QS.get('demo')==='1';
+function buildDemo(){
+  let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};const pickR=a=>a[Math.floor(rnd()*a.length)];
+  const PL=[
+   ['Gigi','Panettiere','Centrocampista',47,172,1100,{skin:'chiara',hair:'calvo',hc:'castani',beard:'baffi',hat:'panettiere',extra:'grembiule',shirt:'bianca'}],
+   ['Toni','Muratore','Difensore',39,181,1050,{skin:'olivastra',hair:'rasati',hc:'neri',beard:'barba',hat:'casco',shirt:'blu'}],
+   ['Sandro','Medico','Portiere',44,188,1000,{skin:'chiara',hair:'corti',hc:'grigi',glasses:'vista',extra:'stetoscopio',shirt:'bianca'}],
+   ['Fabio','Impiegato','Ala',36,176,950,{skin:'media',hair:'corti',hc:'castani',glasses:'vista',extra:'cravatta',shirt:'blu'}],
+   ['Ricky','DJ','Attaccante',27,179,1150,{skin:'media',hair:'cresta',hc:'biondi',glasses:'sole',extra:'cuffie',shirt:'nera'}],
+   ['Paolo','Cuoco','Difensore',41,170,950,{skin:'chiara',hair:'ricci',hc:'neri',beard:'pizzetto',hat:'bandana',shirt:'rossa'}],
+   ['Marco','Vigile','Jolly',38,183,1000,{skin:'media',hair:'corti',hc:'neri',hat:'cappellino',extra:'fischietto',shirt:'gialla'}],
+   ['Luca','Studente','Ala',22,178,1100,{skin:'chiara',hair:'lunghi',hc:'castani',shirt:'verde'}],
+   ['Andrea','Architetto','Centrocampista',34,175,1000,{skin:'chiara',hair:'codino',hc:'castani',beard:'barba',glasses:'vista',extra:'matita',shirt:'nera'}],
+   ['Davide','Arbitro mancato','Difensore',45,180,900,{skin:'olivastra',hair:'calvo',hc:'neri',extra:'fischietto',shirt:'nera'}],
+   ['Nico','Pescatore','Attaccante',50,174,950,{skin:'olivastra',hair:'corti',hc:'bianchi',beard:'barba lunga',hat:'berretto',shirt:'blu'}],
+   ['Kofi','Infermiere','Ala',30,185,1150,{skin:'scura',hair:'ricci',hc:'neri',beard:'pizzetto',extra:'stetoscopio',shirt:'verde'}],
+   ['Beppe','Pensionato','Difensore',63,168,850,{skin:'chiara',hair:'corti',hc:'bianchi',beard:'baffi',glasses:'vista',hat:'cappellino',shirt:'rossa'}],
+   ['Simo','Barista','Centrocampista',29,177,1050,{skin:'media',hair:'corti',hc:'rossi',beard:'barba',shirt:'gialla'}],
+   ['Ale','Programmatore','Jolly',33,182,1000,{skin:'chiara',hair:'lunghi',hc:'biondi',glasses:'vista',extra:'cuffie',shirt:'nera'}],
+   ['Matte','Personal trainer','Attaccante',31,186,1200,{skin:'media',hair:'rasati',hc:'neri',shirt:'rossa'}]];
+  P=PL.map((r,i)=>({id:'d'+i,name:r[0],job:r[1],role:r[2],age:r[3],height:r[4],weight:60+Math.round(rnd()*35),level:r[5],av:r[6],pres0:0}));
+  ['Gianni','Ospite Pino','Ugo'].forEach((n,i)=>P.push({id:'g'+i,name:n,guest:true,level:1000,pres0:0}));
+  C={...C,officialFrom:'2025-09-25',histN:0};
+  const thu=(from,to)=>{const d=dObj(from),out=[];while(ymd(d)<=to){out.push(ymd(d));d.setDate(d.getDate()+7)}return out};
+  const dates=[...thu('2025-09-25','2026-07-02'),...thu('2026-09-24','2026-12-10')];
+  const lvl=id=>byId(id).level;M=[];
+  dates.forEach((d,n)=>{const pool=P.map(p=>p.id).filter(id=>id[0]==='d'?rnd()<.88:rnd()<.12);while(pool.length<14)pool.push(pickR(P.map(p=>p.id).filter(x=>!pool.includes(x))));
+    pool.sort(()=>rnd()-.5);const ids=pool.slice(0,14),A=ids.slice(0,7),B=ids.slice(7);
+    const d0=(A.reduce((s,i)=>s+lvl(i),0)-B.reduce((s,i)=>s+lvl(i),0))/250;
+    const sa=Math.max(0,Math.round(4+d0+rnd()*5-2)),sb=Math.max(0,Math.round(4-d0+rnd()*5-2));
+    M.push({id:'dm'+n,date:d,status:'played',campo:C.campo,ora:'21:30',formA:'1-3-2-1',formB:'1-2-2-2',slotA:A,slotB:B,teamA:A,teamB:B,presenti:ids,scoreA:sa,scoreB:sb,
+      weather:{sky:pickR(['Sereno','Nuvoloso','Pioggia','Poco nuvoloso']),t:8+Math.round(rnd()*18),h:60+Math.round(rnd()*30),w:Math.round(rnd()*20),p:Math.round(rnd()*80)}});});
+  const nx=P.filter(p=>p.id[0]==='d').slice(0,14).map(p=>p.id);
+  M.push({id:'dnext',date:nextThu(),status:'planned',campo:C.campo,ora:'21:30',formA:'1-3-2-1',formB:'1-2-3-1',presenti:nx,forse:[],assenti:[],slotA:nx.slice(0,7),slotB:nx.slice(7),teamA:nx.slice(0,7),teamB:nx.slice(7)});
+}
+
 
 document.addEventListener('click',async e=>{
   if(e.target.closest('.gedit')&&!e.target.closest('button'))return;
@@ -1236,7 +1407,7 @@ document.addEventListener('click',async e=>{
   if(d.psave){
     const card=t.closest('.gedit'),p=byId(d.psave);const g=f=>{const el=card.querySelector(`[data-f="${f}"]`);return el?el.value:(f==='guest'?(p.guest?'1':''):(p[f]??''))};
     if(!g('name').trim()){toast('Il nome è obbligatorio');return}
-    const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};
+    const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),age:g('age'),height:g('height'),weight:g('weight'),guest:!!g('guest')};if(card.querySelector('.avedit')){const av=readAv(card);if(av)o.av=av;else delete o.av}
     if(await put('players/'+p.id,o)){editing=null;toast('Scheda salvata');renderGlist()}return;
   }
 });
@@ -1273,11 +1444,12 @@ function setPinBtn(){setGuest();const b=$('#pinbtn');b.textContent=admin?'Senato
 const _render=render;render=function(){setPinBtn();_render()};
 render();
 (async()=>{
+  if(DEMO){buildDemo();admin=true;pin='demo';$('#status').textContent='';document.body.insertAdjacentHTML('afterbegin','<div class="demob">MODALITÀ DEMO · dati inventati, niente viene salvato</div>');render();return}
   if(!window.supabase||SB_URL.startsWith('__')){$('#status').textContent='Database non ancora collegato.';return}
   sb=window.supabase.createClient(SB_URL,SB_KEY);
   try{const sp=localStorage.getItem('cm_pin');if(sp){const {data}=await sb.rpc('check_pin',{p:sp});if(data){pin=sp;admin=true}}}catch(_){}
   await load();
-  try{const me=Math.random().toString(36).slice(2);const ch=sb.channel('online',{config:{presence:{key:me}}});
+  if(!DEMO)try{const me=Math.random().toString(36).slice(2);const ch=sb.channel('online',{config:{presence:{key:me}}});
     ch.on('presence',{event:'sync'},()=>{const n=Object.keys(ch.presenceState()).length;$('#online').textContent=n?'● '+n+' online':''})
       .subscribe(st=>{if(st==='SUBSCRIBED')ch.track({at:Date.now()})});}catch(_){}
   setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea,select'))load()},30000);
