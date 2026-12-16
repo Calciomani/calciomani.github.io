@@ -36,8 +36,8 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .panel{background:var(--card);border:3px solid var(--ol);border-radius:16px;padding:16px;margin:18px 5px 18px 0;box-shadow:5px 5px 0 var(--ol)}
 .view{display:none}.view.on{display:block}
-body.guest nav.tabs,body.guest #pool,body.guest #cls,body.guest #swaphint,body.guest #h-actions{display:none!important}
-body.guest{padding-bottom:24px}
+body.guest #pool,body.guest #swaphint,body.guest #h-actions,body.guest nav.tabs a[data-v=giocatori],body.guest nav.tabs a[data-v=gestione]{display:none!important}
+body.guest nav.tabs{grid-template-columns:repeat(2,1fr)}
 .nof{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;text-align:center;width:80%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -728,7 +728,7 @@ function render(){
 /* ---------- routing ---------- */
 function route(){
   const v=(location.hash||'').slice(1)||'home';
-  const ok=['home','classifica','giocatori','gestione'].includes(v)?v:'home';
+  const ok=(document.body.classList.contains('guest')?['home','classifica']:['home','classifica','giocatori','gestione']).includes(v)?v:'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
   window.scrollTo(0,0);
@@ -1233,7 +1233,7 @@ async function load(){
   if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}}
   $('#status').textContent='';render();
 }
-function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&location.hash!=='#')location.hash=''}
+function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&!['#','#classifica'].includes(location.hash))location.hash='';route()}
 function setPinBtn(){setGuest();const b=$('#pinbtn');b.textContent=admin?'Senatore ✓':'Senatori';b.classList.toggle('on',admin)}
 const _render=render;render=function(){setPinBtn();_render()};
 render();
