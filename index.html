@@ -252,7 +252,9 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .road.one{height:40px;overflow:visible;border-bottom:2px solid #c9ccce}.road.one::before{display:none}
   .road.one .car{top:8px;left:0;animation:none!important;transform:translateX(-80px);will-change:transform}.road.one .car.jumper{z-index:3}
   .road .kitt{animation:kitt .7s ease-in-out infinite alternate}@keyframes kitt{0%{transform:translateY(0);opacity:.6}100%{transform:translateY(2.6px);opacity:1}}
-  #chiesa{position:absolute;left:28%;top:0;width:21%;height:14%;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}#chiesa .bub2{bottom:auto;top:85%}
+  #chiesa{position:absolute;left:50%;top:0;width:18%;height:13%;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}#chiesa .bub2{bottom:auto;top:85%}
+    .bird{position:absolute;width:5.5%;min-width:18px;aspect-ratio:6/5;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}.bird svg{width:100%;height:auto;display:block}.bird .bub2{bottom:auto;top:100%}
+  .bird.cip svg{animation:cip .22s ease-in-out 4 alternate}@keyframes cip{to{translate:0 -5px;rotate:-8deg}}
   #fld.ring .bell{animation:bell .28s ease-in-out 6 alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes bell{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
   .road.one .crash{position:absolute;top:4px;font-size:22px;line-height:1;pointer-events:none;z-index:4;animation:crashfx 1.4s ease-out forwards}
   @keyframes crashfx{0%{transform:scale(.2) rotate(-20deg);opacity:0}15%{transform:scale(1.2) rotate(8deg);opacity:1}70%{opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
@@ -422,6 +424,7 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .sheetbar{position:sticky;top:0;z-index:3;display:flex;gap:10px;justify-content:space-between;align-items:center;background:var(--card);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;margin:0 -12px 8px;border-bottom:3px solid var(--ol)}
 .sheetbar .btn{padding:6px 12px;min-height:0}
 body.lock{overflow:hidden}
+.askov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}.askbox{background:#fff;color:#111;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;padding:18px;max-width:340px;text-align:center}.askbox p{margin:8px 0}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mbox{display:grid;place-items:center;aspect-ratio:1/1;border:3px solid #111;border-radius:14px;overflow:hidden;background:#dff0e3;box-shadow:3px 3px 0 #111;text-align:center;color:#555;font-weight:600;font-size:14px}
 .mbox svg{width:100%;height:100%;display:block;border-radius:0}
@@ -776,7 +779,7 @@ function renderMatches(){
     <p><b>Bianchi:</b> ${names(m.teamA)}</p><p><b>Scuri:</b> ${names(m.teamB)}</p>
     ${m.weather&&wxText(m.weather)?`<p class="mut">${esc(wxText(m.weather))}</p>`:''}
     ${m.injured&&m.injured.length?`<p class="mut">Infortunati: ${names(m.injured)}</p>`:''}
-    ${admin?`<div class="row"><button class="btn" data-mreopen="${esc(m.id)}">Correggi</button><button class="btn warn" data-mdel="${esc(m.id)}">Elimina</button></div>`:''}</div>`}).join(''):'<p class="mut">Ancora nessuna partita giocata.</p>';
+${scoreOpen(m)&&admin?`<div class="row" style="align-items:center;gap:8px"><button class="btn" data-mscore="${esc(m.id)}">✏️ Correggi punteggio</button><span class="small mut">fino a ${esc(fmtS(new Date(scoreOpen(m)).toISOString().slice(0,10)))} ore ${new Date(scoreOpen(m)).toTimeString().slice(0,5)}</span></div>`:'<p class="small mut">🔒 Risultato definitivo</p>'}</div>`}).join(''):'<p class="mut">Ancora nessuna partita giocata.</p>';
 }
 
 let picked=new Set();
@@ -811,7 +814,7 @@ function renderSettings(){
   ${S('4. Classifica e stagioni')}<p>La classifica è ordinata per punti totali. In caso di parità prevale chi ha giocato più partite e, successivamente, chi ha l'indice bilanciamento (Elo) più alto.</p><p>Fino al ${esc(from)} è in corso un periodo di prova, utile a calibrare i valori: le partite confluiscono in una classifica di prova. Da quella data parte la classifica ufficiale della stagione 2026/27.</p><p>Dalla stagione successiva il campionato va dall'ultimo giovedì di settembre al primo giovedì di luglio e il cambio di stagione avviene automaticamente. Le partite giocate fuori da questo periodo sono considerate amichevoli: non assegnano punti in classifica ma contano per presenze e indice bilanciamento (Elo). A ogni nuova stagione i punti ripartono da zero; presenze e indice bilanciamento (Elo) vengono mantenuti.</p><p>Per entrare nella classifica principale occorre aver giocato almeno il ${pc}% delle partite ufficiali della stagione; gli altri giocatori compaiono nella sezione "Occasionali".</p></div>
   ${S('5. Indice bilanciamento (Elo)')}<p>L'indice bilanciamento è il valore Elo di ogni giocatore, un indice di forza individuale. Il sistema è stato ideato negli anni '60 dal fisico Arpad Elo per gli scacchi ed è tuttora utilizzato per la classifica mondiale della FIDE e in molti altri sport.</p><p><b>Principio.</b> Prima di ogni partita il confronto tra i valori indica quale squadra è favorita. Dopo la partita il risultato viene confrontato con questa previsione: chi ottiene più del previsto guadagna punti Elo, chi ottiene meno ne perde. Battere un avversario più forte fa guadagnare molto; battere un avversario più debole fa guadagnare poco.</p><p><b>Applicazione alle partite a squadre.</b> Per ogni squadra si calcola la media dei valori dei suoi giocatori. Dopo la partita ogni giocatore riceve la stessa variazione della propria squadra, con queste regole:</p><ul style="margin:6px 0 8px;padding-left:18px;line-height:1.5"><li>la variazione massima per partita è di 32 punti, raddoppiata nelle prime 5 partite di ciascun giocatore per calibrare rapidamente i nuovi;</li><li>vittorie con 2-3 gol di scarto valgono 1,25 volte, con 4 o più gol di scarto 1,5 volte;</li><li>in caso di inferiorità numerica, la squadra con meno giocatori non perde valore e chi la batte guadagna la metà.</li></ul><p><b>Valori di partenza.</b> I valori iniziali sono stati stimati prima dell'avvio del sistema sulla base dello storico delle partite del gruppo, su una scala da 800 a 1200 punti (1000 è il valore medio). Da quel momento vengono aggiornati esclusivamente in base ai risultati: dopo una decina di partite dipendono quasi interamente dalle partite giocate.</p><p><b>Utilizzo.</b> Il valore Elo serve a proporre squadre equilibrate e come ultimo criterio di spareggio in classifica. Non modifica i punti della classifica.</p></div>
   ${S('6. Campi e stagioni')}<p>La grafica del campo cambia automaticamente in base al campo indicato nella lista (il campo G. Mora ha una grafica dedicata) e in base al periodo dell'anno.</p></div>
-  ${S('7. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
+  ${S('7. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Il risultato si salva solo dopo una conferma. Da quel momento la formazione è definitiva; il punteggio si può ancora correggere per 24 ore dall'inizio della partita, poi diventa definitivo anche quello. Eventuali errori successivi vengono corretti solo dall'amministratore. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
   ${S('8. Contatti')}<p>Per domande, segnalazioni o richieste: <a href="mailto:calciomanigenova@gmail.com"><b>calciomanigenova@gmail.com</b></a></p></div>
   ${S('9. Versione')}<p>Versione ${APP_VER} del ${APP_DATE}.</p></div>`;
 }
@@ -845,18 +848,52 @@ async function del(path){
   if(error){toast('Eliminazione non riuscita');return false}
   await load();return true;
 }
+/* Il punteggio resta correggibile per 24 ore dall'inizio della partita; la formazione no. */
+function scoreOpen(m){if(!m||m.status!=='played')return 0;const [h,mi]=String(m.ora||C.ora||'21:30').split(':').map(Number);const d=new Date(m.date+'T00:00:00');d.setHours(h||21,mi||0,0,0);const end=d.getTime()+24*3600e3;return Date.now()<end?end:0}
+function askScore(a,b){return new Promise(res=>{const d=document.createElement('div');d.className='askov';
+  d.innerHTML=`<div class="askbox"><b style="font-size:18px">Correggi il punteggio</b><div class="row" style="justify-content:center;align-items:center;gap:10px;margin:14px 0"><span>Bianchi</span><button class="btn" data-k="a" data-v="-1">−</button><b class="sc" id="ms-a" style="font-size:26px;min-width:28px">${a}</b><button class="btn" data-k="a" data-v="1">+</button></div><div class="row" style="justify-content:center;align-items:center;gap:10px;margin:0 0 6px"><span>Scuri&nbsp;&nbsp;&nbsp;</span><button class="btn" data-k="b" data-v="-1">−</button><b class="sc" id="ms-b" style="font-size:26px;min-width:28px">${b}</b><button class="btn" data-k="b" data-v="1">+</button></div><p class="small">La formazione resta quella salvata.</p><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn" data-a="0">Annulla</button><button class="btn pri" data-a="1">Salva punteggio</button></div></div>`;
+  d.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){const el=d.querySelector('#ms-'+k.dataset.k);el.textContent=Math.max(0,Math.min(99,(+el.textContent||0)+ +k.dataset.v));return}
+    const btn=e.target.closest('[data-a]');if(!btn&&e.target!==d)return;const out=btn&&btn.dataset.a==='1'?[+d.querySelector('#ms-a').textContent,+d.querySelector('#ms-b').textContent]:null;d.remove();res(out)});document.body.appendChild(d)})}
+function askConfirm(html,yes,no){return new Promise(res=>{const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox">${html}<div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn" data-a="0">${no}</button><button class="btn pri" data-a="1">${yes}</button></div></div>`;
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b&&e.target!==d)return;d.remove();res(!!b&&b.dataset.a==='1')});document.body.appendChild(d)})}
 function logout(){pin='';admin=false;try{localStorage.removeItem('cm_pin')}catch(_){}render()}
 const strip=o=>{const c={...o};delete c.draft;return c};
 
+/* Pulisce una riga della lista: tiene il nome (con l'iniziale del cognome, es. "Luca M.")
+   e l'eventuale "amico di …"; toglie emoji, GIF, stati d'animo e commenti ("sono un po' rotto", "il panettiere"). */
+const LSTOP=new Set(['sono','sto','ci','c','ce','forse','ok','okay','presente','arrivo','in','ritardo','tardi','il','lo','la','i','gli','le','un','una','uno','e','ma','se','che','non','si','no','dopo','solo','po','poco','oggi','stasera','vengo','gioco','porto','anche','pure','da','con','per','x','il','mitico','grande','top','ovviamente','sicuro','sicuramente','cmq','comunque','boh','rotto','acciaccato','stanco','cotto','fuso','zoppo','infortunato','panettiere','portiere','bomber','capitano','mister','dottore','dott','prof']);
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function cleanEntries(raw){
+  let l=String(raw).replace(/^\[[^\]]*\]\s*[^:]{1,40}:\s*/,'').replace(/^[\s\d.)\-–•*·]+/,'');
+  if(/\b(omess[aoi]|omitted|eliminato|deleted)\b|<[^>]*(allegat|media)[^>]*>/i.test(l))return[];
+  const plus=(l.match(/\+\s*(\d)/)||[])[1];
+  l=l.replace(/\(([^)]*)\)/g,(m,x)=>/^\s*\p{L}+\.?\s*$/u.test(x)&&!LSTOP.has(norm(x))?' amico '+x+' ':' ').replace(/[^\p{L}\p{N}\s'.]/gu,' ').replace(/\s+/g,' ').trim();
+  if(!l)return[];
+  const out=[];
+  const am=l.match(/^(.+?)\s+(?:amic[oaie]|ospite|cugin[oa]|fratello|sorella|collega)\s+(?:(?:di|del|della|dello)\s+)?([\p{L}']+(?:\s+[\p{L}]\.?)?)/iu);
+  const w=(am?am[1]:l).split(' ').filter(Boolean);
+  if(!w.length||!/^\p{L}/u.test(w[0]))return[];
+  let name=cap(w[0]);
+  if(w[1]){const x=w[1];
+    if(/^\p{L}\.?$/u.test(x))name+=' '+x.charAt(0).toUpperCase()+'.';
+    else if(/^\p{Lu}/u.test(x)&&!LSTOP.has(norm(x))&&x.length<=16&&(w.length===2||/^\p{L}\.?$/u.test(w[2]||'')))name+=' '+x;}
+  if(am){const h=am[2].split(' ');out.push(`${name} (${cap(h[0])}${h[1]?' '+h[1].charAt(0).toUpperCase()+'.':''})`)}else out.push(name);
+  if(plus)for(let i=1;i<=+plus;i++)out.push(`Ospite${+plus>1?' '+i:''} (${name.split(' ')[0]})`);
+  return out;
+}
 function parseList(text){
   let t=String(text);
   const g=t.search(/\*?Giocatori\*?/i);
   if(g>=0){t=t.slice(g).replace(/^[^\n]*\n/,'');const e=t.search(/\*?(Forse|Assenti)\*?/i);if(e>=0)t=t.slice(0,e);t=t.split(/\n/).filter(l=>/^\s*\d+\s*[.)]/.test(l)).join('\n')}
-  const lines=t.split(/\n/).map(l=>l.replace(/^\[[^\]]*\]\s*[^:]{1,40}:\s*/,'').replace(/^[\s\d.)\-–•*·]+/,'').replace(/[^\p{L}\p{N}\s'.]/gu,'').trim()).filter(l=>l&&l.length<40);
+  const lines=t.split(/\n/).filter(l=>!/https?:|www\./i.test(l)).flatMap(cleanEntries).filter(l=>l&&l.length<48);
   const found=new Set(),unk=[];
+  const bare=s=>norm(s).replace(/["“”()]/g,'').replace(/ (amic[oaie]|ospite|cugin[oa]|fratello|sorella|collega)( (di|del|della|dello))? /g,' ').replace(/\s+/g,' ').trim();
   for(const l of lines){
-    const n=norm(l);if(!n)continue;
-    let p=P.find(x=>norm(x.name)===n||norm(x.nick)===n)||P.find(x=>norm(x.name).split(' ')[0]===n.split(' ')[0]||(x.nick&&norm(x.nick)===n.split(' ')[0]));
+    const n=bare(l);if(!n)continue;const guest=/[("]/.test(l),first=n.split(' ')[0];
+    let p=P.find(x=>bare(x.name)===n||(x.nick&&bare(x.nick)===n));
+    if(!p&&!guest)p=P.find(x=>bare(x.name)===first||bare(x.name).split(' ')[0]===first&&!/[("]/.test(x.name)||(x.nick&&bare(x.nick)===first));
+    if(!p&&!guest)p=P.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first);
+    if(!p&&guest){const host=n.split(' ').slice(-1)[0];p=P.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first&&bare(x.name).endsWith(host))}
     if(p)found.add(p.id);else if(!unk.includes(l))unk.push(l);
   }
   return{found,unk,forse:sect(text,'Forse'),assenti:sect(text,'Assenti')};
@@ -894,7 +931,7 @@ function listCampo(text){
 }
 function sect(text,h){
   const t=String(text),i=t.search(new RegExp('\\*?'+h+'\\*?','i'));if(i<0)return[];
-  const out=[];for(const l of t.slice(i).split(/\n/).slice(1)){if(/https?:|www\.|\.github\.io/i.test(l))continue;const c=l.replace(/^[\s\d.)\-–•*·]+/,'').replace(/[^\p{L}\p{N}\s'.]/gu,'').trim();if(/^\*?(Giocatori|Forse|Assenti)/i.test(l.trim()))break;if(/^\d\d\/\d\d\/\d\d/.test(l))break;if(c&&c.length<40)out.push(c)}
+  const out=[];for(const l of t.slice(i).split(/\n/).slice(1)){if(/https?:|www\.|\.github\.io/i.test(l))continue;if(/^\*?(Giocatori|Forse|Assenti)/i.test(l.trim()))break;if(/^\d\d\/\d\d\/\d\d/.test(l))break;for(const c of cleanEntries(l))if(c.length<48)out.push(c)}
   return out;
 }
 let wk={forse:[],assenti:[],extra:[]};
@@ -992,6 +1029,8 @@ document.addEventListener('click',e=>{
     setTimeout(()=>{b.remove();pk.dataset.dmg=d+1;pk.classList.remove('hit');void pk.offsetWidth;pk.classList.add('hit');
       say(d===0?['Bonk!','La mia macchina!','Chi è stato?!']:d===1?['Il parabrezza!!','Baffooo!','Pagate voi il carrozziere!']:['Chiamo l\'assicurazione! 📞','Iiiii-ooooo! 🚨','Basta pallonate!'])},450);
     return}
+  const bd=e.target.closest('#fld .bird');
+  if(bd){bd.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=pick(['Cip cip!','Cip!','Ciuì ciuì!','Cip cip cip!','Pio pio!']);bd.appendChild(t);setTimeout(()=>t.remove(),1500);bd.classList.remove('cip');void bd.offsetWidth;bd.classList.add('cip');return}
   const ch=e.target.closest('#chiesa');
   if(ch){ch.querySelectorAll('.bub2').forEach(x=>x.remove());const din=Math.random()<.45;const t=document.createElement('span');t.className='bub2';
     t.textContent=din?pick(['Din don! 🔔','Din don dan! 🔔','Don… don… 🔔']):pick(['Non bestemmiate!','Vi ho sentito!','Il parroco vi guarda!','Silenzio, c\'è messa!','Moderate il linguaggio!','Chi ha detto quella parola?','Pregate per il portiere!','Un Pater Noster e due Ave Maria!']);
@@ -1116,7 +1155,7 @@ function formSvg(m,photos){
     return `<circle cx="${cx}" cy="${cy}" r="14" fill="${w?'#fff':'#111'}" stroke="${w?'#cfd3d6':'#555'}" stroke-width="2"/>${face}<text x="${cx}" y="${cy+25}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${w?'#fff':'#111'}" stroke="${w?'#000':'#fff'}" stroke-width="2.2" paint-order="stroke">${X(nm(p))}</text>`};
   const field=fieldSvg(T,S).replace(/^<svg[^>]*>/,'<svg x="0" y="250" width="1080" height="864" viewBox="0 0 400 320" preserveAspectRatio="none" font-family="Arial,Helvetica,sans-serif">').replace(/<\/svg>$/,
     A.map((id,i)=>tok(id,'A',pa[i][0],pa[i][1])).join('')+B.map((id,i)=>tok(id,'B',pb[i][0],pb[i][1])).join('')
-    +`<rect x="10" y="7" width="62" height="17" rx="4" fill="#fff"/><text x="41" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#111">BIANCHI</text><rect x="208" y="7" width="54" height="17" rx="4" fill="#111"/><text x="235" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">SCURI</text></svg>`);
+    +`<rect x="22" y="50" width="62" height="17" rx="4" fill="#fff" stroke="#111" stroke-width="1"/><text x="53" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#111">BIANCHI</text><rect x="324" y="50" width="54" height="17" rx="4" fill="#111" stroke="#fff" stroke-width="1"/><text x="351" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">SCURI</text></svg>`);
   const d=fmtD(m.date).replace(/^./,c=>c.toUpperCase()),w=wxOf(m),nP=(m.presenti||[]).length;
   const RL=(ids,k)=>ids.map((id,i)=>id?((i===0?'Portiere: ':'')+nm(byId(id))):null).filter(Boolean);
   const la=RL(A,'A'),lb=RL(B,'B'),rows=Math.max(la.length,lb.length,1),LH=48,LT=1150,H=LT+90+rows*LH+90;
@@ -1192,7 +1231,7 @@ function seededPts(n,seed,fn){let s=seed;const r=()=>{s=(s*9301+49297)%233280;re
 /* effetti stagionali disegnati sul campo */
 function seasonSvg(S,T){
   if(S==='inverno')return `<rect x="0" y="34" width="400" height="286" fill="#3d5a70" opacity=".16"/>`+[[80,280,26,7],[300,92,20,6],[232,252,30,8],[140,112,18,5],[350,270,22,6]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#a9c2d3" opacity=".38"/><ellipse cx="${x-a*.3}" cy="${y-b*.3}" rx="${a*.35}" ry="${b*.25}" fill="#fff" opacity=".35"/>`).join('');
-  if(S==='estate')return `<rect x="0" y="34" width="400" height="286" fill="#f0d060" opacity=".12"/>`+[0,1,2,3].map(i=>`<g transform="translate(${T.bot[0]+i*7} ${T.bot[1]})"><rect x="0" y="3" width="5" height="11" rx="1.5" fill="${['#1e88e5','#e6ff3a','#d5392c','#fff'][i]}" stroke="#111" stroke-width=".6"/><rect x="1.2" y="0" width="2.6" height="3.5" fill="#111"/></g>`).join('');
+  if(S==='estate')return `<rect x="0" y="34" width="400" height="286" fill="#f0d060" opacity=".12"/>`+[0,1,2].map(i=>`<g transform="translate(${T.bot[0]+i*7} ${T.bot[1]})"><rect x="1.3" y="0" width="2.4" height="1.8" rx=".4" fill="#1e4fd0" stroke="#111" stroke-width=".4"/><path d="M1.5 1.8 h2 l1.2 2 v.4 h-4.4 v-.4z" fill="#bfe6ff" stroke="#111" stroke-width=".4"/><rect x=".2" y="4" width="4.6" height="9.5" rx="1.4" fill="#9fd8ff" stroke="#111" stroke-width=".5"/><rect x=".25" y="7" width="4.5" height="3" fill="#fff"/><path d="M1.2 5 v1.6 M1.2 10.6 v2" stroke="#fff" stroke-width=".6" opacity=".9"/></g>`).join('');
   if(S==='primavera')return seededPts(46,7,(r,i)=>{const side=i%3;const x=side===0?14+r()*372:side===1?1+r()*9:390+r()*9,y=side===0?35+r()*8:46+r()*262;const c=['#ff7eb6','#ffe14d','#fff','#c58bff'][i%4];return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="${c}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".8" fill="#e0a020"/>`}).join('');
   if(S==='autunno')return seededPts(40,11,(r,i)=>{const x=6+r()*388,y=36+r()*280;const c=['#e07b24','#c0392b','#e0a030','#8a5a2b'][i%4];return `<path d="M0 0 l3 -3 l3 3 l-3 3z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.round(r()*90)})" fill="${c}" opacity=".9"/>`}).join('');
   if(S==='natale')return `<g fill="#fff" opacity=".85"><ellipse cx="14" cy="44" rx="16" ry="5"/><ellipse cx="386" cy="44" rx="16" ry="5"/><ellipse cx="14" cy="314" rx="18" ry="6"/><ellipse cx="386" cy="314" rx="18" ry="6"/><ellipse cx="120" cy="40" rx="22" ry="3"/><ellipse cx="290" cy="41" rx="18" ry="3"/></g>`;
@@ -1280,26 +1319,34 @@ function parkedB(S,c){return `<button class="pk" data-dmg="0" aria-label="Macchi
 const CAR_SAY='Bip bip!|Pèèè!|Spostati!|Cerco parcheggio…|Quanto state?|Baffo, apri!|Chi ha parcheggiato davanti al cancello?';
 
 /* ---- i tre campi ---- */
-const CHURCH=S=>{const win=S==='natale'?'#ffe9a8':'#cfe3f2';let ex='';
-  if(S==='natale')ex=`<path d="M-3 17 L4 7.6 L58 7.6 L63 17 L58 15 L52 17.5 L44 15 L36 17.5 L28 15 L20 17.5 L12 15 L4 17.5Z" fill="#fff"/><path d="M54 6 L62.5 -3.5 L71 6 L67 5 L62.5 7 L58 5Z" fill="#fff"/>`+Array.from({length:8},(_,i)=>`<circle class="xl" cx="${2+i*7.6}" cy="18.5" r="1.3" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join('');
-  if(S==='inverno')ex=`<rect x="0" y="17" width="60" height="18" fill="#2a3f55" opacity=".22"/><ellipse cx="30" cy="38" rx="22" ry="2" fill="#aac3d4" opacity=".5"/>`;
-  if(S==='primavera')ex=[6,16,26,36,46,54].map((x,i)=>`<circle cx="${x}" cy="34" r="2.6" fill="#3a8f45"/><circle cx="${x}" cy="33" r="1.2" fill="${i%2?'#ffb3d1':'#fff36a'}"/>`).join('');
-  if(S==='estate')ex=[8,30,52].map(x=>`<rect x="${x-3}" y="29" width="6" height="3" fill="#b5652a"/><circle cx="${x-1.5}" cy="28" r="1.4" fill="#d5392c"/><circle cx="${x+1.5}" cy="28" r="1.4" fill="#ff8c1a"/>`).join('');
-  if(S==='autunno')ex=[[8,10,'#e0a030'],[20,9,'#c8641e'],[33,11,'#a8401e'],[47,9,'#e0a030'],[60,4,'#c8641e'],[42,33,'#c8641e'],[14,34,'#e0a030']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.2" fill="${c}" transform="rotate(30 ${x} ${y})"/>`).join('');
-  return `<g transform="translate(118 9)" stroke-linejoin="round">
-<rect x="56" y="5" width="13" height="30" fill="#8f949a" stroke="#111" stroke-width="1"/><path d="M59 9 h7 v6 h-7z" fill="#3c3f44" stroke="#111" stroke-width=".7"/><path class="bell" d="M62.5 10.5 q-1.6 0 -1.6 2.4 h3.2 q0 -2.4 -1.6 -2.4z" fill="#d8b04a"/>
-<path d="M54 6 L62.5 -3.5 L71 6Z" fill="#5a5f66" stroke="#111" stroke-width="1"/><path d="M62.5 -3.5 v-5 M60.5 -6.5 h4" stroke="#111" stroke-width="1.1"/>
-<path d="M-3 17 L4 7.6 L58 7.6 L63 17Z" fill="#5a5f66" stroke="#111" stroke-width="1"/>
-<rect x="0" y="17" width="60" height="18" fill="#a7abb0" stroke="#111" stroke-width="1"/>
-<path d="M3 35 v-9 q3.5 -4 7 0 v9z" fill="#7a4a26" stroke="#111" stroke-width=".8"/>
-${[18,30,42,52].map(x=>`<path d="M${x} 29 v-6 q2 -3 4 0 v6z" fill="${win}" stroke="#111" stroke-width=".7"/>`).join('')}
+const CHURCH=S=>{const win=S==='natale'?'#ffe9a8':'#cfe3f2',N=74,tx=44;let ex='';
+  if(S==='natale')ex=`<path d="M-3 17 L4 7.6 L${N-2} 7.6 L${N+3} 17 `+Array.from({length:10},(_,i)=>`L${N-2-i*7.6} ${i%2?15:17.5} `).join('')+`Z" fill="#fff"/><path d="M${tx-7.5} -1.5 L${tx} -9 L${tx+7.5} -1.5 L${tx+4} -2.5 L${tx} -.5 L${tx-4} -2.5Z" fill="#fff"/>`+Array.from({length:10},(_,i)=>`<circle class="xl" cx="${2+i*7.6}" cy="18.5" r="1.3" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join('');
+  if(S==='inverno')ex=`<rect x="0" y="17" width="${N}" height="18" fill="#2a3f55" opacity=".22"/><ellipse cx="37" cy="38" rx="26" ry="2" fill="#aac3d4" opacity=".5"/>`;
+  if(S==='primavera')ex=[6,16,26,36,46,56,66].map((x,i)=>`<circle cx="${x}" cy="34" r="2.6" fill="#3a8f45"/><circle cx="${x}" cy="33" r="1.2" fill="${i%2?'#ffb3d1':'#fff36a'}"/>`).join('');
+  if(S==='estate')ex=[10,37,64].map(x=>`<rect x="${x-3}" y="29" width="6" height="3" fill="#b5652a"/><circle cx="${x-1.5}" cy="28" r="1.4" fill="#d5392c"/><circle cx="${x+1.5}" cy="28" r="1.4" fill="#ff8c1a"/>`).join('');
+  if(S==='autunno')ex=[[8,10,'#e0a030'],[22,9,'#c8641e'],[55,9,'#e0a030'],[68,10,'#c8641e'],[tx+2,-3,'#e0a030'],[50,34,'#c8641e'],[14,34,'#e0a030']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.2" fill="${c}" transform="rotate(30 ${x} ${y})"/>`).join('');
+  return `<g transform="translate(203 9) scale(.9)" stroke-linejoin="round">
+<rect x="${tx-6}" y="-2" width="12" height="11" fill="#8f949a" stroke="#111" stroke-width="1"/><path d="M${tx-3.5} 0 h7 v6.5 h-7z" fill="#3c3f44" stroke="#111" stroke-width=".7"/><path class="bell" d="M${tx} 1 q-2 0 -2 3 h4 q0 -3 -2 -3z M${tx-.6} 4 h1.2 v.9 h-1.2z" fill="#d8b04a"/>
+<path d="M${tx-7.5} -1.5 L${tx} -9 L${tx+7.5} -1.5Z" fill="#5a5f66" stroke="#111" stroke-width="1"/>
+<path d="M-3 17 L4 7.6 L${N-2} 7.6 L${N+3} 17Z" fill="#5a5f66" stroke="#111" stroke-width="1"/>
+<rect x="0" y="17" width="${N}" height="18" fill="#a7abb0" stroke="#111" stroke-width="1"/>
+${[6,17,28,39,50,61].map(x=>`<path d="M${x} 29 v-6 q2 -3 4 0 v6z" fill="${win}" stroke="#111" stroke-width=".7"/>`).join('')}
 ${ex}</g>`};
+const birdSvgBtn=S=>`<button class="bird" style="left:7.5%;top:1%" aria-label="Uccellino">${birdSvg(S,0)}</button><button class="bird" style="left:40%;top:0" aria-label="Uccellino">${birdSvg(S,1)}</button>`;
+const ROWTREES=S=>{const c=TREEC[S];return '<g transform="translate(0 -2)">'+[40,103,166].map((x,k)=>{let ex='';
+  if(S==='natale')ex=`<path d="M${x-15} 12 Q${x} 1 ${x+15} 12 Q${x+8} 9 ${x} 11 Q${x-8} 9 ${x-15} 12Z" fill="#fff"/>`+[[-8,18,'#ff4d4d'],[6,15,'#ffe14d'],[-2,25,'#4dd2ff'],[10,24,'#7dff6a']].map(([dx,y,cc],i)=>`<circle class="xl" cx="${x+dx}" cy="${y}" r="1.6" fill="${cc}" style="animation-delay:${i*.3}s"/>`).join('');
+  if(S==='primavera')ex=[[-8,14],[5,10],[10,22],[-3,24],[-11,24],[2,17]].map(([dx,y])=>`<circle cx="${x+dx}" cy="${y}" r="2" fill="#ffb3d1"/>`).join('');
+  if(S==='estate')ex=[[-6,16],[7,13],[4,25],[-9,24]].map(([dx,y])=>`<circle cx="${x+dx}" cy="${y}" r="1.8" fill="#e8463a"/>`).join('');
+  if(S==='autunno')ex=[[-14,40],[12,41],[2,43]].map(([dx,y])=>`<ellipse cx="${x+dx}" cy="${y}" rx="2.2" ry="1.2" fill="${k%2?'#e0a030':'#c8641e'}"/>`).join('');
+  if(S==='inverno')ex=`<ellipse cx="${x}" cy="43" rx="14" ry="1.8" fill="#aac3d4" opacity=".55"/>`;
+  return `<g stroke-linejoin="round"><rect x="${x-2.5}" y="26" width="5" height="17" fill="#7a4a26" stroke="#111" stroke-width=".8"/><circle cx="${x}" cy="18.5" r="15" fill="${c[0]}" stroke="#111" stroke-width="1"/><circle cx="${x-6}" cy="14" r="7" fill="${c[1]}" opacity=".85"/><circle cx="${x+6}" cy="22" r="6" fill="${c[2]}" opacity=".85"/>${ex}</g>`}).join('')+'</g>'};
+const birdSvg=(S,f)=>`<svg viewBox="0 0 24 20" style="${f?'transform:scaleX(-1)':''}"><path d="M9 18 v2 M13 18 v2" stroke="#d28a2a" stroke-width="1.2"/><ellipse cx="11" cy="12" rx="8" ry="6.5" fill="#7a5230" stroke="#111" stroke-width="1"/><ellipse cx="13" cy="14" rx="4.6" ry="3.6" fill="#e8743a"/><path d="M6 10 q-6 1 -5 6 q3 -2 7 -2z" fill="#5a3a20" stroke="#111" stroke-width=".8"/><circle cx="16" cy="9" r="1.4" fill="#111"/><circle cx="16.4" cy="8.6" r=".45" fill="#fff"/><path d="M18.6 10 l4 1 -4 1.2z" fill="#f2a020" stroke="#111" stroke-width=".5"/>${S==='natale'?'<path d="M10 6 q4 -7 9 -2 q-5 0 -9 2z" fill="#d5392c"/><circle cx="19" cy="4" r="1.3" fill="#fff"/>':''}</svg>`;
 const TH={
-mora:{id:'mora',who:'Baffo il custode',g0:'#1a6f35',g1:'#1c7a3a',bot:[268,22],
+mora:{id:'mora',who:'Baffo il custode',g0:'#1a6f35',g1:'#1c7a3a',bot:[280,29.5],
   btn:'right:13%;left:auto;top:0;width:12%;height:14%',bub:'right:24%;top:-2%',rx:'20%',
   lines:['Bfff!','Pfff…','Uffa!','Mah!','Si chiude alle 22:30!','Pulitevi le scarpe!','Chi ha lasciato la luce accesa?','Ai miei tempi si giocava a 11!','Ragazzi, è l\'ora!','Uscite, che chiudo!','Chi c\'è nello spogliatoio?','Sono 8 euro!','Dov\'è la mia focaccia?','Kevin, hai finito?','Angelotti, esci!','C\'è ancora Angelotti, vero?','Kevin, ti chiudo dentro!','Angelotti, spengo la luce!','Sempre loro: Kevin e Angelotti!','Kevin, la doccia è finita!','Angelotti, domani si apre!'],
-  deco:S=>CHURCH(S)+`<line x1="388" y1="44" x2="388" y2="26" stroke="#ddd" stroke-width="1.5"/><path d="M388 26 l12 4 -12 4z" fill="#e6ff3a"/>
-<g transform="translate(330 6)"><path d="M-2 10 L50 4 L53 8 L-5 14Z" fill="#3c3f44" stroke="#111" stroke-width="1"/><rect x="0" y="12" width="48" height="24" fill="#a7abb0" stroke="#111" stroke-width="1"/><rect x="6" y="20" width="10" height="16" fill="#7a4a26" stroke="#111" stroke-width="1"/><rect x="22" y="19" width="12" height="9" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width="1"/>
+  deco:S=>ROWTREES(S)+CHURCH(S)+`<line x1="388" y1="44" x2="388" y2="26" stroke="#ddd" stroke-width="1.5"/><path d="M388 26 l12 4 -12 4z" fill="#e6ff3a"/>
+<g transform="translate(330 4)"><path d="M-2 10 L50 4 L53 8 L-5 14Z" fill="#3c3f44" stroke="#111" stroke-width="1"/><rect x="0" y="12" width="48" height="24" fill="#a7abb0" stroke="#111" stroke-width="1"/><rect x="6" y="20" width="10" height="16" fill="#7a4a26" stroke="#111" stroke-width="1"/><rect x="22" y="19" width="12" height="9" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width="1"/>
 ${S==='natale'?`<path d="M-5 13 L-2 9 L50 3 L54 7 Q44 10 36 8 Q26 12 16 9 Q6 13 -5 13Z" fill="#fff"/>`+Array.from({length:7},(_,i)=>`<circle class="xl" cx="${2+i*7.5}" cy="13.5" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}
 ${S==='inverno'?`<path d="M2 14 v4 M14 13 v5 M30 11 v4 M44 10 v5" stroke="#cfe3f2" stroke-width="1.2"/>`:''}
 ${S==='primavera'?`<rect x="20" y="28" width="16" height="3" fill="#6cbf4a"/><circle cx="23" cy="28" r="1.8" fill="#ff7eb6"/><circle cx="28" cy="28" r="1.8" fill="#ffe14d"/><circle cx="33" cy="28" r="1.8" fill="#c58bff"/>`:''}
@@ -1311,7 +1358,7 @@ ${S==='autunno'?`<path d="M8 4 l3 -3 l3 3 l-3 3z M34 0 l3 -3 l3 3 l-3 3z" fill="
     +bldB(S,'#b4593b','#e8d9b8','<path d="M9 36 H61" stroke="#8e3f27" stroke-width="2"/><rect x="43" y="20" width="8" height="8" fill="#7a2f1b"/>','bld')+treeB(S)
     +bldB(S,'#6d747e','#cdb79a','<rect x="39" y="20" width="18" height="12" fill="#1f3c66" stroke="#9db7d9" stroke-width="1"/><path d="M45 20v12M51 20v12M39 26h18" stroke="#9db7d9" stroke-width=".8"/><rect x="13" y="42" width="8" height="6" fill="#8d949c"/>','bld')+treeB(S)+`</div>`},
 
-bosco:{id:'bosco',who:'Gnomo Ugo',g0:'#3e9a49',g1:'#48a955',bot:[262,24],
+bosco:{id:'bosco',who:'Gnomo Ugo',g0:'#3e9a49',g1:'#48a955',bot:[262,29.5],
   btn:'left:40%;right:auto;top:0;width:10%;height:14%',bub:'left:20%;right:auto;top:-2%',rx:'55%',
   lines:['Chi calpesta i miei funghi?','Silenzio, il bosco dorme!','Hm hm!','Un nano non corre: cammina.','Questo campo è magico, sai?','Le mie ghiande!'],
   deco:S=>{const snow=S==='natale';const pine=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-1.5" y="22" width="3" height="6" fill="#6b4423"/><path d="M0 0 L9 12 L5 12 L12 22 L-12 22 L-5 12 L-9 12Z" fill="${S==='autunno'?'#2f6b2f':'#1f5a2e'}" stroke="#123" stroke-width=".6"/>${snow?'<path d="M0 0 L4 5 L-4 5Z M-6 11 L6 11 L5 13 L-5 13Z M-10 21 L10 21 L9 22.5 L-9 22.5Z" fill="#fff"/>':''}${S==='primavera'?'<circle cx="-4" cy="17" r="1.6" fill="#ff7eb6"/><circle cx="5" cy="15" r="1.6" fill="#ffe14d"/>':''}</g>`;
@@ -1330,7 +1377,7 @@ ${S==='primavera'?'<circle cx="6" cy="40" r="2" fill="#ff7eb6"/><circle cx="48" 
     return laneB('trail',S,mover('r',11,0,rab,'Squit!|Hop hop!|Carote?','hop','Coniglio')+mover('r',14,-7,hog,'Pff pff!|Zzz…','hop','Riccio')+mover('l',10,-3,fox,'Hai visto una gallina?|Grrr…','hop','Volpe'))
       +`<div class="strip meadow" id="strip">`+cot('#7a4a26','#e8d2a6')+pineB+treeB(S)+cot('#5e6b3a','#efe0bd')+pineB+cot('#8a3b2a','#e3c99a')+`</div>`}},
 
-stadio:{id:'stadio',who:'Strega Nocciola',g0:'#145a2a',g1:'#176631',bot:[262,20],
+stadio:{id:'stadio',who:'Strega Nocciola',g0:'#145a2a',g1:'#176631',bot:[262,29.5],
   around:`<rect width="400" height="320" fill="#b84a32"/><g stroke="#fff" stroke-width=".8" opacity=".75"><path d="M0 11H400M0 22H400M3.5 34V320M7 34V320M393 34V320M396.5 34V320"/></g>`,
   btn:'left:29%;right:auto;top:0;width:13%;height:14%',bub:'left:44%;right:auto;top:-2%',rx:'40%',
   lines:['Abracadabra!','Ti trasformo in rospo!','Il pallone l\'ho stregato io!','Hihihi!','Niente fuorigioco: è magia!','Chi tocca la mia scopa?'],
@@ -1614,6 +1661,8 @@ document.addEventListener('click',async e=>{
   if(d.rain!==undefined){rainSel=d.rain;document.querySelectorAll('[data-rain]').forEach(b=>b.classList.toggle('on',b.dataset.rain===rainSel));return}
   if(t.id==='r-save'||t.id==='r-skip'){
     const m=planned();if(!m)return;
+    if(t.id==='r-save'){const a=scA,b=scB;
+      if(!await askConfirm(`<b style="font-size:20px">Bianchi ${a} – ${b} Scuri</b><p>Confermi il risultato?</p><p class="small">Una volta salvati, <b>risultato e formazione non si potranno più modificare</b> e la partita entra in classifica.</p>`,'Sì, salva','Annulla'))return}
     const base={...(wxOf(m)||{})};delete base.fc;
     if(rainSel==='1'&&!/Pioggia|Temporale/.test(base.sky||''))base.sky='Pioggia';
     if(rainSel==='0'&&/Pioggia|Temporale/.test(base.sky||''))base.sky='Nuvoloso';
@@ -1624,6 +1673,11 @@ document.addEventListener('click',async e=>{
     return;
   }
   if(d.mdel){if(d.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi?';return}await del('matches/'+d.mdel);return}
+  if(d.mscore){const m=M.find(x=>x.id===d.mscore);if(!m||!scoreOpen(m)){toast('Il punteggio non è più modificabile');renderMatches();return}
+    const r=await askScore(+m.scoreA||0,+m.scoreB||0);if(!r)return;
+    if(r[0]===+m.scoreA&&r[1]===+m.scoreB)return;
+    if(!await askConfirm(`<b style="font-size:20px">Bianchi ${r[0]} – ${r[1]} Scuri</b><p>Confermi il nuovo punteggio?</p>`,'Sì, salva','Annulla'))return;
+    if(await put('matches/'+m.id,{...m,scoreA:r[0],scoreB:r[1]}))toast('Punteggio corretto');return}
   if(d.mreopen){const m=M.find(x=>x.id===d.mreopen);if(m){const others=M.filter(x=>x.status==='planned');if(others.length){toast('C\'è già una formazione in programma');return}await put('matches/'+m.id,{...m,status:'planned',updated:Date.now()});location.hash='';}return}
   if(d.pedit){delete AVTMP[d.pedit];delete AVOPEN[d.pedit];delete SHOWTMP[d.pedit];editing=d.pedit;renderPlayers();return}
   if('pcancel' in d){editing=null;renderGlist();return}
