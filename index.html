@@ -248,9 +248,11 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   @keyframes hp{to{transform:scaleX(var(--sx,1)) translateY(-5px)}}
   .road .car .runner .lg1{animation:lg .3s linear infinite alternate;transform-origin:22px 14px}
   @keyframes lg{to{transform:scaleX(-1)}}
-  #below{overflow:hidden;position:relative}
+  #below{overflow:hidden;position:relative}@supports (overflow:clip){#below{overflow-x:clip;overflow-y:visible}}
   .road.one{height:40px;overflow:visible;border-bottom:2px solid #c9ccce}.road.one::before{display:none}
-  .road.one .car{top:8px}.road.one .car.r{animation-name:carR1}.road.one .car.l{animation-name:carL1}
+  .road.one .car{top:8px;left:0;animation:none!important;transform:translateX(-80px);will-change:transform}.road.one .car.jumper{z-index:3}
+  .road.one .boom{position:absolute;top:-14px;font-size:34px;pointer-events:none;z-index:4;animation:boom 1.4s ease-out forwards}
+  @keyframes boom{0%{transform:scale(.2) rotate(-20deg);opacity:0}15%{transform:scale(1.3) rotate(8deg);opacity:1}70%{opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
   @keyframes carR1{0%{left:-60px}45%,100%{left:105%}}@keyframes carL1{0%{left:105%}45%,100%{left:-60px}}
   .road.one .car .bub2{top:auto!important;bottom:-24px!important}
   .park{display:flex;justify-content:space-around;align-items:center;gap:4px;background:#7c8288;padding:6px 6px 8px;border-bottom:3px solid #c9ccce;position:relative;background-image:repeating-linear-gradient(90deg,transparent 0 18%,#e8e8e8 18% calc(18% + 2px))}
@@ -987,7 +989,7 @@ document.addEventListener('click',e=>{
     return}
   const c=e.target.closest('#road .car');
   if(c){const say=a=>{c.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=a[Math.floor(Math.random()*a.length)];c.appendChild(t);setTimeout(()=>t.remove(),1600)};
-    const fx=Math.random()<.5&&c.dataset.fx==='flash'?'blink':'hop';say((c.dataset.say||'Ciao!').split('|'));c.classList.remove(fx);void c.offsetWidth;c.classList.add(fx);c.classList.add('stop');clearTimeout(c._st);c._st=setTimeout(()=>c.classList.remove('stop'),1500);
+    const fx=Math.random()<.5&&c.dataset.fx==='flash'?'blink':'hop';say((c.dataset.say||'Ciao!').split('|'));c.classList.remove(fx);void c.offsetWidth;c.classList.add(fx);c.classList.add('stop');clearTimeout(c._st);c._st=setTimeout(()=>c.classList.remove('stop'),1500);if(c.closest('#road.one'))roadPause(1500);
     return}
   const b=e.target.closest('#strip button');if(!b)return;
   const svg=b.querySelector('svg'),k=b.dataset.k||'';
@@ -1222,6 +1224,41 @@ function bldB(S,roof,wall,detail,k,label){
 function laneB(cls,S,movers){
   const pud=S==='inverno'?'<i class="pd" style="left:22%"></i><i class="pd" style="left:68%;top:58%"></i>':'';
   return `<div class="road ${cls} ${S}" id="road">${pud}${movers}</div>`}
+
+/* ---------- Strada a una corsia: incontri tra le due macchine ---------- */
+const ROAD={anims:[],busy:false,n:0};
+function roadBubble(c,t){if(!c)return;c.querySelectorAll('.bub2').forEach(x=>x.remove());const b=document.createElement('span');b.className='bub2';b.textContent=t;c.appendChild(b);setTimeout(()=>b.remove(),1700)}
+function roadPause(ms){ROAD.anims.forEach(a=>{try{a.pause()}catch(_){}});clearTimeout(ROAD.pt);ROAD.pt=setTimeout(()=>ROAD.anims.forEach(a=>{try{a.play()}catch(_){}}),ms)}
+async function roadScene(){
+  const road=document.querySelector('#road.one');
+  if(!road||document.hidden||!road.offsetWidth){setTimeout(roadScene,1500);return}
+  const R=road.querySelector('.car.r'),L=road.querySelector('.car.l');if(!R||!L){setTimeout(roadScene,1500);return}
+  const W=road.offsetWidth,cw=46,startR=-60,startL=W+14,run=(el,kf,dur,ease='linear')=>{const a=el.animate(kf,{duration:dur,easing:ease,fill:'forwards'});ROAD.anims.push(a);return a.finished.catch(()=>{})};
+  const at=(ms)=>new Promise(r=>setTimeout(r,ms));
+  ROAD.anims=[];R.classList.remove('jumper');L.classList.remove('jumper');
+  const kind=ROAD.n++%2===0?'crash':(Math.random()<.5?'jumpR':'jumpL');
+  try{
+  if(kind==='crash'){
+    const mR=W/2-cw,mL=W/2;
+    await Promise.all([run(R,[{transform:`translateX(${startR}px)`},{transform:`translateX(${mR}px)`}],3400,'ease-in'),run(L,[{transform:`translateX(${startL}px)`},{transform:`translateX(${mL}px)`}],3400,'ease-in')]);
+    if(!road.isConnected)throw 0;
+    const b=document.createElement('span');b.className='boom';b.textContent='💥';b.style.left=(W/2-20)+'px';road.appendChild(b);setTimeout(()=>b.remove(),1500);
+    run(R,[{transform:`translateX(${mR}px)`},{transform:`translateX(${mR-10}px) rotate(-12deg)`},{transform:`translateX(${mR-8}px) rotate(-6deg)`}],400,'ease-out');
+    await run(L,[{transform:`translateX(${mL}px)`},{transform:`translateX(${mL+10}px) rotate(12deg)`},{transform:`translateX(${mL+8}px) rotate(6deg)`}],400,'ease-out');
+    const lines=[['Ma guarda dove vai!','La precedenza era mia!','Hai la patente?','Chi paga adesso?'],['Sei tu che vai storto!','La mia macchina nuova!','Chiamo il Baffo!','Ma sei cieco?']];
+    roadBubble(R,pick(lines[0]));await at(900);roadBubble(L,pick(lines[1]));await at(1500);
+    await Promise.all([run(R,[{transform:`translateX(${mR-8}px) rotate(-6deg)`},{transform:`translateX(${startR}px)`}],2600,'ease-in-out'),run(L,[{transform:`translateX(${mL+8}px) rotate(6deg)`},{transform:`translateX(${startL}px)`}],2600,'ease-in-out')]);
+  }else{
+    const J=kind==='jumpR'?R:L,O=kind==='jumpR'?L:R;J.classList.add('jumper');
+    const T=6000,fr=(x0,x1,jump)=>{const k=[];for(let i=0;i<=20;i++){const p=i/20,x=x0+(x1-x0)*p;let y=0,rot=0;if(jump&&p>.36&&p<.64){const q=(p-.36)/.28;y=-34*Math.sin(Math.PI*q);rot=(J===R?-1:1)*14*Math.cos(Math.PI*q)}k.push({transform:`translateX(${x}px) translateY(${y}px) rotate(${rot}deg)`,offset:p})}return k};
+    const pr=Promise.all([run(R,fr(startR,startL,J===R),T),run(L,fr(startL,startR,J===L),T)]);
+    await at(T*.3);roadBubble(J,pick(['Turbo boost! 🚀','Kitt, salta!','Ciao ciao!','Vola!']));await at(T*.2);roadBubble(O,pick(['Ehi!','Ma che fa?!','Supercar?!','Wow!']));
+    await pr;
+  }}catch(_){}
+  R.classList.remove('jumper');L.classList.remove('jumper');
+  setTimeout(roadScene,2500+Math.random()*2500);
+}
+setTimeout(roadScene,1500);
 const mover=(dir,dur,delay,svg,say,fx,lab)=>`<button class="car ${dir}" style="animation-duration:${dur}s;animation-delay:${delay}s" data-say="${esc(say)}" data-fx="${fx}" aria-label="${lab}">${svg}</button>`;
 const carSvg=c=>`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 function parkedB(S,c){return `<button class="pk" data-dmg="0" aria-label="Macchina parcheggiata"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/>${S==='natale'?'<rect x="15" y="4.5" width="9" height="13" rx="2" fill="#fff" opacity=".9"/>':''}
