@@ -426,6 +426,8 @@ body.lock{overflow:hidden}
 .mbox{display:grid;place-items:center;aspect-ratio:1/1;border:3px solid #111;border-radius:14px;overflow:hidden;background:#dff0e3;box-shadow:3px 3px 0 #111;text-align:center;color:#555;font-weight:600;font-size:14px}
 .mbox svg{width:100%;height:100%;display:block;border-radius:0}
 .mbox.ph{background:#f3f1ea}
+.phpick{display:grid;gap:8px;background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:12px;box-shadow:3px 3px 0 #111}.phpick[hidden]{display:none}.phpick .btn{background:#fff!important;color:#111!important;text-align:center;cursor:pointer}.phpick label.btn{display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px;margin:0;font-weight:700}.phpick label.btn input{display:none}
+.mbox.ph{padding:0;font:inherit;cursor:pointer;width:100%}
 .showrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}.showrow .btn{padding:5px 10px;min-height:0;font-size:14px}
 .inuso .mbox{border-color:#1c7a3a;box-shadow:3px 3px 0 #1c7a3a}.mbox.ph.empty{border-style:dashed;box-shadow:none;cursor:pointer}
 .mbox img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1254,8 +1256,9 @@ async function roadScene(){
     run(R,[{transform:`translateX(${mR}px)`},{transform:`translateX(${mR-10}px) rotate(-12deg)`},{transform:`translateX(${mR-8}px) rotate(-6deg)`}],400,'ease-out');
     await run(L,[{transform:`translateX(${mL}px)`},{transform:`translateX(${mL+10}px) rotate(12deg)`},{transform:`translateX(${mL+8}px) rotate(6deg)`}],400,'ease-out');
     const lines=[['Ma guarda dove vai!','La precedenza era mia!','Hai la patente?','Chi paga adesso?'],['Sei tu che vai storto!','La mia macchina nuova!','Chiamo il Baffo!','Ma sei cieco?']];
-    roadBubble(R,pick(lines[0]));await at(900);roadBubble(L,pick(lines[1]));await at(1500);
-    await Promise.all([run(R,[{transform:`translateX(${mR-8}px) rotate(-6deg)`},{transform:`translateX(${startR}px)`}],2600,'ease-in-out'),run(L,[{transform:`translateX(${mL+8}px) rotate(6deg)`},{transform:`translateX(${startL}px)`}],2600,'ease-in-out')]);
+    roadBubble(R,pick(lines[0]));await at(900);roadBubble(L,pick(lines[1]));await at(2600);
+    await Promise.all([run(R,[{transform:`translateX(${mR-8}px) rotate(-6deg)`,opacity:1},{transform:`translateX(${mR-8}px) rotate(-6deg)`,opacity:0}],1400,'ease-in'),run(L,[{transform:`translateX(${mL+8}px) rotate(6deg)`,opacity:1},{transform:`translateX(${mL+8}px) rotate(6deg)`,opacity:0}],1400,'ease-in')]);
+    ROAD.anims.forEach(a=>{try{a.cancel()}catch(_){}});ROAD.anims=[];
   }else{
     const J=kind==='jumpR'?R:L,O=kind==='jumpR'?L:R;J.classList.add('jumper');const jOrig=J.innerHTML;J.innerHTML=kittSvg;
     const T=6000,fr=(x0,x1,jump)=>{const k=[];for(let i=0;i<=20;i++){const p=i/20,x=x0+(x1-x0)*p;let y=0,rot=0;if(jump&&p>.36&&p<.64){const q=(p-.36)/.28;y=-34*Math.sin(Math.PI*q);rot=(J===R?-1:1)*14*Math.cos(Math.PI*q)}k.push({transform:`translateX(${x}px) translateY(${y}px) rotate(${rot}deg)`,offset:p})}return k};
@@ -1386,7 +1389,8 @@ function mediaRow(p,ed){const ok=PHRE.test(p.photo||'');if(!ok&&!ed)return '';co
   const cur=SHOWTMP[p.id]||(ok&&p.show!=='avatar'?'foto':'avatar');
   if(!ed)return `<div class="mrow"><div class="${cur==='avatar'?'inuso':''}">${av}</div><div class="${cur==='foto'?'inuso':''}"><div class="mbox ph">${ph}</div></div></div>`;
   return `<div class="mrow"><div>${av}<button class="btn mbtn" data-avopen="${id}">✏️ ${AVOPEN[p.id]?'Chiudi avatar':'Modifica avatar'}</button></div>
-  <div><label class="mbox ph${ok?'':' empty'}">${ph}<input type="file" accept="image/*" data-photo="${id}" hidden></label><label class="btn mbtn">📷 ${ok?'Cambia foto':'Carica foto'}<input type="file" accept="image/*" data-photo="${id}" hidden></label></div></div>
+  <div><button class="mbox ph${ok?'':' empty'}" data-phpick="${id}">${ph}</button><button class="btn mbtn" data-phpick="${id}">📷 ${ok?'Cambia foto':'Carica foto'}</button></div></div>
+  <div class="phpick" data-phbox="${id}" hidden><b>Da dove prendo la foto?</b><label class="btn">📸 Scatta con la fotocamera<input type="file" accept="image/*" capture="user" data-photo="${id}" hidden></label><label class="btn">🖼️ Scegli dalla galleria<input type="file" accept="image/*" data-photo="${id}" hidden></label><button class="btn" data-phpick="${id}">Annulla</button></div>
   <div class="showrow"><span>Nell'app usa:</span><button class="btn${cur==='avatar'?' pri':''}" data-pshow="avatar" data-id="${id}">🎨 Avatar</button><button class="btn${cur==='foto'?' pri':''}" data-pshow="foto" data-id="${id}">📷 Foto</button></div>
   ${AVOPEN[p.id]?avPanel(p.id):''}`}
 function avPanel(id){const a={...avOf(byId(id)||{id}),...(AVTMP[id]||{})};
@@ -1623,6 +1627,7 @@ document.addEventListener('click',async e=>{
   if(d.mreopen){const m=M.find(x=>x.id===d.mreopen);if(m){const others=M.filter(x=>x.status==='planned');if(others.length){toast('C\'è già una formazione in programma');return}await put('matches/'+m.id,{...m,status:'planned',updated:Date.now()});location.hash='';}return}
   if(d.pedit){delete AVTMP[d.pedit];delete AVOPEN[d.pedit];delete SHOWTMP[d.pedit];editing=d.pedit;renderPlayers();return}
   if('pcancel' in d){editing=null;renderGlist();return}
+  if(d.phpick){const box=document.querySelector(`[data-phbox="${CSS.escape(d.phpick)}"]`);if(box)box.hidden=!box.hidden;return}
   if(d.pshow){const p=byId(d.id);if(d.pshow==='foto'&&!PHRE.test(p&&p.photo||'')){toast('Prima carica una foto');return}SHOWTMP[d.id]=d.pshow;t.closest('.showrow').querySelectorAll('[data-pshow]').forEach(b=>b.classList.toggle('pri',b.dataset.pshow===d.pshow));return}
   if(d.avopen){const id=d.avopen;AVOPEN[id]=!AVOPEN[id];const pc=t.closest('.pc');const old=pc.querySelector('.avpanel');if(old)old.remove();if(AVOPEN[id])pc.querySelector('.showrow').insertAdjacentHTML('afterend',avPanel(id));t.textContent='✏️ '+(AVOPEN[id]?'Chiudi avatar':'Modifica avatar');return}
   if(d.avrand){const id=d.avrand;AVTMP[id]=genAv(Math.random().toString(36)+Date.now());avRefresh(id);return}
