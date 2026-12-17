@@ -251,6 +251,9 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   #below{overflow:hidden;position:relative}@supports (overflow:clip){#below{overflow-x:clip;overflow-y:visible}}
   .road.one{height:40px;overflow:visible;border-bottom:2px solid #c9ccce}.road.one::before{display:none}
   .road.one .car{top:8px;left:0;animation:none!important;transform:translateX(-80px);will-change:transform}.road.one .car.jumper{z-index:3}
+  .road .kitt{animation:kitt .7s ease-in-out infinite alternate}@keyframes kitt{0%{transform:translateY(0);opacity:.6}100%{transform:translateY(2.6px);opacity:1}}
+  #chiesa{position:absolute;left:28%;top:0;width:21%;height:14%;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}#chiesa .bub2{bottom:auto;top:85%}
+  #fld.ring .bell{animation:bell .28s ease-in-out 6 alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes bell{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
   .road.one .crash{position:absolute;top:4px;font-size:22px;line-height:1;pointer-events:none;z-index:4;animation:crashfx 1.4s ease-out forwards}
   @keyframes crashfx{0%{transform:scale(.2) rotate(-20deg);opacity:0}15%{transform:scale(1.2) rotate(8deg);opacity:1}70%{opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
   @keyframes carR1{0%{left:-60px}45%,100%{left:105%}}@keyframes carL1{0%{left:105%}45%,100%{left:-60px}}
@@ -693,7 +696,7 @@ function renderHero(){
   const T=themeOf(m),S=seasonOf(m&&m.date);curTheme=T;curSeason=S;{const lh=document.querySelector('header.top h1');if(lh)lh.dataset.s=S}
   $('#fld').className='fld '+S+' th-'+T.id;
   {const bl=$('#below'),k=T.id+'|'+S;if(bl.dataset.k!==k){bl.dataset.k=k;bl.innerHTML=T.below(S)}}
-  $('#fld').innerHTML=fieldSvg(T,S)+seasonFx(S)+A.map((id,i)=>slotHtml(id,'A',i,pa[i][0],pa[i][1])).join('')+B.map((id,i)=>slotHtml(id,'B',i,pb[i][0],pb[i][1])).join('')+`<span class="tl a">Bianchi</span><span class="tl b">Scuri</span><button id="baffo" style="${T.btn}" aria-label="${T.who}"></button>`+(!admin&&!(A.some(Boolean)||B.some(Boolean))?'<div class="nof">Formazione non ancora pronta</div>':'');
+  $('#fld').innerHTML=fieldSvg(T,S)+seasonFx(S)+A.map((id,i)=>slotHtml(id,'A',i,pa[i][0],pa[i][1])).join('')+B.map((id,i)=>slotHtml(id,'B',i,pb[i][0],pb[i][1])).join('')+`<span class="tl a">Bianchi</span><span class="tl b">Scuri</span><button id="baffo" style="${T.btn}" aria-label="${T.who}"></button>${T.id==='mora'?'<button id="chiesa" aria-label="Chiesa"></button>':''}`+(!admin&&!(A.some(Boolean)||B.some(Boolean))?'<div class="nof">Formazione non ancora pronta</div>':'');
   $('#swaphint').hidden=!(admin&&m);
   const fsel=(k,cur)=>`<label class="fsel ${k}"><span>${k==='A'?'Bianchi':'Scuri'}</span><select data-fs="${k}" aria-label="Modulo ${k==='A'?'Bianchi':'Scuri'}">${FORMS.map(f=>`<option value="${f}"${f===cur?' selected':''}>${f.slice(2)}</option>`).join('')}</select></label>`;
   $('#forms').innerHTML=admin&&m?fsel('A',fA)+fsel('B',fB)+'<button id="p-make">Proponi squadre</button><button id="p-clear">Svuota campo</button>':'';
@@ -987,6 +990,11 @@ document.addEventListener('click',e=>{
     setTimeout(()=>{b.remove();pk.dataset.dmg=d+1;pk.classList.remove('hit');void pk.offsetWidth;pk.classList.add('hit');
       say(d===0?['Bonk!','La mia macchina!','Chi è stato?!']:d===1?['Il parabrezza!!','Baffooo!','Pagate voi il carrozziere!']:['Chiamo l\'assicurazione! 📞','Iiiii-ooooo! 🚨','Basta pallonate!'])},450);
     return}
+  const ch=e.target.closest('#chiesa');
+  if(ch){ch.querySelectorAll('.bub2').forEach(x=>x.remove());const din=Math.random()<.45;const t=document.createElement('span');t.className='bub2';
+    t.textContent=din?pick(['Din don! 🔔','Din don dan! 🔔','Don… don… 🔔']):pick(['Non bestemmiate!','Vi ho sentito!','Il parroco vi guarda!','Silenzio, c\'è messa!','Moderate il linguaggio!','Chi ha detto quella parola?','Pregate per il portiere!','Un Pater Noster e due Ave Maria!']);
+    ch.appendChild(t);setTimeout(()=>t.remove(),1800);if(din){const f=$('#fld');f.classList.remove('ring');void f.offsetWidth;f.classList.add('ring');setTimeout(()=>f.classList.remove('ring'),1900)}
+    return}
   const c=e.target.closest('#road .car');
   if(c){const say=a=>{c.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=a[Math.floor(Math.random()*a.length)];c.appendChild(t);setTimeout(()=>t.remove(),1600)};
     const fx=Math.random()<.5&&c.dataset.fx==='flash'?'blink':'hop';say((c.dataset.say||'Ciao!').split('|'));c.classList.remove(fx);void c.offsetWidth;c.classList.add(fx);c.classList.add('stop');clearTimeout(c._st);c._st=setTimeout(()=>c.classList.remove('stop'),1500);if(c.closest('#road.one'))roadPause(1500);
@@ -1249,17 +1257,18 @@ async function roadScene(){
     roadBubble(R,pick(lines[0]));await at(900);roadBubble(L,pick(lines[1]));await at(1500);
     await Promise.all([run(R,[{transform:`translateX(${mR-8}px) rotate(-6deg)`},{transform:`translateX(${startR}px)`}],2600,'ease-in-out'),run(L,[{transform:`translateX(${mL+8}px) rotate(6deg)`},{transform:`translateX(${startL}px)`}],2600,'ease-in-out')]);
   }else{
-    const J=kind==='jumpR'?R:L,O=kind==='jumpR'?L:R;J.classList.add('jumper');
+    const J=kind==='jumpR'?R:L,O=kind==='jumpR'?L:R;J.classList.add('jumper');const jOrig=J.innerHTML;J.innerHTML=kittSvg;
     const T=6000,fr=(x0,x1,jump)=>{const k=[];for(let i=0;i<=20;i++){const p=i/20,x=x0+(x1-x0)*p;let y=0,rot=0;if(jump&&p>.36&&p<.64){const q=(p-.36)/.28;y=-34*Math.sin(Math.PI*q);rot=(J===R?-1:1)*14*Math.cos(Math.PI*q)}k.push({transform:`translateX(${x}px) translateY(${y}px) rotate(${rot}deg)`,offset:p})}return k};
     const pr=Promise.all([run(R,fr(startR,startL,J===R),T),run(L,fr(startL,startR,J===L),T)]);
     await at(T*.3);roadBubble(J,pick(['Turbo boost! 🚀','Kitt, salta!','Ciao ciao!','Vola!']));await at(T*.2);roadBubble(O,pick(['Ehi!','Ma che fa?!','Supercar?!','Wow!']));
-    await pr;
+    await pr;J.innerHTML=jOrig;
   }}catch(_){}
   R.classList.remove('jumper');L.classList.remove('jumper');
-  setTimeout(roadScene,2500+Math.random()*2500);
+  setTimeout(roadScene,12000+Math.random()*10000);
 }
-setTimeout(roadScene,1500);
+setTimeout(roadScene,4000);
 const mover=(dir,dur,delay,svg,say,fx,lab)=>`<button class="car ${dir}" style="animation-duration:${dur}s;animation-delay:${delay}s" data-say="${esc(say)}" data-fx="${fx}" aria-label="${lab}">${svg}</button>`;
+const kittSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#111" stroke="#000" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#3a4a5c"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#3a4a5c"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#1d1d1d" stroke="#444" stroke-width=".5"/><path d="M3 11 H38" stroke="#c9a23a" stroke-width=".6" opacity=".7"/><rect x="39" y="8.3" width="4" height="5.4" rx="1" fill="#300"/><rect class="kitt" x="39.4" y="8.8" width="3.2" height="1.6" rx=".5" fill="#ff2a1a"/></svg>`;
 const carSvg=c=>`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 function parkedB(S,c){return `<button class="pk" data-dmg="0" aria-label="Macchina parcheggiata"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/>${S==='natale'?'<rect x="15" y="4.5" width="9" height="13" rx="2" fill="#fff" opacity=".9"/>':''}
 <g class="d1"><path d="M36 5 q3 3 0 6 M37 13 q-3 2 0 4" stroke="#111" stroke-width="1" fill="none" opacity=".7"/><circle cx="35" cy="9" r="2.2" fill="#000" opacity=".25"/></g>
@@ -1275,7 +1284,7 @@ const CHURCH=S=>{const win=S==='natale'?'#ffe9a8':'#cfe3f2';let ex='';
   if(S==='estate')ex=[8,30,52].map(x=>`<rect x="${x-3}" y="29" width="6" height="3" fill="#b5652a"/><circle cx="${x-1.5}" cy="28" r="1.4" fill="#d5392c"/><circle cx="${x+1.5}" cy="28" r="1.4" fill="#ff8c1a"/>`).join('');
   if(S==='autunno')ex=[[8,10,'#e0a030'],[20,9,'#c8641e'],[33,11,'#a8401e'],[47,9,'#e0a030'],[60,4,'#c8641e'],[42,33,'#c8641e'],[14,34,'#e0a030']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.2" fill="${c}" transform="rotate(30 ${x} ${y})"/>`).join('');
   return `<g transform="translate(118 9)" stroke-linejoin="round">
-<rect x="56" y="5" width="13" height="30" fill="#8f949a" stroke="#111" stroke-width="1"/><path d="M59 9 h7 v6 h-7z" fill="#3c3f44" stroke="#111" stroke-width=".7"/><path d="M62.5 10.5 q-1.6 0 -1.6 2.4 h3.2 q0 -2.4 -1.6 -2.4z" fill="#d8b04a"/>
+<rect x="56" y="5" width="13" height="30" fill="#8f949a" stroke="#111" stroke-width="1"/><path d="M59 9 h7 v6 h-7z" fill="#3c3f44" stroke="#111" stroke-width=".7"/><path class="bell" d="M62.5 10.5 q-1.6 0 -1.6 2.4 h3.2 q0 -2.4 -1.6 -2.4z" fill="#d8b04a"/>
 <path d="M54 6 L62.5 -3.5 L71 6Z" fill="#5a5f66" stroke="#111" stroke-width="1"/><path d="M62.5 -3.5 v-5 M60.5 -6.5 h4" stroke="#111" stroke-width="1.1"/>
 <path d="M-3 17 L4 7.6 L58 7.6 L63 17Z" fill="#5a5f66" stroke="#111" stroke-width="1"/>
 <rect x="0" y="17" width="60" height="18" fill="#a7abb0" stroke="#111" stroke-width="1"/>
