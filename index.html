@@ -251,10 +251,10 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   #below{overflow:hidden;position:relative}@supports (overflow:clip){#below{overflow-x:clip;overflow-y:visible}}
   .road.one{height:40px;overflow:visible;border-bottom:2px solid #c9ccce}.road.one::before{display:none}
   .road.one .car{top:8px;left:0;animation:none!important;transform:translateX(-80px);will-change:transform}.road.one .car.jumper{z-index:3}
-  .road.one .boom{position:absolute;top:-14px;font-size:34px;pointer-events:none;z-index:4;animation:boom 1.4s ease-out forwards}
-  @keyframes boom{0%{transform:scale(.2) rotate(-20deg);opacity:0}15%{transform:scale(1.3) rotate(8deg);opacity:1}70%{opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
+  .road.one .crash{position:absolute;top:4px;font-size:22px;line-height:1;pointer-events:none;z-index:4;animation:crashfx 1.4s ease-out forwards}
+  @keyframes crashfx{0%{transform:scale(.2) rotate(-20deg);opacity:0}15%{transform:scale(1.2) rotate(8deg);opacity:1}70%{opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
   @keyframes carR1{0%{left:-60px}45%,100%{left:105%}}@keyframes carL1{0%{left:105%}45%,100%{left:-60px}}
-  .road.one .car .bub2{top:auto!important;bottom:-24px!important}
+  .road.one .car .bub2{top:-24px!important;bottom:auto!important;z-index:6}
   .park{display:flex;justify-content:space-around;align-items:center;gap:4px;background:#7c8288;padding:6px 6px 8px;border-bottom:3px solid #c9ccce;position:relative;background-image:repeating-linear-gradient(90deg,transparent 0 18%,#e8e8e8 18% calc(18% + 2px))}
   .park .pk{position:relative;width:17%;max-width:58px;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
   .park .pk svg{width:100%;height:auto;display:block;overflow:visible}
@@ -1242,7 +1242,7 @@ async function roadScene(){
     const mR=W/2-cw,mL=W/2;
     await Promise.all([run(R,[{transform:`translateX(${startR}px)`},{transform:`translateX(${mR}px)`}],3400,'ease-in'),run(L,[{transform:`translateX(${startL}px)`},{transform:`translateX(${mL}px)`}],3400,'ease-in')]);
     if(!road.isConnected)throw 0;
-    const b=document.createElement('span');b.className='boom';b.textContent='💥';b.style.left=(W/2-20)+'px';road.appendChild(b);setTimeout(()=>b.remove(),1500);
+    const b=document.createElement('span');b.className='crash';b.textContent='💥';b.style.left=(W/2-12)+'px';road.appendChild(b);setTimeout(()=>b.remove(),1500);
     run(R,[{transform:`translateX(${mR}px)`},{transform:`translateX(${mR-10}px) rotate(-12deg)`},{transform:`translateX(${mR-8}px) rotate(-6deg)`}],400,'ease-out');
     await run(L,[{transform:`translateX(${mL}px)`},{transform:`translateX(${mL+10}px) rotate(12deg)`},{transform:`translateX(${mL+8}px) rotate(6deg)`}],400,'ease-out');
     const lines=[['Ma guarda dove vai!','La precedenza era mia!','Hai la patente?','Chi paga adesso?'],['Sei tu che vai storto!','La mia macchina nuova!','Chiamo il Baffo!','Ma sei cieco?']];
@@ -1268,11 +1268,25 @@ function parkedB(S,c){return `<button class="pk" data-dmg="0" aria-label="Macchi
 const CAR_SAY='Bip bip!|Pèèè!|Spostati!|Cerco parcheggio…|Quanto state?|Baffo, apri!|Chi ha parcheggiato davanti al cancello?';
 
 /* ---- i tre campi ---- */
+const CHURCH=S=>{const win=S==='natale'?'#ffe9a8':'#cfe3f2';let ex='';
+  if(S==='natale')ex=`<path d="M-3 17 L4 7.6 L58 7.6 L63 17 L58 15 L52 17.5 L44 15 L36 17.5 L28 15 L20 17.5 L12 15 L4 17.5Z" fill="#fff"/><path d="M54 6 L62.5 -3.5 L71 6 L67 5 L62.5 7 L58 5Z" fill="#fff"/>`+Array.from({length:8},(_,i)=>`<circle class="xl" cx="${2+i*7.6}" cy="18.5" r="1.3" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join('');
+  if(S==='inverno')ex=`<rect x="0" y="17" width="60" height="18" fill="#2a3f55" opacity=".22"/><ellipse cx="30" cy="38" rx="22" ry="2" fill="#aac3d4" opacity=".5"/>`;
+  if(S==='primavera')ex=[6,16,26,36,46,54].map((x,i)=>`<circle cx="${x}" cy="34" r="2.6" fill="#3a8f45"/><circle cx="${x}" cy="33" r="1.2" fill="${i%2?'#ffb3d1':'#fff36a'}"/>`).join('');
+  if(S==='estate')ex=[8,30,52].map(x=>`<rect x="${x-3}" y="29" width="6" height="3" fill="#b5652a"/><circle cx="${x-1.5}" cy="28" r="1.4" fill="#d5392c"/><circle cx="${x+1.5}" cy="28" r="1.4" fill="#ff8c1a"/>`).join('');
+  if(S==='autunno')ex=[[8,10,'#e0a030'],[20,9,'#c8641e'],[33,11,'#a8401e'],[47,9,'#e0a030'],[60,4,'#c8641e'],[42,33,'#c8641e'],[14,34,'#e0a030']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.2" fill="${c}" transform="rotate(30 ${x} ${y})"/>`).join('');
+  return `<g transform="translate(118 9)" stroke-linejoin="round">
+<rect x="56" y="5" width="13" height="30" fill="#8f949a" stroke="#111" stroke-width="1"/><path d="M59 9 h7 v6 h-7z" fill="#3c3f44" stroke="#111" stroke-width=".7"/><path d="M62.5 10.5 q-1.6 0 -1.6 2.4 h3.2 q0 -2.4 -1.6 -2.4z" fill="#d8b04a"/>
+<path d="M54 6 L62.5 -3.5 L71 6Z" fill="#5a5f66" stroke="#111" stroke-width="1"/><path d="M62.5 -3.5 v-5 M60.5 -6.5 h4" stroke="#111" stroke-width="1.1"/>
+<path d="M-3 17 L4 7.6 L58 7.6 L63 17Z" fill="#5a5f66" stroke="#111" stroke-width="1"/>
+<rect x="0" y="17" width="60" height="18" fill="#a7abb0" stroke="#111" stroke-width="1"/>
+<path d="M3 35 v-9 q3.5 -4 7 0 v9z" fill="#7a4a26" stroke="#111" stroke-width=".8"/>
+${[18,30,42,52].map(x=>`<path d="M${x} 29 v-6 q2 -3 4 0 v6z" fill="${win}" stroke="#111" stroke-width=".7"/>`).join('')}
+${ex}</g>`};
 const TH={
 mora:{id:'mora',who:'Baffo il custode',g0:'#1a6f35',g1:'#1c7a3a',bot:[268,22],
   btn:'right:13%;left:auto;top:0;width:12%;height:14%',bub:'right:24%;top:-2%',rx:'20%',
   lines:['Bfff!','Pfff…','Uffa!','Mah!','Si chiude alle 22:30!','Pulitevi le scarpe!','Chi ha lasciato la luce accesa?','Ai miei tempi si giocava a 11!','Ragazzi, è l\'ora!','Uscite, che chiudo!','Chi c\'è nello spogliatoio?','Sono 8 euro!','Dov\'è la mia focaccia?','Kevin, hai finito?','Angelotti, esci!','C\'è ancora Angelotti, vero?','Kevin, ti chiudo dentro!','Angelotti, spengo la luce!','Sempre loro: Kevin e Angelotti!','Kevin, la doccia è finita!','Angelotti, domani si apre!'],
-  deco:S=>`<line x1="388" y1="44" x2="388" y2="26" stroke="#ddd" stroke-width="1.5"/><path d="M388 26 l12 4 -12 4z" fill="#e6ff3a"/>
+  deco:S=>CHURCH(S)+`<line x1="388" y1="44" x2="388" y2="26" stroke="#ddd" stroke-width="1.5"/><path d="M388 26 l12 4 -12 4z" fill="#e6ff3a"/>
 <g transform="translate(330 6)"><path d="M-2 10 L50 4 L53 8 L-5 14Z" fill="#3c3f44" stroke="#111" stroke-width="1"/><rect x="0" y="12" width="48" height="24" fill="#a7abb0" stroke="#111" stroke-width="1"/><rect x="6" y="20" width="10" height="16" fill="#7a4a26" stroke="#111" stroke-width="1"/><rect x="22" y="19" width="12" height="9" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width="1"/>
 ${S==='natale'?`<path d="M-5 13 L-2 9 L50 3 L54 7 Q44 10 36 8 Q26 12 16 9 Q6 13 -5 13Z" fill="#fff"/>`+Array.from({length:7},(_,i)=>`<circle class="xl" cx="${2+i*7.5}" cy="13.5" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}
 ${S==='inverno'?`<path d="M2 14 v4 M14 13 v5 M30 11 v4 M44 10 v5" stroke="#cfe3f2" stroke-width="1.2"/>`:''}
