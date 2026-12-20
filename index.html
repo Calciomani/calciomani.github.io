@@ -393,6 +393,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   </div>
   <div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div></div>
   <label>Qualcuno si è infortunato e la sua squadra è rimasta con uno in meno?<select id="r-short"><option value="">No, nessun infortunio</option><option value="A">Sì, i Bianchi sono rimasti in uno in meno</option><option value="B">Sì, gli Scuri sono rimasti in uno in meno</option></select></label>
+  <p class="small" id="r-odd" hidden style="margin:4px 0;padding:8px 10px;border-radius:10px;background:var(--bg)"></p>
   <div class="rainq" id="r-rain"><span class="small mut" style="flex-basis:100%">Le previsioni davano possibile pioggia: ha piovuto o piovigginato durante la partita?</span><button data-rain="0">No</button><button data-rain="1">Sì</button><span class="small mut" id="r-wxinfo" style="flex-basis:100%"></span></div>
   <div class="row"><button class="btn pri" id="r-save">Salva risultato</button></div>
 </div>
@@ -809,6 +810,7 @@ function renderPrep(){
       rainSel=m.weather&&m.weather.sky?(/Pioggia|Temporale|Pioviggine/.test(m.weather.sky)?'1':'0'):null;
       injSet=new Set(m.injured||[]);
     }
+    {const nA=(m.teamA||[]).length,nB=(m.teamB||[]).length,odd=nA!==nB,lab=$('#r-short').closest('label');lab.style.display=odd?'none':'';$('#r-odd').hidden=!odd;if(odd){$('#r-short').value='';$('#r-odd').textContent=`⚖️ Squadre dispari (${nA} contro ${nB}): ${nA<nB?'i Bianchi':'gli Scuri'} hanno giocato con uno in meno, già considerato.`}}
     {const w=wxOf(m);const wet=w&&w.sky?(/Pioggia|Temporale|Pioviggine/.test(w.sky)||(+w.p||0)>=20):true;$('#r-rain').hidden=!wet;if(!wet)rainSel='0';else if(rainSel===null&&w&&w.sky)rainSel=/Pioggia|Temporale|Pioviggine/.test(w.sky)?'1':'0';document.querySelectorAll('[data-rain]').forEach(b=>b.classList.toggle('on',b.dataset.rain===rainSel));$('#r-wxinfo').textContent=w&&wxText(w)?wxText(w):''}
   }
 }
