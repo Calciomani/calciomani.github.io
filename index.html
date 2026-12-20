@@ -10,8 +10,7 @@
 <link rel="icon" href="icon-512.png?v=5" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:"Bangers";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bangers-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Luckiest Guy";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/luckiest-guy-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Fredoka";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fredoka-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Fredoka";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Fredoka";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Fredoka";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}</style>
 <style>
 :root{--ol:#111;--bg:#f2f5ee;--ink:#0f1a12;--mut:#566358;--card:#fff;--line:#dae1d6;--pitch:#1c7a3a;--pitch2:#1a6f35;--acc:#e6ff3a;--red:#d5392c}
 @supports (color:light-dark(#000,#fff)){:root{--ol:light-dark(#111,#000);color-scheme:light dark;--bg:light-dark(#f2f5ee,#0b110d);--ink:light-dark(#0f1a12,#e8eee8);--mut:light-dark(#566358,#9aa99e);--card:light-dark(#fff,#141d17);--line:light-dark(#dae1d6,#25312a);--pitch:#1c7a3a;--pitch2:#1a6f35;--acc:#e6ff3a;--red:#d5392c}}
@@ -36,8 +35,8 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .panel{background:var(--card);border:3px solid var(--ol);border-radius:16px;padding:16px;margin:18px 5px 18px 0;box-shadow:5px 5px 0 var(--ol)}
 .view{display:none}.view.on{display:block}
-body.guest #pool,body.guest #swaphint,body.guest #h-actions,body.guest nav.tabs a[data-v=giocatori],body.guest nav.tabs a[data-v=gestione]{display:none!important}
-body.guest nav.tabs{grid-template-columns:repeat(3,1fr)}
+body.guest #pool,body.guest #swaphint,body.guest #h-actions,body.guest nav.tabs a[data-v=giocatori]{display:none!important}
+body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 .nof{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;text-align:center;width:80%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -197,6 +196,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   #baffo{position:absolute;right:13%;top:0;width:12%;height:14%;background:none;border:0;padding:0;cursor:pointer}
   .bub{position:absolute;right:24%;top:-2%;background:#fff;color:#111;font:700 14px "Barlow Condensed",sans-serif;padding:4px 8px;border-radius:10px;animation:pop 1.6s ease forwards;pointer-events:none}
   @keyframes pop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+  .rb,.park .shot,.roofball:not(.pc){background:#fff url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3CclipPath id=%22c%22%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%2210%22/%3E%3C/clipPath%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%2210%22 fill=%22%23fff%22/%3E%3Cg clip-path=%22url%28%23c%29%22 fill=%22%23111%22%3E%3Cpolygon points=%2210.00,6.40 13.42,8.89 12.12,12.91 7.88,12.91 6.58,8.89%22/%3E%3Cpolygon points=%2213.47,5.23 12.27,1.54 15.41,-0.74 18.55,1.54 17.35,5.23%22/%3E%3Cpolygon points=%2215.61,11.82 18.75,9.54 21.89,11.82 20.69,15.51 16.81,15.51%22/%3E%3Cpolygon points=%2210.00,15.90 13.14,18.18 11.94,21.87 8.06,21.87 6.86,18.18%22/%3E%3Cpolygon points=%224.39,11.82 3.19,15.51 -0.69,15.51 -1.89,11.82 1.25,9.54%22/%3E%3Cpolygon points=%226.53,5.23 2.65,5.23 1.45,1.54 4.59,-0.74 7.73,1.54%22/%3E%3C/g%3E%3Cg stroke=%22%23111%22 stroke-width=%22.55%22%3E%3Cline x1=%2210.00%22 y1=%226.40%22 x2=%2210.00%22 y2=%223.60%22/%3E%3Cline x1=%2213.42%22 y1=%228.89%22 x2=%2216.09%22 y2=%228.02%22/%3E%3Cline x1=%2212.12%22 y1=%2212.91%22 x2=%2213.76%22 y2=%2215.18%22/%3E%3Cline x1=%227.88%22 y1=%2212.91%22 x2=%226.24%22 y2=%2215.18%22/%3E%3Cline x1=%226.58%22 y1=%228.89%22 x2=%223.91%22 y2=%228.02%22/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat!important}
   .rb{position:absolute;width:4%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #111;pointer-events:none;animation:roll 2.2s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes roll{from{right:var(--rx,20%);top:14%;transform:rotate(0)}to{right:60%;top:62%;transform:rotate(-720deg)}}
   .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -251,6 +251,9 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   #below{overflow:hidden;position:relative}@supports (overflow:clip){#below{overflow-x:clip;overflow-y:visible}}
   .road.one{height:40px;overflow:visible;border-bottom:2px solid #c9ccce}.road.one::before{display:none}
   .road.one .car{top:8px;left:0;animation:none!important;transform:translateX(-80px);will-change:transform}.road.one .car.jumper{z-index:3}
+  .road.one .tow{position:absolute;top:8px;left:0;width:69px;height:23px;z-index:2;pointer-events:none;will-change:transform}.road.one .tow svg{width:100%;height:100%;display:block}.road.one .tow.fl svg{transform:scaleX(-1)}
+  .road.one .tow .bk1{animation:bkon .5s steps(1) infinite}.road.one .tow .bk2{animation:bkon .5s steps(1) infinite .25s}@keyframes bkon{0%{fill:#ffb21a;filter:drop-shadow(0 0 2px #ff9a1a)}50%{fill:#5a3a10;filter:none}}
+  .road.one .tow.hook .hk{animation:hkp .35s ease-in-out 2 alternate}@keyframes hkp{to{transform:translateX(-2px)}}
   .road .kitt{animation:kitt .7s ease-in-out infinite alternate}@keyframes kitt{0%{transform:translateY(0);opacity:.6}100%{transform:translateY(2.6px);opacity:1}}
   #chiesa{position:absolute;left:50%;top:0;width:18%;height:13%;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}#chiesa .bub2{bottom:auto;top:85%}
     .bird{position:absolute;width:5.5%;min-width:18px;aspect-ratio:6/5;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}.bird svg{width:100%;height:auto;display:block}.bird .bub2{bottom:auto;top:100%}
@@ -269,7 +272,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .park .pk .hz{animation:tw .4s steps(1) infinite alternate}
   .park .pk.hit{animation:shake2 .35s ease}
   @keyframes shake2{25%{transform:translateX(-3px) rotate(-3deg)}50%{transform:translateX(3px) rotate(3deg)}75%{transform:translateX(-2px)}}
-  .park .shot{position:absolute;left:40%;top:20%;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #111;pointer-events:none;animation:shot .45s ease-in forwards}
+  .park .shot{position:absolute;left:40%;top:20%;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #111;pointer-events:none;animation:shot .45s ease-in forwards}
   @keyframes shot{from{transform:translate(-30px,-80px) scale(1.5) rotate(0)}to{transform:translate(0,0) scale(1) rotate(360deg)}}
   .park .pk .bub2{z-index:3}
   .strip.meadow{background:#6d8f4e}.strip.concrete{background:#8b9096}
@@ -288,7 +291,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .strip .bld{width:19%}.strip .tree{width:13%}
   .strip .sway{animation:sway .8s ease-in-out 2;transform-origin:50% 50%}
   @keyframes sway{25%{transform:scale(1.08) rotate(-6deg)}75%{transform:scale(.95) rotate(6deg)}}
-  .roofball{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #111;left:45%;top:-30px;pointer-events:none;animation:drop 1.6s ease-out forwards}
+  .roofball{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #111;left:45%;top:-30px;pointer-events:none;animation:drop 1.6s ease-out forwards}
   @keyframes drop{40%{top:40%}55%{top:20%}70%{top:40%}80%{top:32%}90%,100%{top:40%}}
   .leaf{position:absolute;width:7px;height:5px;border-radius:50% 0;background:#3f9a4a;pointer-events:none;animation:fall 1.4s ease-in forwards}
   @keyframes fall{to{transform:translate(var(--dx),60px) rotate(300deg);opacity:0}}
@@ -533,7 +536,7 @@ nav.tabs a>span{display:grid;justify-items:center;line-height:1.05}
 <nav class="tabs"><a href="#" data-v="home" class="on"><span>Home<small id="online"></small></span></a><a href="#classifica" data-v="classifica">Classifica</a><a href="#hof" data-v="hof">HOF</a><a href="#giocatori" data-v="giocatori">Giocatori</a><a href="#gestione" data-v="gestione">Info</a></nav>
 <div id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/supabase.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -815,8 +818,9 @@ function renderSettings(){
   ${S('5. Indice bilanciamento (Elo)')}<p>L'indice bilanciamento è il valore Elo di ogni giocatore, un indice di forza individuale. Il sistema è stato ideato negli anni '60 dal fisico Arpad Elo per gli scacchi ed è tuttora utilizzato per la classifica mondiale della FIDE e in molti altri sport.</p><p><b>Principio.</b> Prima di ogni partita il confronto tra i valori indica quale squadra è favorita. Dopo la partita il risultato viene confrontato con questa previsione: chi ottiene più del previsto guadagna punti Elo, chi ottiene meno ne perde. Battere un avversario più forte fa guadagnare molto; battere un avversario più debole fa guadagnare poco.</p><p><b>Applicazione alle partite a squadre.</b> Per ogni squadra si calcola la media dei valori dei suoi giocatori. Dopo la partita ogni giocatore riceve la stessa variazione della propria squadra, con queste regole:</p><ul style="margin:6px 0 8px;padding-left:18px;line-height:1.5"><li>la variazione massima per partita è di 32 punti, raddoppiata nelle prime 5 partite di ciascun giocatore per calibrare rapidamente i nuovi;</li><li>vittorie con 2-3 gol di scarto valgono 1,25 volte, con 4 o più gol di scarto 1,5 volte;</li><li>in caso di inferiorità numerica, la squadra con meno giocatori non perde valore e chi la batte guadagna la metà.</li></ul><p><b>Valori di partenza.</b> I valori iniziali sono stati stimati prima dell'avvio del sistema sulla base dello storico delle partite del gruppo, su una scala da 800 a 1200 punti (1000 è il valore medio). Da quel momento vengono aggiornati esclusivamente in base ai risultati: dopo una decina di partite dipendono quasi interamente dalle partite giocate.</p><p><b>Utilizzo.</b> Il valore Elo serve a proporre squadre equilibrate e come ultimo criterio di spareggio in classifica. Non modifica i punti della classifica.</p></div>
   ${S('6. Campi e stagioni')}<p>La grafica del campo cambia automaticamente in base al campo indicato nella lista (il campo G. Mora ha una grafica dedicata) e in base al periodo dell'anno.</p></div>
   ${S('7. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Il risultato si salva solo dopo una conferma. Da quel momento la formazione è definitiva; il punteggio si può ancora correggere per 24 ore dall'inizio della partita, poi diventa definitivo anche quello. Eventuali errori successivi vengono corretti solo dall'amministratore. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
-  ${S('8. Contatti')}<p>Per domande, segnalazioni o richieste: <a href="mailto:calciomanigenova@gmail.com"><b>calciomanigenova@gmail.com</b></a></p></div>
-  ${S('9. Versione')}<p>Versione ${APP_VER} del ${APP_DATE}.</p></div>`;
+  ${S('8. Privacy')}<p>Calciomani è un'app amatoriale e senza scopo di lucro, creata per organizzare le partite del gruppo di calcetto del giovedì. Il gestore dell'app è l'amministratore del gruppo, contattabile all'indirizzo indicato nella sezione Contatti.</p><p><b>Dati trattati.</b> Nome o soprannome, ruolo, eventuali dati facoltativi della scheda (età, altezza, peso, mestiere), avatar disegnato o foto, presenze, risultati, classifica e indice bilanciamento. Il numero di cellulare, se inserito, è visibile solo ai senatori e serve unicamente per contattarsi su WhatsApp.</p><p><b>Finalità.</b> Organizzare le partite, comporre squadre equilibrate e tenere la classifica del gruppo. I dati non vengono venduti, ceduti o usati per pubblicità.</p><p><b>Foto.</b> La foto è facoltativa e viene pubblicata solo se la carica l'interessato o con il suo consenso; in alternativa si usa l'avatar disegnato.</p><p><b>Cookie e memoria del dispositivo.</b> L'app non usa cookie né strumenti di statistica, pubblicità o profilazione. Sul dispositivo dei senatori viene memorizzato solo il PIN, per evitare di reinserirlo a ogni accesso: si tratta di uno strumento tecnico necessario al funzionamento e si cancella toccando il pulsante "Senatore ✓". I caratteri grafici e le librerie sono ospitati sul sito stesso.</p><p><b>Dove sono i dati.</b> Il sito è pubblicato su GitHub Pages; i dati sono conservati su Supabase. Le previsioni meteo sono richieste a Open-Meteo indicando solo la posizione del campo.</p><p><b>I tuoi diritti.</b> Puoi chiedere in qualsiasi momento di vedere, correggere o cancellare i tuoi dati (ad esempio togliere la foto o il nome) scrivendo a <a href="mailto:calciomanigenova@gmail.com">calciomanigenova@gmail.com</a>. Resta salvo il diritto di reclamo al Garante per la protezione dei dati personali.</p></div>
+  ${S('9. Contatti')}<p>Per domande, segnalazioni o richieste: <a href="mailto:calciomanigenova@gmail.com"><b>calciomanigenova@gmail.com</b></a></p></div>
+  ${S('10. Versione')}<p>Versione ${APP_VER} del ${APP_DATE}.</p></div>`;
 }
 
 function render(){
@@ -827,7 +831,7 @@ function render(){
 /* ---------- routing ---------- */
 function route(){
   const v=(location.hash||'').slice(1)||'home';
-  const ok=(document.body.classList.contains('guest')?['home','classifica','hof']:['home','classifica','hof','giocatori','gestione']).includes(v)?v:'home';
+  const ok=(document.body.classList.contains('guest')?['home','classifica','hof','gestione']:['home','classifica','hof','giocatori','gestione']).includes(v)?v:'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
   window.scrollTo(0,0);
@@ -1094,6 +1098,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').
 /* ---------- Baffo ---------- */
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
 const CHANGELOG=[
+ {v:'1.7',d:'20/12/2026',c:['Chiesa parrocchiale, alberi e bottiglie d\'acqua sul campo G. Mora','Le macchine si scontrano o saltano alla Supercar; la chiesa suona e predica','Pulizia automatica dei nomi dalla lista WhatsApp; ospiti scritti come Nome (Amico)','Conferma prima di salvare il risultato; punteggio correggibile per 24 ore, poi definitivo','Palloni a scudetti; scelta tra fotocamera e galleria; Salva in alto funzionante','Sezione Privacy nelle Info, visibile a tutti; caratteri e librerie ospitati sul sito']},
  {v:'1.6',d:'16/12/2026',c:['Avatar più simpatici, in stile cartone animato','Nuovi oggetti per l\'avatar: capelli da punk, casco da moto, caschetto da lavoro, cartelletta, nuovi occhiali (tondini, mezzaluna, aviatore) e colori di capelli pazzi','La scheda del giocatore si apre a schermo intero con Indietro e Salva sempre in alto','Caricando una foto la scheda si salva da sola']},
  {v:'1.5',d:'16/12/2026',c:['Avatar molto più vari: pelle, capelli, barba e baffi, cappelli, vestiti, occhiali, accessori (birra, sigaro, zappa, rastrello…)','Nella scheda: riquadro avatar e riquadro foto affiancati, editor dell\'avatar con pulsante "a caso"','Si può scegliere se usare nell\'app l\'avatar o la foto','Nuova icona dell\'app']},
  {v:'1.4',d:'16/12/2026',c:['Ogni giocatore ha un avatar diverso (provvisorio, poi personalizzato in base a foto e mestiere)','Scheda giocatore: campo "Soprannome / mestiere", cellulare con pulsante WhatsApp (visibile solo ai senatori)','Tolta la scelta fisso/ospite: la decide l\'app in base alle presenze']},
@@ -1296,7 +1301,18 @@ async function roadScene(){
     await run(L,[{transform:`translateX(${mL}px)`},{transform:`translateX(${mL+10}px) rotate(12deg)`},{transform:`translateX(${mL+8}px) rotate(6deg)`}],400,'ease-out');
     const lines=[['Ma guarda dove vai!','La precedenza era mia!','Hai la patente?','Chi paga adesso?'],['Sei tu che vai storto!','La mia macchina nuova!','Chiamo il Baffo!','Ma sei cieco?']];
     roadBubble(R,pick(lines[0]));await at(900);roadBubble(L,pick(lines[1]));await at(2600);
-    await Promise.all([run(R,[{transform:`translateX(${mR-8}px) rotate(-6deg)`,opacity:1},{transform:`translateX(${mR-8}px) rotate(-6deg)`,opacity:0}],1400,'ease-in'),run(L,[{transform:`translateX(${mL+8}px) rotate(6deg)`,opacity:1},{transform:`translateX(${mL+8}px) rotate(6deg)`,opacity:0}],1400,'ease-in')]);
+    /* arrivano i carroattrezzi in retromarcia, agganciano e portano via */
+    const TW=69,mk=(col,flip)=>{const t=document.createElement('span');t.className='tow'+(flip?' fl':'');t.innerHTML=towSvg(col);road.appendChild(t);return t};
+    const tL=mk('#ef7d22',true),tR=mk('#f2c230',false);
+    const aL=mR-8-TW+6,aR=mL+8+cw-6;
+    roadBubble(R,pick(['Ecco il carro attrezzi!','Arriva il soccorso!']));
+    await Promise.all([run(tL,[{transform:`translateX(${-TW-30}px)`},{transform:`translateX(${aL}px)`}],2400,'ease-out'),run(tR,[{transform:`translateX(${W+30}px)`},{transform:`translateX(${aR}px)`}],2400,'ease-out')]);
+    if(!road.isConnected)throw 0;
+    tL.classList.add('hook');tR.classList.add('hook');await at(700);
+    const goL=-TW-cw-60,goR=W+TW+60,dL=goL-aL,dR=goR-aR;
+    await Promise.all([run(tL,[{transform:`translateX(${aL}px)`},{transform:`translateX(${goL}px)`}],3000,'ease-in'),run(R,[{transform:`translateX(${mR-8}px) rotate(-6deg)`},{transform:`translateX(${mR-8+dL}px) rotate(-10deg)`}],3000,'ease-in'),
+      run(tR,[{transform:`translateX(${aR}px)`},{transform:`translateX(${goR}px)`}],3000,'ease-in'),run(L,[{transform:`translateX(${mL+8}px) rotate(6deg)`},{transform:`translateX(${mL+8+dR}px) rotate(10deg)`}],3000,'ease-in')]);
+    tL.remove();tR.remove();
     ROAD.anims.forEach(a=>{try{a.cancel()}catch(_){}});ROAD.anims=[];
   }else{
     const J=kind==='jumpR'?R:L,O=kind==='jumpR'?L:R;J.classList.add('jumper');const jOrig=J.innerHTML;J.innerHTML=kittSvg;
@@ -1306,10 +1322,11 @@ async function roadScene(){
     await pr;J.innerHTML=jOrig;
   }}catch(_){}
   R.classList.remove('jumper');L.classList.remove('jumper');
-  setTimeout(roadScene,12000+Math.random()*10000);
+  setTimeout(roadScene,20000+Math.random()*10000);
 }
 setTimeout(roadScene,4000);
 const mover=(dir,dur,delay,svg,say,fx,lab)=>`<button class="car ${dir}" style="animation-duration:${dur}s;animation-delay:${delay}s" data-say="${esc(say)}" data-fx="${fx}" aria-label="${lab}">${svg}</button>`;
+const towSvg=c=>`<svg viewBox="0 0 66 22"><rect x="2.5" y="3" width="41" height="16" rx="2" fill="#6b6f75" stroke="#111" stroke-width="1.1"/><rect x="2.5" y="3" width="4" height="16" fill="#f2c230"/><path d="M2.5 6 l4 -3 M2.5 11 l4 -4 M2.5 16 l4 -4 M3.5 19 l3 -3" stroke="#111" stroke-width="1.2"/><rect x="7" y="9.4" width="31" height="3.2" rx="1" fill="#a7abb0" stroke="#111" stroke-width=".7"/><path class="hk" d="M7 11 h-4.5" stroke="#111" stroke-width="1.2"/><circle class="hk" cx="2.2" cy="11" r="1.6" fill="none" stroke="#111" stroke-width="1.1"/><rect x="42" y="2" width="23" height="18" rx="5" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="56" y="4" width="6" height="14" rx="2" fill="#9fc3df"/><rect x="45" y="3.5" width="10" height="15" rx="2" fill="${c}" stroke="#0003"/><rect x="48.4" y="2.2" width="3.2" height="17.6" rx="1.2" fill="#333"/><circle class="bk1" cx="50" cy="4.6" r="1.8" fill="#ff9a1a"/><circle class="bk2" cx="50" cy="17.4" r="1.8" fill="#ff9a1a"/><rect x="62.5" y="4" width="2.2" height="4" rx="1" fill="#f3f0c8"/><rect x="62.5" y="14" width="2.2" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 const kittSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#111" stroke="#000" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#3a4a5c"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#3a4a5c"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#1d1d1d" stroke="#444" stroke-width=".5"/><path d="M3 11 H38" stroke="#c9a23a" stroke-width=".6" opacity=".7"/><rect x="39" y="8.3" width="4" height="5.4" rx="1" fill="#300"/><rect class="kitt" x="39.4" y="8.8" width="3.2" height="1.6" rx=".5" fill="#ff2a1a"/></svg>`;
 const carSvg=c=>`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 function parkedB(S,c){return `<button class="pk" data-dmg="0" aria-label="Macchina parcheggiata"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/>${S==='natale'?'<rect x="15" y="4.5" width="9" height="13" rx="2" fill="#fff" opacity=".9"/>':''}
@@ -1687,7 +1704,7 @@ document.addEventListener('click',async e=>{
   if(d.avrand){const id=d.avrand;AVTMP[id]=genAv(Math.random().toString(36)+Date.now());avRefresh(id);return}
   if(d.avstep){const id=d.id,k=d.avstep,o=avOpts(k);const cur={...avOf(byId(id)||{id}),...(AVTMP[id]||{})};let ix=o.findIndex(v=>String(v)===String(cur[k]));ix=((ix<0?0:ix)+(+d.d)+o.length)%o.length;cur[k]=o[ix];AVTMP[id]=cur;avRefresh(id);return}
   if(d.psave){
-    const card=t.closest('.gedit'),p=byId(d.psave);const o=await cardData(card,p);if(!o){toast('Il nome è obbligatorio');return}
+    const pcard=t.closest('.pc'),card=t.closest('.gedit')||(pcard&&pcard.querySelector('.gedit')),p=byId(d.psave);const o=await cardData(card,p);if(!o){toast('Il nome è obbligatorio');return}
     if(await put('players/'+p.id,o)){delete AVTMP[p.id];delete AVOPEN[p.id];delete SHOWTMP[p.id];editing=null;toast('Scheda salvata');renderGlist()}return;
   }
 });
@@ -1726,7 +1743,7 @@ async function load(){
   if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}try{const {data:cd}=await sb.rpc('get_contacts',{p_pin:pin});PH={};(cd||[]).forEach(r=>PH[r.id]=r.phone)}catch(_){}}
   $('#status').textContent='';render();
 }
-function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&!['#','#classifica','#hof'].includes(location.hash))location.hash='';route()}
+function setGuest(){document.body.classList.toggle('guest',!admin);if(!admin&&location.hash&&!['#','#classifica','#hof','#gestione'].includes(location.hash))location.hash='';route()}
 function setPinBtn(){setGuest();const b=$('#pinbtn');b.textContent=admin?'Senatore ✓':'Senatori';b.classList.toggle('on',admin)}
 const _render=render;render=function(){setPinBtn();_render()};
 render();
