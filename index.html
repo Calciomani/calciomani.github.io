@@ -447,7 +447,7 @@ body.lock{overflow:hidden}
 .phbox.empty{border-style:dashed;box-shadow:none;cursor:pointer;aspect-ratio:auto;min-height:90px;padding:10px}
 .phbox img{width:100%;height:100%;object-fit:cover;display:block}
 .phchg{position:absolute;bottom:8px;right:8px;background:#fff;border:2px solid #111;border-radius:10px;padding:3px 8px;font-size:13px}
-.wa{display:inline-flex;vertical-align:middle;margin-left:4px}
+.wa{display:inline-flex;vertical-align:middle;margin-left:4px}.pc .head{position:relative;padding-right:34px;min-height:34px}.pc .head .wa{position:absolute;right:0;top:2px;margin:0}.pc .head .wa svg{width:28px;height:28px}
 svg.avs{border-radius:50%;flex:none;display:inline-block;vertical-align:middle;padding:0;background:none}
 .av2{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--pitch);background:#dff0e3}
 .av2.big{width:64px;height:64px}
@@ -473,9 +473,11 @@ svg.avs{border-radius:50%;flex:none;display:inline-block;vertical-align:middle;p
 .pc.ed{cursor:pointer}
 .gedit{padding:12px;margin-top:4px;background:var(--bg);border-radius:12px}
 .sub{margin:22px 0 4px;font-size:22px}
+.psort{display:flex;align-items:center;gap:6px}.psort button{min-height:32px;padding:0 12px;border-radius:16px;border:2px solid #111;background:#fff;color:#111;font:600 14px Fredoka,sans-serif}.psort button.on{background:#1c7a3a;color:#fff}
+.rolehd{grid-column:1/-1;margin:12px 0 0;font:400 20px Bangers,sans-serif;letter-spacing:1px}
 </style>
 <div class="wrap">
-  <div class="row" style="justify-content:space-between;margin-top:20px"><h2>Giocatori</h2><span class="small mut">In ordine di presenze</span></div>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-top:20px"><h2>Giocatori</h2><div class="psort"><span class="small mut">Ordina per</span><button class="on" data-psort="pres">Presenze</button><button data-psort="ruolo">Ruolo</button></div></div>
   <p class="small mut" id="pnote" style="margin:6px 0 0"></p>
   <div class="pgrid" id="plist"></div>
   <div id="psub"></div>
@@ -754,6 +756,7 @@ function card(p,s,lite){
       <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Indietro</button></div></div>`:''}
   </div>`;
 }
+let PSORT='pres';
 function renderPlayers(){
   const s=stats;
   const tot=(+C.histN||0)+s.nAll,minP=Math.ceil(tot*(+C.minPct||0)/100);
@@ -761,8 +764,12 @@ function renderPlayers(){
   const list=P.filter(p=>pres(p.id)>=minP&&pres(p.id)>0).sort(by);
   const rest=admin?P.filter(p=>!(pres(p.id)>=minP&&pres(p.id)>0)).sort(by):[];
   $('#pnote').textContent=tot?`Ci sono i giocatori con almeno ${minP} presenze su ${tot} partite (${+C.minPct||0}%).`:'';
-  $('#plist').innerHTML=list.length?list.map(p=>card(p,s)).join(''):'<p class="mut">Nessun giocatore ancora.</p>';
-  $('#psub').innerHTML=rest.length?`<h3 class="sub">Esterni e occasionali</h3><p class="small mut">Sono giocatori che non hanno ancora abbastanza presenze per entrare in classifica (è richiesto il ${+C.minPct||30}% delle presenze).</p><div class="pgrid">${rest.map(p=>card(p,s,1)).join('')}</div>`:'';
+  const RPL={Portiere:'Portieri',Difensore:'Difensori',Ala:'Ali',Centrocampista:'Centrocampisti',Attaccante:'Attaccanti',Jolly:'Jolly'};
+  const grp=(arr,lite)=>{if(PSORT!=='ruolo')return arr.map(p=>card(p,s,lite)).join('');
+    const keys=[...ROLES,''];return keys.map(r=>{const g=arr.filter(p=>(ROLES.includes(p.role)?p.role:'')===r);return g.length?`<h3 class="rolehd">${r?RPL[r]||r:'Ruolo non indicato'} (${g.length})</h3>`+g.map(p=>card(p,s,lite)).join(''):''}).join('')};
+  document.querySelectorAll('[data-psort]').forEach(b=>b.classList.toggle('on',b.dataset.psort===PSORT));
+  $('#plist').innerHTML=list.length?grp(list):'<p class="mut">Nessun giocatore ancora.</p>';
+  $('#psub').innerHTML=rest.length?`<h3 class="sub">Esterni e occasionali</h3><p class="small mut">Sono giocatori che non hanno ancora abbastanza presenze per entrare in classifica (è richiesto il ${+C.minPct||30}% delle presenze).</p><div class="pgrid">${grp(rest,1)}</div>`:'';
   sheetSync();
 }
 function renderGlist(){renderPlayers()}
@@ -1699,6 +1706,7 @@ document.addEventListener('click',async e=>{
   if(d.pedit){delete AVTMP[d.pedit];delete AVOPEN[d.pedit];delete SHOWTMP[d.pedit];editing=d.pedit;renderPlayers();return}
   if('pcancel' in d){editing=null;renderGlist();return}
   if(d.phpick){const box=document.querySelector(`[data-phbox="${CSS.escape(d.phpick)}"]`);if(box)box.hidden=!box.hidden;return}
+  if(d.psort){PSORT=d.psort;renderPlayers();return}
   if(d.pshow){const p=byId(d.id);if(d.pshow==='foto'&&!PHRE.test(p&&p.photo||'')){toast('Prima carica una foto');return}SHOWTMP[d.id]=d.pshow;t.closest('.showrow').querySelectorAll('[data-pshow]').forEach(b=>b.classList.toggle('pri',b.dataset.pshow===d.pshow));return}
   if(d.avopen){const id=d.avopen;AVOPEN[id]=!AVOPEN[id];const pc=t.closest('.pc');const old=pc.querySelector('.avpanel');if(old)old.remove();if(AVOPEN[id])pc.querySelector('.showrow').insertAdjacentHTML('afterend',avPanel(id));t.textContent='✏️ '+(AVOPEN[id]?'Chiudi avatar':'Modifica avatar');return}
   if(d.avrand){const id=d.avrand;AVTMP[id]=genAv(Math.random().toString(36)+Date.now());avRefresh(id);return}
