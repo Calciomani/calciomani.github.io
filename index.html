@@ -426,6 +426,13 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .pgrid .pc:has(.gedit){grid-column:1/-1}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
 .pc .head{display:flex;gap:8px;align-items:center}
+.pbody{display:flex;align-items:center;gap:6px}.plist{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:grid;gap:3px}
+.prole{font:600 14px Fredoka,sans-serif;background:var(--bg);border-radius:8px;padding:3px 8px;justify-self:start;align-self:flex-start;max-width:100%}
+.pc:not(.sheet){display:flex;flex-direction:column}.pc:not(.sheet) .prow{margin-top:auto}
+.prow{display:flex;justify-content:space-between;align-items:flex-end;gap:6px}.ppres{display:flex;flex-direction:column;gap:3px;min-width:0}.pp1{display:flex;align-items:baseline;gap:5px}.ppres .dots{justify-content:flex-start}.tiny{font-size:10.5px;line-height:1}
+.pc:not(.sheet) .head{padding-right:0}.pc:not(.sheet) .head .wa{position:static;margin:0 0 0 4px;display:inline-flex;vertical-align:middle}.pc:not(.sheet) .head .wa svg{width:22px;height:22px}.pc:not(.sheet) .head h3{display:inline;vertical-align:middle}
+.plist li{display:grid;grid-template-columns:20px 1fr;align-items:center;font-size:14px;line-height:1.3;border-bottom:1px dashed var(--line);padding-bottom:2px}.plist li:last-child{border-bottom:0}.plist .pi{font-size:14px}.plist .pl{color:var(--mut);font-size:13px}.plist b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pelo{flex:none;width:50px;height:50px;border-radius:50%;border:3px solid #111;background:#e6ff3a;color:#111;box-shadow:2px 2px 0 #111;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.pelo b{font:400 18px Bangers,sans-serif;letter-spacing:.5px}.pelo span{font:700 10px/1.1 Fredoka,sans-serif;text-align:center;margin-top:2px}
 #psheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #psheet[hidden]{display:none}
 #psheet .pc{min-height:100%;border-radius:0;max-width:560px;margin:0 auto;padding:0 12px 60px;border:0}
@@ -837,14 +844,22 @@ function renderTable(){
 }
 
 function info(p){const a=[];if(p.role)a.push(esc(p.role));a.push('Indice bilanciamento (Elo) '+Math.round(rating(p.id)));if(p.age)a.push(esc(p.age)+' anni');if(p.height)a.push(esc(p.height)+' cm');if(p.weight)a.push(esc(p.weight)+' kg');return a.join(' · ')}
+function pinfo(p){
+  const RI={Portiere:'🧤',Difensore:'🛡️',Centrocampista:'🎯',Ala:'💨',Attaccante:'⚽',Jolly:'🃏'};
+  const row=(ic,l,v)=>`<li title="${l}"><span class="pi">${ic}</span><b>${v}</b></li>`;
+  const li=[p.age?row('🎂','Età',esc(p.age)+' anni'):'',p.height?row('📏','Altezza',esc(p.height)+' cm'):'',p.weight?row('⚖️','Peso',esc(p.weight)+' kg'):''].join('');
+  const rl=p.role?`<div class="prole">${RI[p.role]||'👕'} ${esc(p.role)}</div>`:(admin?'<div class="prole mut">Ruolo da inserire</div>':'');
+  const miss=!p.age&&!p.height&&!p.weight;
+  return `${rl}<div class="pbody${miss?' few':''}">${li?`<ul class="plist">${li}</ul>`:`<div class="plist small mut">${admin?'Età, altezza e peso da inserire':''}</div>`}</div>`;
+}
 function lastSeen(id){const m=M.filter(m=>m.status==='played'&&[...(m.teamA||[]),...(m.teamB||[])].includes(id)).sort(byDate).pop();return m?m.date:''}
 function card(p,s,lite){
   const f=(s.F[p.id]||[]).slice(-5);const ed=admin&&editing===p.id;
   const sel=ROLES.map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('');
-  return `<div class="pc${admin?' ed':''}${ed?' sheet':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}>${ed?`<div class="sheetbar"><button class="btn" data-pcancel>← Indietro</button><b>Scheda giocatore</b><button class="btn pri" data-psave="${esc(p.id)}">Salva</button></div>`:''}<div class="head">${(ed||PHRE.test(p.photo||''))?'':avatarSvg(avOf(p),'av2')}<div><h3>${esc(p.name||'')}</h3>${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${PH[p.id]?`<a class="wa" href="https://wa.me/${esc((PH[p.id].startsWith('+')?PH[p.id].slice(1):(PH[p.id].startsWith('00')?PH[p.id].slice(2):'39'+PH[p.id])))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 17.5l.8-2.6A5.6 5.6 0 1 1 10 17l-3 .5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.3c.2 1.6 1.7 3.4 3.6 3.9l.8-.9 1.2.6-.3 1c-2.6.3-5.6-2.5-5.6-5l1-.3.6 1.2z" fill="#fff"/></svg></a>`:''}${p.guest&&!isFixed(p)?'<span class="tag">ospite</span>':''}</div></div>
+  return `<div class="pc${admin?' ed':''}${ed?' sheet':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}>${ed?`<div class="sheetbar"><button class="btn" data-pcancel>← Indietro</button><b>Scheda giocatore</b><button class="btn pri" data-psave="${esc(p.id)}">Salva</button></div>`:''}<div class="head"><div><h3>${esc(p.name||'')}</h3>${PH[p.id]?`<a class="wa" href="https://wa.me/${esc((PH[p.id].startsWith('+')?PH[p.id].slice(1):(PH[p.id].startsWith('00')?PH[p.id].slice(2):'39'+PH[p.id])))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 17.5l.8-2.6A5.6 5.6 0 1 1 10 17l-3 .5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.3c.2 1.6 1.7 3.4 3.6 3.9l.8-.9 1.2.6-.3 1c-2.6.3-5.6-2.5-5.6-5l1-.3.6 1.2z" fill="#fff"/></svg></a>`:''}${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${p.guest&&!isFixed(p)?'<span class="tag">ospite</span>':''}</div></div>
     ${mediaRow(p,ed)}
-    ${lite?`<div class="small">${p.role?esc(p.role):'<span class="mut">Ruolo da inserire</span>'}${lastSeen(p.id)?` · <span class="mut">ultima volta ${esc(fmtS(lastSeen(p.id)))}</span>`:''}</div>`:info(p)?`<div class="small">${info(p)}</div>`:(admin?'<div class="small mut">Scheda da completare</div>':'')}
-    <div class="row" style="justify-content:space-between"><div><div class="elo">${pres(p.id)}</div><span class="small mut">presenze</span></div><div class="dots" title="Ultime partite">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div></div>
+    ${lite?`<div class="small">${p.role?esc(p.role):'<span class="mut">Ruolo da inserire</span>'}${lastSeen(p.id)?` · <span class="mut">ultima volta ${esc(fmtS(lastSeen(p.id)))}</span>`:''}</div>`:pinfo(p)}
+    <div class="prow"><div class="ppres"><div class="pp1"><span class="elo">${pres(p.id)}</span><span class="small mut">presenze</span></div>${f.length?`<div class="dots" title="Ultime partite: verde vinta, rosso persa, grigio pareggio">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div><span class="tiny mut">ultime ${f.length}</span>`:''}</div>${lite?'':`<div class="pelo" title="Indice bilanciamento (Elo)"><b>${Math.round(rating(p.id))}</b><span>Elo</span></div>`}</div>
     ${ed&&lite?`<div class="gedit"><div class="grid2">
       <label>Nome<input data-f="name" value="${esc(p.name||'')}"></label>
       <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label></div>
@@ -1769,11 +1784,11 @@ const avOpts=k=>Array.isArray(AVO[k])?AVO[k]:Object.keys(AVO[k]);
 const avLab=(k,v)=>k==='fw'?(FWN[v]||'normale'):String(v);
 const AVTMP={},AVOPEN={},SHOWTMP={};
 const PHRE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
-function mediaRow(p,ed){const ok=PHRE.test(p.photo||'');if(!ok&&!ed)return '';const id=esc(p.id);
+function mediaRow(p,ed){const ok=PHRE.test(p.photo||'');const id=esc(p.id);
   const av=`<div class="mbox" data-avfor="${id}">${avatarSvg(AVTMP[p.id]||avOf(p),'av2')}</div>`;
   const ph=ok?`<img src="${p.photo}" alt="Foto di ${esc(p.name||'')}">`:'<span>📷<br>Tocca per caricare la foto</span>';
   const cur=SHOWTMP[p.id]||(ok&&p.show!=='avatar'?'foto':'avatar');
-  if(!ed)return `<div class="mrow"><div class="${cur==='avatar'?'inuso':''}">${av}</div><div class="${cur==='foto'?'inuso':''}"><div class="mbox ph">${ph}</div></div></div>`;
+  if(!ed)return ok?`<div class="mrow"><div class="${cur==='avatar'?'inuso':''}">${av}</div><div class="${cur==='foto'?'inuso':''}"><div class="mbox ph">${ph}</div></div></div>`:`<div class="mrow"><div>${av}</div><div></div></div>`;
   return `<div class="mrow"><div>${av}<button class="btn mbtn" data-avopen="${id}">✏️ ${AVOPEN[p.id]?'Chiudi avatar':'Modifica avatar'}</button></div>
   <div><button class="mbox ph${ok?'':' empty'}" data-phpick="${id}">${ph}</button><button class="btn mbtn" data-phpick="${id}">📷 ${ok?'Cambia foto':'Carica foto'}</button></div></div>
   <div class="phpick" data-phbox="${id}" hidden><b>Da dove prendo la foto?</b><label class="btn">📸 Scatta con la fotocamera<input type="file" accept="image/*" capture="user" data-photo="${id}" hidden></label><label class="btn">🖼️ Scegli dalla galleria<input type="file" accept="image/*" data-photo="${id}" hidden></label><button class="btn" data-phpick="${id}">Annulla</button></div>
