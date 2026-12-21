@@ -392,6 +392,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   </div>
   </div>
   <div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div></div>
+  <div id="r-goalrows" class="goalrows"></div>
   <label>Qualcuno si è infortunato e la sua squadra è rimasta con uno in meno?<select id="r-short"><option value="">No, nessun infortunio</option><option value="A">Sì, i Bianchi sono rimasti in uno in meno</option><option value="B">Sì, gli Scuri sono rimasti in uno in meno</option></select></label>
   <p class="small" id="r-odd" hidden style="margin:4px 0;padding:8px 10px;border-radius:10px;background:var(--bg)"></p>
   <div class="rainq" id="r-rain"><span class="small mut" style="flex-basis:100%">Le previsioni davano possibile pioggia: ha piovuto o piovigginato durante la partita?</span><button data-rain="0">No</button><button data-rain="1">Sì</button><span class="small mut" id="r-wxinfo" style="flex-basis:100%"></span></div>
@@ -429,6 +430,42 @@ tr.top1 td:first-child{color:#111;background:var(--acc);border-radius:6px}
 .sheetbar .btn{padding:6px 12px;min-height:0}
 body.lock{overflow:hidden}
 .askov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px}.askbox{background:#fff;color:#111;border:3px solid #111;border-radius:16px;box-shadow:4px 4px 0 #111;padding:18px;max-width:340px;text-align:center}.askbox p{margin:8px 0}
+.gt{display:inline-block;padding:2px 10px;border-radius:6px;font:400 15px Bangers,sans-serif;letter-spacing:1px}.gt.a{background:#fff;color:#111;border:1px solid #111}.gt.b{background:#111;color:#fff}
+.goalrows .gcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcol{display:grid;gap:4px;align-content:start;min-width:0}
+.ghd2{margin:10px 0 6px;font:400 20px Bangers,sans-serif;letter-spacing:1px}.ghd{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}.gct{font:700 14px Fredoka,sans-serif;color:var(--mut)}.gct.ok{color:#1c7a3a}
+.grow{display:flex;align-items:center;gap:4px;padding:2px 0;border-bottom:1px solid var(--line)}.grow .gnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px Fredoka,sans-serif}.grow.on .gnm{color:var(--pitch)}
+.grow button{width:30px;height:30px;flex:none;padding:0;border-radius:8px;border:2px solid #111;background:#fff;color:#111;font:700 17px/1 Fredoka,sans-serif}.grow button[disabled]{opacity:.3}.grow .gn{width:16px;text-align:center;font:700 15px Fredoka,sans-serif}
+.rbtns .mbub{top:calc(100% + 10px);bottom:auto;left:auto;right:0}.rbtns .mbub::after{top:auto;bottom:100%;left:auto;right:22px;border-top-color:transparent;border-bottom-color:#111}
+#confcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400}#party{pointer-events:none}
+.rbtns{justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.scorers2{margin:8px 0 4px}.sth2{text-align:center;margin:0 0 4px;font:400 17px Bangers,sans-serif;letter-spacing:1px}.scols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scols>div{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 14px Fredoka,sans-serif;text-align:center}.scols .gt{margin-bottom:3px}.balls{font-size:12px;white-space:nowrap}
+.scorers{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:6px 0;font:600 14px Fredoka,sans-serif}.scorers .sa{text-align:right}.scorers .sb{text-align:left}.scorers>span{font-size:13px;padding-top:1px}
+#gsheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain}#gsheet[hidden]{display:none}#gsheet .sthead .btn.pri{padding:6px 14px}#gsheet .gcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}#gsheet .ghd .gt{display:none}#gsheet .ghd{justify-content:center}#gsheet .grow{gap:3px}#gsheet .grow button{width:28px;height:28px}
+.gsc{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-top:8px}.gsc>div{display:flex;flex-direction:column;align-items:center;gap:2px}.gsc b{font:400 52px/1 Bangers,sans-serif}.gsc>span{font:400 36px Bangers,sans-serif}.gsc .tn{font:400 16px Bangers,sans-serif;letter-spacing:1px;padding:2px 10px;border-radius:6px}.gsc .tn.a{background:#fff;color:#111;border:2px solid #111}.gsc .tn.b{background:#111;color:#fff;border:2px solid #111}
+#stsheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain}#stsheet[hidden]{display:none}
+.stpage{max-width:560px;min-height:100%;margin:0 auto;background:var(--card);color:var(--ink);padding:0 14px 40px}
+.sthead{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:3px solid var(--ol)}.sthead .btn{padding:6px 12px;min-height:0}.sthead span{width:80px}
+.stscore{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px;font:400 54px/1 Bangers,sans-serif}.stscore>div{display:flex;align-items:center;gap:10px}.stscore .tn{font-size:16px;padding:3px 8px;border-radius:6px}.stscore .tn.a{background:#fff;color:#111;border:2px solid #111}.stscore .tn.b{background:#111;color:#fff}
+.stres{text-align:center;font:400 26px Bangers,sans-serif;letter-spacing:1px;margin:4px 0;color:#1c7a3a}
+.awards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0}.award{display:flex;align-items:center;gap:10px;border:3px solid #111;border-radius:16px;padding:8px 14px 8px 8px;background:#fff6c2;color:#111;box-shadow:3px 3px 0 #111}
+.stteams{display:grid;gap:12px;margin-top:8px}.stteams h4{margin:6px 0;font:400 20px Bangers,sans-serif;letter-spacing:1px}.sfaces{display:flex;flex-wrap:wrap;gap:6px 4px}
+.sface{position:relative;display:flex;flex-direction:column;align-items:center;width:74px;background:none;border:0;padding:12px 0 0;color:inherit;cursor:pointer;animation:sbob 2.6s ease-in-out infinite}
+.sface .av2{width:56px;height:56px}.sface .sn{font:600 12px Fredoka,sans-serif;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sface .gn{position:absolute;top:8px;right:2px;font-size:12px;background:#fff;border:1px solid #111;border-radius:10px;padding:0 4px;color:#111}
+.sface .crown{position:absolute;top:-4px;font-size:20px;z-index:2;animation:crown 1.6s ease-in-out infinite}.sface.mvp .av2{box-shadow:0 0 0 3px #f2c230;border-radius:50%}
+.sface.big{width:auto;padding:0;animation:sbob 1.8s ease-in-out infinite}.sface.big .av2{width:70px;height:70px}
+.sface.hop{animation:shop .5s ease}.award{position:relative}.stpage .bub2{border:2px solid #111;box-shadow:2px 2px 0 #111;font-size:15px;padding:3px 10px;border-radius:12px}
+.mvpbox{margin:56px 0 8px;display:flex;flex-direction:column;align-items:center}.mvpbox .award{margin:0}.sface.big .bub2{bottom:calc(100% + 12px);top:auto;left:-4px;transform:none}
+.awtxt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;padding:0;color:#111;text-align:left;cursor:pointer;font:inherit}.awtxt b{font-size:18px}.whybtn{font:600 13px Fredoka,sans-serif;text-decoration:underline;color:#6b4e00}.whybtn i{display:inline-block;font-style:normal;transition:transform .2s}.awtxt.open .whybtn i{transform:rotate(180deg)}
+.mstw{position:relative;display:inline-block}.mbub{position:absolute;bottom:calc(100% + 10px);left:0;width:230px;background:#fff;color:#111;border:2px solid #111;border-radius:12px;box-shadow:2px 2px 0 #111;padding:6px 10px;font:600 13px/1.3 Fredoka,sans-serif;z-index:20;animation:mbub 3.2s ease forwards}.mbub::after{content:'';position:absolute;left:22px;top:100%;border:8px solid transparent;border-top-color:#111}
+@keyframes mbub{0%{opacity:0;transform:translateY(6px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}
+.howbtn{margin-top:8px;background:none;border:0;padding:4px;font:600 13px Fredoka,sans-serif;color:var(--mut);text-decoration:underline;cursor:pointer}.infobox{max-height:80vh;overflow-y:auto;text-align:left}.rules{padding-left:18px;margin:6px 0}.rules li{margin:5px 0}
+.whylist{margin:8px 0 0;padding:10px 14px 10px 30px;background:#fff6c2;color:#111;border:2px solid #111;border-radius:12px;max-width:100%}.whylist li{margin:3px 0}
+.ments{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px;align-items:start}.ment{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0}.ment .sface{padding:0;width:62px;flex:none}.ment b.mn{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ment .small{font-size:11.5px;line-height:1.25}
+.ments .ment:first-child .sface .bub2{left:-4px;transform:none}.ments .ment:nth-child(3) .sface .bub2{left:auto;right:-4px;transform:none}
+.mtag{display:inline-block;background:#111;color:#fff;border-radius:8px;padding:1px 8px;font:600 12px/1.3 Fredoka,sans-serif}.sface .bub2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:5}
+@keyframes sbob{0%,100%{translate:0 0}50%{translate:0 -4px}}@keyframes swob{0%,100%{rotate:0deg}25%{rotate:-7deg}75%{rotate:7deg}}@keyframes crown{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -3px;rotate:8deg}}@keyframes shop{40%{translate:0 -14px;scale:1.1}}
+.sth{margin:16px 0 6px;font:400 20px Bangers,sans-serif;letter-spacing:1px}.tape{margin:8px 0}.tl3{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:center;font-size:14px}
+.tbar{height:10px;border-radius:6px;background:#111;border:2px solid #111;overflow:hidden;margin-top:3px}.tbar i{display:block;height:100%;background:#fff}
+.stcur{padding-left:18px;margin:4px 0}.stcur li{margin:5px 0}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mbox{display:grid;place-items:center;aspect-ratio:1/1;border:3px solid #111;border-radius:14px;overflow:hidden;background:#dff0e3;box-shadow:3px 3px 0 #111;text-align:center;color:#555;font-weight:600;font-size:14px}
 .mbox svg{width:100%;height:100%;display:block;border-radius:0}
@@ -552,6 +589,26 @@ const fmtD=s=>dObj(s).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',m
 const fmtS=s=>dObj(s).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'2-digit'});
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const STATS_MIN=7;
+const seasonIdx=m=>M.filter(x=>x.status==='played'&&x.id!==m.id&&(x.teamA||[]).length&&seasonKey(x.date)===seasonKey(m.date)&&byDate(x,m)<=0).length+1;
+const GOALW={Portiere:3,Difensore:2,Centrocampista:1.5,Jolly:1.25,Ala:1,Attaccante:1};
+const num=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)&&n>0?n:null};
+let GOALS={},STATS_AFTER=false;
+const MVP_RULES=`<p><b>👑 Migliore in campo.</b> Si sceglie solo tra i giocatori della squadra che ha vinto (in caso di pareggio, tra tutti). Ogni giocatore raccoglie punti:</p><ul class="rules">
+<li><b>Gol:</b> 3 punti per gol, moltiplicati per il ruolo: portiere ×3, difensore ×2, centrocampista ×1,5, jolly ×1,25, ala e attaccante ×1. Il gol di chi di solito non segna vale di più.</li>
+<li><b>Bestia nera battuta:</b> +2,5 se ha vinto contro un avversario con cui aveva perso spesso (almeno 2 volte e il 60% delle sfide, su almeno 3).</li>
+<li><b>Fine del digiuno:</b> +2 se vince dopo 3 o più sconfitte di fila.</li>
+<li><b>Debutto vincente:</b> +1,5 alla prima partita, se vinta.</li>
+<li><b>Contro pronostico:</b> +1,5 se la sua squadra era sfavorita (45% o meno).</li>
+<li><b>Imbattibile:</b> +1,2 se arriva a 4 o più vittorie di fila.</li>
+<li><b>Sulla carta meno quotato:</b> fino a +1,5 se il suo indice era sotto la media della partita.</li>
+<li><b>Indice guadagnato:</b> +1 ogni 40 punti di indice bilanciamento presi in questa partita.</li></ul>
+<p>Vince chi ha più punti, ma serve almeno un'impresa vera (un gol, la bestia nera, la fine del digiuno, il debutto o la serie): se nessuno l'ha fatta, il Migliore in campo non viene assegnato.</p>
+<p><b>Menzioni speciali.</b> Al massimo 3 giocatori di tutte e due le squadre, con gli stessi punti; per chi perde conta anche il <b>gol della bandiera</b> (+1). Compaiono solo se c'è qualcosa di speciale da raccontare.</p>`;
+function showInfo(html){const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox infobox">${html}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-a="1">Ho capito</button></div></div>`;
+  d.addEventListener('click',e=>{if(e.target.closest('[data-a]')||e.target===d)d.remove()});document.body.appendChild(d)}
+const gSum=(ids,g)=>(ids||[]).reduce((s,i)=>s+(+g[i]||0),0);
+const goalsFromGL=()=>({...GOALS});
 const byDate=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;
 
 const SB_URL='https://besfkfqrmqksagymazlu.supabase.co',SB_KEY='sb_publishable_PeV5UxOj7tQD_MLuhuleAA_BsIw0od1';
@@ -577,7 +634,7 @@ const seasonFrom=k=>lastThu(k,8),seasonTo=k=>firstThu(k+1,6);
 const inSeason=d=>{const k=seasonKey(d);return d>=seasonFrom(k)&&d<=seasonTo(k)};
 const seasonLbl=k=>k+'/'+String((k+1)%100).padStart(2,'0');
 function compute(){
-  const R={},G={},S={},T={},F={};
+  const R={},G={},S={},T={},F={},PRE={},FI={};
   const PR={};
   const init=id=>{if(!(id in R)){const p=byId(id);R[id]=(id in HID)?+HID[id]:(+(p&&p.level)||1000);PR[id]=+(p&&p.pres0)||0;G[id]=0;S[id]={pg:0,v:0,n:0,s:0,pt:0};T[id]={pg:0,v:0,n:0,s:0,pt:0};F[id]=[]}};
   P.forEach(p=>init(p.id));
@@ -587,7 +644,7 @@ function compute(){
     [...m.teamA,...m.teamB].forEach(init);[...m.teamA,...m.teamB].forEach(i=>PR[i]++);
     const inCur=seasonKey(m.date)===CUR&&inSeason(m.date),off=inCur&&m.date>=C.officialFrom;nAll++;if(inCur)off?nOff++:nTest++;
     const avg=t=>t.reduce((s,i)=>s+R[i],0)/t.length;
-    const E=1/(1+10**((avg(m.teamB)-avg(m.teamA))/400));
+    const E=1/(1+10**((avg(m.teamB)-avg(m.teamA))/400));PRE[m.id]={ra:avg(m.teamA),rb:avg(m.teamB),E};
     const sa=+m.scoreA||0,sb=+m.scoreB||0;
     const Sa=sa>sb?1:sa<sb?0:.5;
     const df=Math.abs(sa-sb),mult=df<=1?1:df<=3?1.25:1.5;
@@ -595,12 +652,14 @@ function compute(){
     const sh=m.short||(m.teamA.length<m.teamB.length?'A':m.teamB.length<m.teamA.length?'B':'');
     const side=(team,X,Y,s,e)=>team.forEach(i=>{let d=(G[i]<5?2:1)*K*mult*(s-e);if(sh===X&&d<0)d=0;if(sh===Y&&d>0)d/=2;dl[i]=d});
     side(m.teamA,'A','B',Sa,E);side(m.teamB,'B','A',1-Sa,1-E);
+    PRE[m.id].r={};for(const i in dl)PRE[m.id].r[i]=R[i];PRE[m.id].d={...dl};
     for(const i in dl){R[i]+=dl[i];G[i]++}
     const tab=!inCur?null:off?S:T;
     const rec=(team,s)=>team.forEach(i=>{F[i].push(s);if(!tab)return;const r=tab[i];r.pg++;if(s===1){r.v++;r.pt+=3}else if(s===0){r.s++;r.pt+=1}else{r.n++;r.pt+=2}});
     rec(m.teamA,Sa);rec(m.teamB,1-Sa);
+    FI[m.id]={};[...m.teamA,...m.teamB].forEach(i=>FI[m.id][i]=F[i].length-1);
   }
-  return {R,G,S,T,F,PR,nOff,nTest,nAll,CUR};
+  return {R,G,S,T,F,PR,PRE,FI,nOff,nTest,nAll,CUR};
 }
 const rating=id=>stats&&id in stats.R?stats.R[id]:((id in HID)?+HID[id]:(+(byId(id)||{}).level||1000));
 const pres=id=>stats&&stats.PR&&id in stats.PR?stats.PR[id]:(+(byId(id)||{}).pres0||0);
@@ -631,7 +690,7 @@ function slotPos(form,side){
   return out;
 }
 const slots=(m,side)=>{const a=(m&&(side==='A'?m.slotA:m.slotB))||[];const r=Array(7).fill(null);for(let i=0;i<7;i++)r[i]=a[i]||null;return r};
-const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!usePh(p)?avatarSvg({...avOf(p),shirt:side==='A'?'bianca':'nera',vest:'maglietta',hand:'niente'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
+const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr+` data-pid="${esc(id)}"`:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!usePh(p)?avatarSvg({...avOf(p),shirt:side==='A'?'bianca':'nera',vest:'maglietta',hand:'niente'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
 const shown=()=>planned();
 const planned=()=>M.filter(m=>m.status==='planned').sort(byDate)[0]||null;
 const SKY=c=>c===0?'Sole':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
@@ -787,11 +846,11 @@ function renderMatches(){
     const test=m.date<C.officialFrom;
     if(m.status==='cancelled')return `<div class="mc"><b>${esc(fmtS(m.date))}</b> · <span class="mut">partita saltata</span>${admin?` <button class="btn warn" data-mdel="${esc(m.id)}">Elimina</button>`:''}</div>`;
     return `<div class="mc"><div class="row" style="justify-content:space-between"><b>${esc(fmtS(m.date))}${m.campo?' · '+esc(m.campo):''}</b><span class="row">${test?'<span class="tag">prova</span>':''}${m.short?`<span class="tag">${m.short==='A'?'Bianchi':'Scuri'} in meno</span>`:''}</span></div>
-    <div class="sc"><i class="ya">Bianchi</i>${+m.scoreA||0} – ${+m.scoreB||0}<i class="yb">Scuri</i></div>
+    <div class="sc"><i class="ya">Bianchi</i>${+m.scoreA||0} – ${+m.scoreB||0}<i class="yb">Scuri</i></div>${scorersHtml(m,m.goals||{})}
     <p><b>Bianchi:</b> ${names(m.teamA)}</p><p><b>Scuri:</b> ${names(m.teamB)}</p>
     ${m.weather&&wxText(m.weather)?`<p class="mut">${esc(wxText(m.weather))}</p>`:''}
     ${m.injured&&m.injured.length?`<p class="mut">Infortunati: ${names(m.injured)}</p>`:''}
-${scoreOpen(m)&&admin?`<div class="row" style="align-items:center;gap:8px"><button class="btn" data-mscore="${esc(m.id)}">✏️ Correggi punteggio</button><span class="small mut">fino a ${esc(fmtS(new Date(scoreOpen(m)).toISOString().slice(0,10)))} ore ${new Date(scoreOpen(m)).toTimeString().slice(0,5)}</span></div>`:'<p class="small mut">🔒 Risultato definitivo</p>'}</div>`}).join(''):'<p class="mut">Ancora nessuna partita giocata.</p>';
+<div class="row" style="margin:6px 0"><span class="mstw"><button class="btn" data-mstats="${esc(m.id)}">📊 Statistiche</button></span></div>${scoreOpen(m)&&admin?`<div class="row" style="align-items:center;gap:8px"><button class="btn" data-mscore="${esc(m.id)}">✏️ Correggi punteggio</button><span class="small mut">fino a ${esc(fmtS(new Date(scoreOpen(m)).toISOString().slice(0,10)))} ore ${new Date(scoreOpen(m)).toTimeString().slice(0,5)}</span></div>`:'<p class="small mut">🔒 Risultato definitivo</p>'}</div>`}).join(''):'<p class="mut">Ancora nessuna partita giocata.</p>';
 }
 
 let picked=new Set();
@@ -808,11 +867,12 @@ function renderPrep(){
       filledFor=m.id+':'+(m.updated||'');
       scA=+m.scoreA||0;scB=+m.scoreB||0;$('#fa').textContent=scA;$('#fb').textContent=scB;$('#r-short').value=m.short||'';
       rainSel=m.weather&&m.weather.sky?(/Pioggia|Temporale|Pioviggine/.test(m.weather.sky)?'1':'0'):null;
-      injSet=new Set(m.injured||[]);
+      injSet=new Set(m.injured||[]);GOALS={...(m.goals||{})};
     }
     {const nA=(m.teamA||[]).length,nB=(m.teamB||[]).length,odd=nA!==nB,lab=$('#r-short').closest('label');lab.style.display=odd?'none':'';$('#r-odd').hidden=!odd;if(odd){$('#r-short').value='';$('#r-odd').textContent=`⚖️ Squadre dispari (${nA} contro ${nB}): ${nA<nB?'i Bianchi':'gli Scuri'} hanno giocato con uno in meno, già considerato.`}}
     {const w=wxOf(m);const wet=w&&w.sky?(/Pioggia|Temporale|Pioviggine/.test(w.sky)||(+w.p||0)>=20):true;$('#r-rain').hidden=!wet;if(!wet)rainSel='0';else if(rainSel===null&&w&&w.sky)rainSel=/Pioggia|Temporale|Pioviggine/.test(w.sky)?'1':'0';document.querySelectorAll('[data-rain]').forEach(b=>b.classList.toggle('on',b.dataset.rain===rainSel));$('#r-wxinfo').textContent=w&&wxText(w)?wxText(w):''}
   }
+  paintGoals();
 }
 let injSet=new Set(),scA=0,scB=0,rainSel=null;
 
@@ -826,11 +886,12 @@ function renderSettings(){
   ${S('3. Punteggio')}<p>Per ogni partita giocata ogni giocatore riceve:</p><p><b>Vittoria 3 punti · Pareggio 2 punti · Sconfitta 1 punto · Assenza 0 punti</b></p><p>Il punto assegnato per la sconfitta premia la partecipazione: poiché le squadre cambiano ogni settimana, sul lungo periodo ottiene più punti chi gioca con maggiore continuità e contribuisce più spesso alla vittoria della propria squadra.</p></div>
   ${S('4. Classifica e stagioni')}<p>La classifica è ordinata per punti totali. In caso di parità prevale chi ha giocato più partite e, successivamente, chi ha l'indice bilanciamento (Elo) più alto.</p><p>Fino al ${esc(from)} è in corso un periodo di prova, utile a calibrare i valori: le partite confluiscono in una classifica di prova. Da quella data parte la classifica ufficiale della stagione 2026/27.</p><p>Dalla stagione successiva il campionato va dall'ultimo giovedì di settembre al primo giovedì di luglio e il cambio di stagione avviene automaticamente. Le partite giocate fuori da questo periodo sono considerate amichevoli: non assegnano punti in classifica ma contano per presenze e indice bilanciamento (Elo). A ogni nuova stagione i punti ripartono da zero; presenze e indice bilanciamento (Elo) vengono mantenuti.</p><p>Per entrare nella classifica principale occorre aver giocato almeno il ${pc}% delle partite ufficiali della stagione; gli altri giocatori compaiono nella sezione "Occasionali".</p></div>
   ${S('5. Indice bilanciamento (Elo)')}<p>L'indice bilanciamento è il valore Elo di ogni giocatore, un indice di forza individuale. Il sistema è stato ideato negli anni '60 dal fisico Arpad Elo per gli scacchi ed è tuttora utilizzato per la classifica mondiale della FIDE e in molti altri sport.</p><p><b>Principio.</b> Prima di ogni partita il confronto tra i valori indica quale squadra è favorita. Dopo la partita il risultato viene confrontato con questa previsione: chi ottiene più del previsto guadagna punti Elo, chi ottiene meno ne perde. Battere un avversario più forte fa guadagnare molto; battere un avversario più debole fa guadagnare poco.</p><p><b>Applicazione alle partite a squadre.</b> Per ogni squadra si calcola la media dei valori dei suoi giocatori. Dopo la partita ogni giocatore riceve la stessa variazione della propria squadra, con queste regole:</p><ul style="margin:6px 0 8px;padding-left:18px;line-height:1.5"><li>la variazione massima per partita è di 32 punti, raddoppiata nelle prime 5 partite di ciascun giocatore per calibrare rapidamente i nuovi;</li><li>vittorie con 2-3 gol di scarto valgono 1,25 volte, con 4 o più gol di scarto 1,5 volte;</li><li>in caso di inferiorità numerica (squadre dispari in formazione, oppure un infortunio segnalato a fine partita), la squadra con meno giocatori non perde valore e chi la batte guadagna la metà.</li></ul><p><b>Valori di partenza.</b> I valori iniziali sono stati stimati prima dell'avvio del sistema sulla base dello storico delle partite del gruppo, su una scala da 800 a 1200 punti (1000 è il valore medio). Da quel momento vengono aggiornati esclusivamente in base ai risultati: dopo una decina di partite dipendono quasi interamente dalle partite giocate.</p><p><b>Utilizzo.</b> Il valore Elo serve a proporre squadre equilibrate e come ultimo criterio di spareggio in classifica. Non modifica i punti della classifica.</p></div>
-  ${S('6. Campi e stagioni')}<p>La grafica del campo cambia automaticamente in base al campo indicato nella lista (il campo G. Mora ha una grafica dedicata) e in base al periodo dell'anno.</p></div>
-  ${S('7. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Il risultato si salva solo dopo una conferma. Da quel momento la formazione è definitiva; il punteggio si può ancora correggere per 24 ore dall'inizio della partita, poi diventa definitivo anche quello. Eventuali errori successivi vengono corretti solo dall'amministratore. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
-  ${S('8. Privacy')}<p>Calciomani è un'app amatoriale e senza scopo di lucro, creata per organizzare le partite del gruppo di calcetto del giovedì. Il gestore dell'app è l'amministratore del gruppo, contattabile all'indirizzo indicato nella sezione Contatti.</p><p><b>Dati trattati.</b> Nome o soprannome, ruolo, eventuali dati facoltativi della scheda (età, altezza, peso, mestiere), avatar disegnato o foto, presenze, risultati, classifica e indice bilanciamento. Il numero di cellulare, se inserito, è visibile solo ai senatori e serve unicamente per contattarsi su WhatsApp.</p><p><b>Finalità.</b> Organizzare le partite, comporre squadre equilibrate e tenere la classifica del gruppo. I dati non vengono venduti, ceduti o usati per pubblicità.</p><p><b>Foto.</b> La foto è facoltativa e viene pubblicata solo se la carica l'interessato o con il suo consenso; in alternativa si usa l'avatar disegnato.</p><p><b>Cookie e memoria del dispositivo.</b> L'app non usa cookie né strumenti di statistica, pubblicità o profilazione. Sul dispositivo dei senatori viene memorizzato solo il PIN, per evitare di reinserirlo a ogni accesso: si tratta di uno strumento tecnico necessario al funzionamento e si cancella toccando il pulsante "Senatore ✓". I caratteri grafici e le librerie sono ospitati sul sito stesso.</p><p><b>Dove sono i dati.</b> Il sito è pubblicato su GitHub Pages; i dati sono conservati su Supabase. Le previsioni meteo sono richieste a Open-Meteo indicando solo la posizione del campo.</p><p><b>I tuoi diritti.</b> Puoi chiedere in qualsiasi momento di vedere, correggere o cancellare i tuoi dati (ad esempio togliere la foto o il nome) scrivendo a <a href="mailto:calciomanigenova@gmail.com">calciomanigenova@gmail.com</a>. Resta salvo il diritto di reclamo al Garante per la protezione dei dati personali.</p></div>
-  ${S('9. Contatti')}<p>Per domande, segnalazioni o richieste: <a href="mailto:calciomanigenova@gmail.com"><b>calciomanigenova@gmail.com</b></a></p></div>
-  ${S('10. Versione')}<p>Versione ${APP_VER} del ${APP_DATE}.</p></div>`;
+  ${S('6. Marcatori e statistiche')}<p>Dopo il risultato, il pulsante <b>⚽ Marcatori</b> apre la finestra in cui assegnare i gol con + e −. È facoltativo, ma se si compila il totale deve tornare con il risultato. I marcatori si segnano al momento del salvataggio.</p><p>Le <b>statistiche</b> di ogni partita (pulsante 📊 in Classifica) compaiono dalla ${STATS_MIN}ª partita della stagione, per avere abbastanza dati.</p>${MVP_RULES}</div>
+  ${S('7. Campi e stagioni')}<p>La grafica del campo cambia automaticamente in base al campo indicato nella lista (il campo G. Mora ha una grafica dedicata) e in base al periodo dell'anno.</p></div>
+  ${S('8. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Il risultato si salva solo dopo una conferma. Da quel momento la formazione è definitiva; il punteggio si può ancora correggere per 24 ore dall'inizio della partita, poi diventa definitivo anche quello. Eventuali errori successivi vengono corretti solo dall'amministratore. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
+  ${S('9. Privacy')}<p>Calciomani è un'app amatoriale e senza scopo di lucro, creata per organizzare le partite del gruppo di calcetto del giovedì. Il gestore dell'app è l'amministratore del gruppo, contattabile all'indirizzo indicato nella sezione Contatti.</p><p><b>Dati trattati.</b> Nome o soprannome, ruolo, eventuali dati facoltativi della scheda (età, altezza, peso, mestiere), avatar disegnato o foto, presenze, risultati, classifica e indice bilanciamento. Il numero di cellulare, se inserito, è visibile solo ai senatori e serve unicamente per contattarsi su WhatsApp.</p><p><b>Finalità.</b> Organizzare le partite, comporre squadre equilibrate e tenere la classifica del gruppo. I dati non vengono venduti, ceduti o usati per pubblicità.</p><p><b>Foto.</b> La foto è facoltativa e viene pubblicata solo se la carica l'interessato o con il suo consenso; in alternativa si usa l'avatar disegnato.</p><p><b>Cookie e memoria del dispositivo.</b> L'app non usa cookie né strumenti di statistica, pubblicità o profilazione. Sul dispositivo dei senatori viene memorizzato solo il PIN, per evitare di reinserirlo a ogni accesso: si tratta di uno strumento tecnico necessario al funzionamento e si cancella toccando il pulsante "Senatore ✓". I caratteri grafici e le librerie sono ospitati sul sito stesso.</p><p><b>Dove sono i dati.</b> Il sito è pubblicato su GitHub Pages; i dati sono conservati su Supabase. Le previsioni meteo sono richieste a Open-Meteo indicando solo la posizione del campo.</p><p><b>I tuoi diritti.</b> Puoi chiedere in qualsiasi momento di vedere, correggere o cancellare i tuoi dati (ad esempio togliere la foto o il nome) scrivendo a <a href="mailto:calciomanigenova@gmail.com">calciomanigenova@gmail.com</a>. Resta salvo il diritto di reclamo al Garante per la protezione dei dati personali.</p></div>
+  ${S('10. Contatti')}<p>Per domande, segnalazioni o richieste: <a href="mailto:calciomanigenova@gmail.com"><b>calciomanigenova@gmail.com</b></a></p></div>
+  ${S('11. Versione')}<p>Versione ${APP_VER} del ${APP_DATE}.</p></div>`;
 }
 
 function render(){
@@ -868,6 +929,164 @@ function askScore(a,b){return new Promise(res=>{const d=document.createElement('
   d.innerHTML=`<div class="askbox"><b style="font-size:18px">Correggi il punteggio</b><div class="row" style="justify-content:center;align-items:center;gap:10px;margin:14px 0"><span>Bianchi</span><button class="btn" data-k="a" data-v="-1">−</button><b class="sc" id="ms-a" style="font-size:26px;min-width:28px">${a}</b><button class="btn" data-k="a" data-v="1">+</button></div><div class="row" style="justify-content:center;align-items:center;gap:10px;margin:0 0 6px"><span>Scuri&nbsp;&nbsp;&nbsp;</span><button class="btn" data-k="b" data-v="-1">−</button><b class="sc" id="ms-b" style="font-size:26px;min-width:28px">${b}</b><button class="btn" data-k="b" data-v="1">+</button></div><p class="small">La formazione resta quella salvata.</p><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn" data-a="0">Annulla</button><button class="btn pri" data-a="1">Salva punteggio</button></div></div>`;
   d.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){const el=d.querySelector('#ms-'+k.dataset.k);el.textContent=Math.max(0,Math.min(99,(+el.textContent||0)+ +k.dataset.v));return}
     const btn=e.target.closest('[data-a]');if(!btn&&e.target!==d)return;const out=btn&&btn.dataset.a==='1'?[+d.querySelector('#ms-a').textContent,+d.querySelector('#ms-b').textContent]:null;d.remove();res(out)});document.body.appendChild(d)})}
+/* ---------- Marcatori (sul campo) e Statistiche partita ---------- */
+function scorersHtml(m,g){
+  const ball=n=>n<=4?'⚽'.repeat(n):'⚽×'+n;
+  const col=t=>(t||[]).filter(i=>+g[i]>0).sort((x,y)=>g[y]-g[x]).map(i=>`<div>${esc(nm(byId(i)||{name:i}))} <span class="balls">${ball(+g[i])}</span></div>`).join('');
+  const a=col(m.teamA),b=col(m.teamB);
+  return a||b?`<div class="scorers2"><p class="sth2">Hanno segnato</p><div class="scols"><div><span class="gt a">Bianchi</span>${a||'<div class="mut">—</div>'}</div><div><span class="gt b">Scuri</span>${b||'<div class="mut">—</div>'}</div></div></div>`:'';
+}
+function paintGoals(){
+  const m=planned(),box=$('#r-goalrows');if(!box)return;
+  const gs=document.getElementById('gsheet');
+  if(!admin||!m||!(m.teamA||[]).length){box.innerHTML='';if(gs&&!gs.hidden)closeGoals();return}
+  const stb=`<button class="btn" id="r-stats">📊 Statistiche e Migliore in campo</button>`;
+  if(scA+scB===0){box.innerHTML=`<div class="row rbtns"><span class="mstw">${stb}</span></div>`;if(gs&&!gs.hidden)closeGoals();return}
+  const all=[...(m.teamA||[]),...(m.teamB||[])];Object.keys(GOALS).forEach(i=>{if(!all.includes(i)||!(GOALS[i]>0))delete GOALS[i]});
+  [[m.teamA||[],scA],[m.teamB||[],scB]].forEach(([t,sc])=>{while(gSum(t,GOALS)>sc){const top=t.filter(i=>GOALS[i]>0).sort((x,y)=>GOALS[y]-GOALS[x])[0];if(!top)break;GOALS[top]--;if(!GOALS[top])delete GOALS[top]}});
+  const ga=gSum(m.teamA,GOALS),gb=gSum(m.teamB,GOALS),part=(ga&&ga!==scA)||(gb&&gb!==scB);
+  box.innerHTML=`<div class="row rbtns"><button class="btn" id="r-gopen">⚽ Marcatori</button><span class="mstw">${stb}</span></div>${scorersHtml(m,GOALS)}${part?'<p class="small" style="text-align:center;color:var(--red);margin:2px 0">Marcatori incompleti</p>':''}`;
+  if(gs&&!gs.hidden)gs.innerHTML=goalSheetHtml(m);
+}
+function goalSheetHtml(m){
+  const ord=k=>{const t=(k==='A'?m.teamA:m.teamB)||[],sl=slots(m,k).filter(i=>i&&t.includes(i));return [...sl,...t.filter(i=>!sl.includes(i))]};
+  const col=(t,sc,lab,cls)=>{const g=gSum(t,GOALS),full=g>=sc;
+    return `<div class="gcol"><div class="ghd"><b class="gt ${cls}">${lab}</b><span class="gct${g===sc?' ok':''}">${g}/${sc}</span></div>${sc?t.map(i=>{const n=GOALS[i]||0;return `<div class="grow${n?' on':''}"><span class="gnm">${esc(nm(byId(i)||{name:i}))}</span><button data-gm="${esc(i)}"${n?'':' disabled'} aria-label="Togli un gol">−</button><b class="gn">${n}</b><button data-gp="${esc(i)}"${full?' disabled':''} aria-label="Aggiungi un gol">+</button></div>`}).join(''):'<span class="small mut">nessun gol</span>'}</div>`};
+  const ok=gSum(m.teamA,GOALS)===scA&&gSum(m.teamB,GOALS)===scB;
+  return `<div class="stpage"><div class="sthead"><button class="btn" data-gclose>← Indietro</button><b>⚽ Marcatori</b><button class="btn pri" data-gclose>Fatto</button></div>
+  <div class="gsc"><div><span class="tn a">BIANCHI</span><b>${scA}</b></div><span>–</span><div><span class="tn b">SCURI</span><b>${scB}</b></div></div>
+  <p class="small" style="text-align:center;margin:4px 0 12px;${ok?'color:#1c7a3a':''}">${ok?'✔ I conti tornano':'Assegna i gol con + e −: il totale deve tornare con il risultato.'}</p>
+  <div class="gcols">${col(ord('A'),scA,'Bianchi','a')}${col(ord('B'),scB,'Scuri','b')}</div></div>`;
+}
+function openGoals(){const m=planned();if(!m)return;let o=document.getElementById('gsheet');if(!o){o=document.createElement('div');o.id='gsheet';document.body.appendChild(o)}
+  o.hidden=false;o.innerHTML=goalSheetHtml(m);o.scrollTop=0;document.body.classList.add('lock')}
+function closeGoals(){const o=document.getElementById('gsheet');if(o){o.hidden=true;o.innerHTML=''}if(!document.querySelector('#psheet:not([hidden]),#stsheet:not([hidden])'))document.body.classList.remove('lock');paintGoals()}
+/* statistiche di una partita giocata */
+function matchStats(m){
+  const A=m.teamA||[],B=m.teamB||[],sa=+m.scoreA||0,sb=+m.scoreB||0,goals=m.goals||{};
+  const pre=stats&&stats.PRE&&stats.PRE[m.id]||{};
+  const avgR=t=>t.length?t.reduce((s,i)=>s+rating(i),0)/t.length:1000;
+  const ra=pre.ra!=null?pre.ra:avgR(A),rb=pre.rb!=null?pre.rb:avgR(B),E=pre.E!=null?pre.E:1/(1+10**((rb-ra)/400));
+  const rp=pre.r||{},dl=pre.d||{};
+  const res=sa>sb?'A':sb>sa?'B':'X';
+  const fav=E>=.5?'A':'B',favP=Math.round((E>=.5?E:1-E)*100);
+  const sideOf=i=>A.includes(i)?'A':'B',won=i=>res!=='X'&&sideOf(i)===res;
+  const N=i=>esc(nm(byId(i)||{name:i}));
+  /* misure fisiche: solo se le hanno messe almeno 7 su 10 per squadra */
+  const metric=(t,f)=>{const v=t.map(i=>num((byId(i)||{})[f])).filter(x=>x!=null);return{avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,ok:t.length&&v.length/t.length>=.7}};
+  const tape=[['Indice bilanciamento',{avg:ra,ok:true},{avg:rb,ok:true},'']];
+  [['Età media','age',' anni'],['Altezza media','height',' cm'],['Peso medio','weight',' kg']].forEach(([l,f,u])=>{const a=metric(A,f),b=metric(B,f);if(a.ok&&b.ok)tape.push([l,a,b,u])});
+  /* partite giocate prima di questa */
+  const played=M.filter(x=>x.status==='played'&&(x.teamA||[]).length&&(x.teamB||[]).length).sort(byDate);
+  const pix=played.findIndex(x=>x.id===m.id);const prev=pix<0?played.filter(x=>byDate(x,m)<=0):played.slice(0,pix);
+  /* bestia nera: l'avversario di oggi contro cui aveva perso più spesso */
+  const bestia=i=>{const opp=sideOf(i)==='A'?B:A;let best=null;
+    opp.forEach(q=>{let n=0,l=0;prev.forEach(x=>{const ia=(x.teamA||[]).includes(i),ib=(x.teamB||[]).includes(i),qa=(x.teamA||[]).includes(q),qb=(x.teamB||[]).includes(q);
+      if(!((ia&&qb)||(ib&&qa)))return;n++;const xa=+x.scoreA||0,xb=+x.scoreB||0;if((ia&&xa<xb)||(ib&&xb<xa))l++});
+      if(n>=3&&l>=2&&l/n>=.6&&(!best||l>best.l||(l===best.l&&n<best.n)))best={q,n,l}});return best};
+  const streakBefore=i=>{const F=prev.filter(x=>(x.teamA||[]).includes(i)||(x.teamB||[]).includes(i)).map(x=>{const a=(x.teamA||[]).includes(i),xa=+x.scoreA||0,xb=+x.scoreB||0;return xa===xb?.5:((xa>xb)===a?1:0)});
+    const last=F[F.length-1];if(last===.5||last==null)return 0;let n=0;for(let k=F.length-1;k>=0&&F[k]===last;k--)n++;return last===1?n:-n};
+  const avgAll=(ra*A.length+rb*B.length)/((A.length+B.length)||1);
+  /* frasi a caso ma sempre uguali per la stessa partita */
+  let seed=0;for(const c of String(m.id))seed=(seed*31+c.charCodeAt(0))>>>0;
+  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},V=a=>a[Math.floor(rnd()*a.length)];
+  const TB=k=>k==='A'?'i Bianchi':'gli Scuri',TBc=k=>k==='A'?'I Bianchi':'Gli Scuri';
+  /* imprese di ogni giocatore: servono per migliore in campo e menzioni */
+  const NAMES={2:'Doppietta',3:'Tripletta',4:'Poker',5:'Manita'};
+  const feats=i=>{const f=[];const g=+goals[i]||0,rl=role(i),w=GOALW[rl]||1,W=won(i),L=res!=='X'&&!W;
+    if(g){const t=g>=2?(NAMES[g]||g+' gol'):(w>1?'Gol da '+rl.toLowerCase():'In gol');
+      f.push({k:'gol',sc:3*g*w,t:w>1&&g>=2?`${t} da ${rl.toLowerCase()}`:t,d:(g===1?'1 gol':g+' gol')+(w>1?' da '+rl.toLowerCase():''),g});
+      if(L)f.push({k:'band',sc:1,t:g>=2?'Bomber sfortunato':'Gol della bandiera',d:'ha segnato anche se ha perso'})}
+    const bn=W?bestia(i):null;if(bn)f.push({k:'bestia',sc:2.5,t:'Bestia nera battuta',d:`ha battuto ${N(bn.q)}, contro cui aveva perso ${bn.l} volte su ${bn.n}`,q:bn.q});
+    const st=streakBefore(i);if(W&&st<=-3)f.push({k:'stop',sc:2,t:'Fine del digiuno',d:`ha interrotto ${-st} sconfitte di fila`,n:-st});
+    if(W&&st>=3)f.push({k:'serie',sc:1.2,t:'Imbattibile',d:`${st+1} vittorie di fila`,n:st+1});
+    const np=prev.filter(x=>(x.teamA||[]).includes(i)||(x.teamB||[]).includes(i)).length;if(W&&np===0)f.push({k:'debut',sc:1.5,t:'Debutto vincente',d:'prima partita e subito una vittoria'});
+    const tE=sideOf(i)==='A'?E:1-E;if(W&&tE<=.45)f.push({k:'under',sc:1.5,t:'Contro pronostico',d:`ha vinto da sfavorito (${Math.round(tE*100)}%)`});
+    return f};
+  const extra=i=>{const r0=rp[i]!=null?rp[i]:rating(i);return Math.max(-1,Math.min(1.5,(avgAll-r0)/100))+(dl[i]||0)/40};
+  const score=i=>{const f=feats(i);return{i,f,sc:f.reduce((s,x)=>s+x.sc,0)+extra(i),key:f.some(x=>x.k!=='under')}};
+  /* migliore in campo: solo dalla squadra che ha vinto (col pareggio da tutte e due) */
+  const pool=res==='X'?[...A,...B]:(res==='A'?A:B);
+  const cand=pool.map(score).filter(c=>c.key).sort((x,y)=>y.sc-x.sc);
+  const mvp=cand[0]||null;
+  if(mvp){const r0=rp[mvp.i]!=null?rp[mvp.i]:rating(mvp.i);mvp.why=mvp.f.map(x=>x.d);if((avgAll-r0)>=50)mvp.why.push('sulla carta era tra i meno quotati');const d=dl[mvp.i]||0;if(d>=1)mvp.why.push(`+${Math.round(d)} indice bilanciamento`)}
+  /* menzioni speciali: massimo 3, da tutte e due le squadre, solo con imprese vere */
+  const ment=[...A,...B].filter(i=>!mvp||i!==mvp.i).map(score).filter(c=>c.f.some(x=>x.k!=='under')).sort((x,y)=>y.sc-x.sc).slice(0,3)
+    .map(c=>{const top=c.f.find(x=>x.k==='band')||c.f.filter(x=>x.k!=='under').sort((x,y)=>y.sc-x.sc)[0];return{i:c.i,t:top.t,d:c.f.map(x=>x.d).join(' · '),f:c.f}});
+  /* frasi da vanto in base all'impresa */
+  const boast=(i,f)=>{const s=[];f.forEach(x=>{
+    if(x.k==='gol')s.push(...(x.g>=3?[`${x.g} gol, chiamatemi bomber!`,`${NAMES[x.g]||x.g+' gol'}, roba da Champions!`,'Il pallone mi cerca, che ci posso fare?']:x.g===2?['Doppietta, e domani pure!','Due gol, e non mi sono neanche scaldato','Ho fatto il doppio dei gol di tutti voi']:['Gol da campione!','Avete visto che gol?','Un gol è un gol, segnatevelo!']));
+    if(x.k==='gol'&&/da (portiere|difensore)/.test(x.d))s.push('Difendo e segno pure, sono completo!','Gli attaccanti prendano appunti');
+    if(x.k==='bestia')s.push(`Finalmente ho battuto ${nm(byId(x.q)||{name:x.q})}!`,`${nm(byId(x.q)||{name:x.q})}, la ruota gira!`);
+    if(x.k==='stop')s.push('Basta sconfitte, si riparte da me!','La crisi è finita!');
+    if(x.k==='serie')s.push(`${x.n} di fila, chi mi ferma?`,'Ormai vinco solo io');
+    if(x.k==='debut')s.push('Primo giorno e già vinco!','Sono arrivato io, ragazzi');
+    if(x.k==='band')s.push('Almeno io il gol l\'ho fatto','Se mi passavano la palla…');
+    if(x.k==='under')s.push('Sfavoriti? Ma per favore!','Pronostici sbagliati, come sempre')});
+    return s.length?s:['Sono il migliore, lo so','Applausi, prego']};
+  const scorers=Object.entries(goals).filter(([i,n])=>n>0&&(A.includes(i)||B.includes(i))).sort((x,y)=>y[1]-x[1]);
+  /* curiosità, con frasi diverse */
+  const cur=[];const tot=sa+sb,df=Math.abs(sa-sb);
+  if(res!=='X'&&res!==fav&&favP>=55)cur.push(V([`🎉 <b>Sorpresa!</b> Sulla carta erano favoriti ${TB(fav)} (${favP}%), ma hanno vinto ${TB(res)}.`,`🎉 Pronostico ribaltato: ${TB(res)} partivano sfavoriti (${100-favP}%) e invece hanno vinto.`,`🎉 Chi l'avrebbe detto? Al ${favP}% vincevano ${TB(fav)}, e invece…`]));
+  else if(favP<=52)cur.push(V([`⚖️ Sulla carta le squadre erano equilibrate (${favP}% contro ${100-favP}%).`,`⚖️ Formazioni fatte col bilancino: ${favP}% contro ${100-favP}%.`,`⚖️ Più equilibrate di così non si poteva: ${favP}% a ${100-favP}%.`]));
+  else if(res!=='X'&&res!==fav)cur.push(V([`📉 Erano leggermente favoriti ${TB(fav)} (${favP}%), ma hanno vinto ${TB(res)}.`,`📉 Piccola sorpresa: ${TB(res)} partivano appena sfavoriti.`]));
+  else if(res!=='X')cur.push(V([`📈 Sulla carta erano favoriti ${TB(fav)} (${favP}%): pronostico rispettato.`,`📈 Tutto come previsto: ${TB(fav)} favoriti al ${favP}% e vincenti.`,`📈 L'indice ci aveva visto giusto: ${TB(fav)} al ${favP}%.`]));
+  else cur.push(V([`🤝 Pareggio: sulla carta erano favoriti ${TB(fav)} (${favP}%).`,`🤝 Tutti a casa contenti: pareggio.`,`🤝 Né vincitori né vinti: ${TB(fav)} erano favoriti al ${favP}%, ma non è bastato.`]));
+  if(df>=5)cur.push(V([`💥 Goleada: ${df} gol di scarto!`,`💥 Partita a senso unico: ${df} gol di differenza.`,`💥 ${TBc(res)} hanno dilagato: +${df}!`]));
+  else if(df===1&&res!=='X')cur.push(V(['😅 Vinta di misura, un gol di scarto.','😅 Un solo gol di differenza: cuori forti.','😅 Finale tirato fino all\'ultimo pallone.']));
+  if(tot>=14)cur.push(V([`⚽ ${tot} gol in una partita: portieri in vacanza!`,`⚽ Pioggia di gol: ${tot} in tutto.`]));
+  else if(tot<=4)cur.push(V([`🧱 Solo ${tot} gol: difese di cemento.`,`🧱 Partita bloccata: ${tot} gol in tutto.`]));
+  else cur.push(V([`⚽ Gol totali: ${tot}.`,`⚽ ${tot} gol in tutto.`,`⚽ Tabellino: ${tot} gol complessivi.`]));
+  scorers.filter(x=>x[1]>=2).forEach(([i,n])=>cur.push(`${'⚽'.repeat(Math.min(n,5))} ${V([`${NAMES[n]||n+' gol'} di <b>${N(i)}</b>`,`<b>${N(i)}</b> firma ${n>=5?'una manita':n===2?'una doppietta':n===3?'una tripletta':n===4?'un poker':n+' gol'}`,`<b>${N(i)}</b> ne ha fatti ${n}`])}`));
+  let nb=0;[...A,...B].forEach(i=>{if(nb>=2)return;const bn=bestia(i);if(!bn||res==='X')return;nb++;
+    if(won(i))cur.push(V([`🦁 <b>${N(i)}</b> ha battuto la sua bestia nera <b>${N(bn.q)}</b> (prima aveva perso ${bn.l} volte su ${bn.n}).`,`🦁 Tabù sfatato: <b>${N(i)}</b> batte finalmente <b>${N(bn.q)}</b>.`]));
+    else cur.push(V([`😈 <b>${N(bn.q)}</b> si conferma la bestia nera di <b>${N(i)}</b>: ora ${bn.l+1} vittorie su ${bn.n+1}.`,`😈 <b>${N(i)}</b> contro <b>${N(bn.q)}</b> proprio non ce la fa: ${bn.l+1} sconfitte su ${bn.n+1}.`]))});
+  [...A,...B].map(i=>{const b=streakBefore(i),r=res==='X'?.5:(won(i)?1:0);return{i,s:r===.5?0:r===1?(b>0?b+1:1):(b<0?b-1:-1)}}).filter(x=>Math.abs(x.s)>=3).sort((x,y)=>Math.abs(y.s)-Math.abs(x.s)).slice(0,3).forEach(({i,s})=>{
+    if(s>=3)cur.push(V([`🔥 <b>${N(i)}</b>: ${s} vittorie di fila`,`🔥 <b>${N(i)}</b> non perde più: ${s} di fila`,`🔥 Striscia d'oro per <b>${N(i)}</b>: ${s} vittorie consecutive`]));
+    if(s<=-3)cur.push(V([`😬 <b>${N(i)}</b>: ${-s} sconfitte di fila`,`😬 Periodo nero per <b>${N(i)}</b>: ${-s} sconfitte consecutive`,`😬 <b>${N(i)}</b> cerca la svolta dopo ${-s} sconfitte`]))});
+  /* curiosità dallo storico (questa partita compresa) */
+  const upto=[...prev,m],rainy=x=>x.weather&&/Pioggia|Temporale|Pioviggine/.test(x.weather.sky||''),cold=x=>x.weather&&x.weather.t!=null&&+x.weather.t<=8,hot=x=>x.weather&&x.weather.t!=null&&+x.weather.t>=24;
+  const bestIn=(f,labs)=>{let best=null;[...A,...B].forEach(i=>{let n=0,v=0;upto.filter(f).forEach(x=>{const a=(x.teamA||[]).includes(i),b=(x.teamB||[]).includes(i);if(!a&&!b)return;n++;const xa=+x.scoreA||0,xb=+x.scoreB||0;if((a&&xa>xb)||(b&&xb>xa))v++});
+    if(n>=3&&v/n>=.6&&(!best||v/n>best.v/best.n||(v/n===best.v/best.n&&n>best.n)))best={i,n,v}});if(best)cur.push(V(labs).replace('§',`<b>${N(best.i)}</b>`)+` ${best.v} vittorie su ${best.n} partite.`)};
+  if(rainy(m))bestIn(rainy,['☔ Con la pioggia va forte §:','☔ Il re del fango è §:','☔ Più piove, più vince §:']);
+  if(cold(m))bestIn(cold,['🥶 Col freddo va forte §:','🥶 Il gelo non ferma §:','🥶 Sotto gli 8 gradi il migliore è §:']);
+  if(hot(m))bestIn(hot,['🥵 Col caldo va forte §:','🥵 Il caldo non lo ferma, §:']);
+  {let n=0,v=0;upto.forEach(x=>{const h=t=>{const a=(t||[]).map(i=>num((byId(i)||{}).height)).filter(Boolean);return a.length>=Math.max(1,(t||[]).length*.7)?a.reduce((p,q)=>p+q,0)/a.length:null};const ha=h(x.teamA),hb=h(x.teamB),xa=+x.scoreA||0,xb=+x.scoreB||0;if(ha==null||hb==null||Math.abs(ha-hb)<1||xa===xb)return;n++;if((ha>hb)===(xa>xb))v++});
+    if(n>=5)cur.push(`📏 La squadra più alta ha vinto ${v} ${v===1?'volta':'volte'} su ${n}${v/n>=.6?V([': i centimetri contano!',': chi è alto vince!']):v/n<=.4?V([': meglio bassi e veloci!',': l\'altezza non serve!']):'.'}`)}
+  {let n=0,v=0;upto.forEach(x=>{const w=t=>{const a=(t||[]).map(i=>num((byId(i)||{}).weight)).filter(Boolean);return a.length>=Math.max(1,(t||[]).length*.7)?a.reduce((p,q)=>p+q,0)/a.length:null};const wa=w(x.teamA),wb=w(x.teamB),xa=+x.scoreA||0,xb=+x.scoreB||0;if(wa==null||wb==null||Math.abs(wa-wb)<1||xa===xb)return;n++;if((wa>wb)===(xa>xb))v++});
+    if(n>=5&&(v/n>=.65||v/n<=.35))cur.push(`⚖️ La squadra più pesante ha vinto ${v} ${v===1?'volta':'volte'} su ${n}${v/n>=.65?V([': peso massimo!',': la stazza conta!']):V([': leggeri e veloci vincono!',': meno chili, più vittorie!'])}`)}
+  if(m.short||A.length!==B.length){const s=m.short||(A.length<B.length?'A':'B');cur.push(V([`⚖️ ${TBc(s)} hanno giocato con uno in meno.`,`⚖️ ${TBc(s)} erano in inferiorità numerica.`]))}
+  return{A,B,sa,sb,res,tape,goals,mvp,ment,cur,boast};
+}
+function statsHtml(m){
+  const s=matchStats(m),mv=s.mvp;
+  const bar=([l,a,b,u])=>{const fa=a.avg,fb=b.avg,t=fa+fb||1,pa=Math.round(fa/t*100);const f=v=>Math.round(v);
+    return `<div class="tape"><div class="tl3"><b>${f(fa)}${u}</b><span>${l}</span><b>${f(fb)}${u}</b></div><div class="tbar"><i style="width:${pa}%"></i></div></div>`};
+  const wx=m.weather&&wxText(m.weather)?wxText(m.weather):'';
+  const P=i=>byId(i)||{id:i,name:i};
+  const award=mv?`<div class="mvpbox"><div class="award mvp"><button class="sface big mvp" data-say="${esc(s.boast(mv.i,mv.f).join('|'))}"><span class="crown">👑</span>${avatar(P(mv.i),'av2')}</button>
+    <button class="awtxt" data-why><span class="small mut">👑 Migliore in campo</span><b>${esc(nm(P(mv.i)))}</b><span class="whybtn">Perché lui? <i>▾</i></span></button></div><button class="howbtn" data-how>ℹ️ Come si sceglie il Migliore in campo</button>
+    <ul class="whylist" hidden>${mv.why.map(w=>`<li>${w}</li>`).join('')}</ul></div>`:'';
+  const ment=s.ment.length?`<h4 class="sth">Menzioni speciali</h4><div class="ments">${s.ment.map(x=>`<div class="ment"><button class="sface" data-say="${esc(s.boast(x.i,x.f).join('|'))}">${avatar(P(x.i),'av2')}</button><b class="mn">${esc(nm(P(x.i)))}</b><span class="mtag">${x.t}</span><div class="small mut">${x.d}</div></div>`).join('')}</div>`:'';
+  return `<div class="sthead"><button class="btn" data-stclose>← Indietro</button><b>Statistiche</b><span></span></div>
+  <div class="stbody">
+  <p class="small mut" style="text-align:center">${esc(fmtS(m.date))}${m.campo?' · '+esc(m.campo):''}</p>
+  <div class="stscore"><div><span class="tn a">BIANCHI</span><b>${s.sa}</b></div><span>–</span><div><b>${s.sb}</b><span class="tn b">SCURI</span></div></div>
+  ${scorersHtml(m,s.goals)}
+  <p class="stres">${s.res==='X'?'Pareggio!':s.res==='A'?'Vincono i Bianchi!':'Vincono gli Scuri!'}</p>
+  ${wx?`<p class="small mut" style="text-align:center">${esc(wx)}</p>`:''}
+  ${award}${ment}
+  <h4 class="sth">Bianchi contro Scuri</h4>${s.tape.map(bar).join('')}
+  <h4 class="sth">Curiosità</h4><ul class="stcur">${s.cur.map(c=>`<li>${c}</li>`).join('')}</ul>
+  ${mv||s.ment.length?'<p class="small mut" style="text-align:center;margin-top:14px">Tocca le faccine per sentire cosa dicono.</p>':''}
+  </div>`;
+}
+function openStats(m){let o=document.getElementById('stsheet');if(!o){o=document.createElement('div');o.id='stsheet';document.body.appendChild(o)}
+  o.innerHTML=`<div class="stpage">${statsHtml(m)}</div>`;o.hidden=false;o.scrollTop=0;document.body.classList.add('lock');
+  setTimeout(()=>{const mv=o.querySelector('.sface.big.mvp');if(mv)sayFace(mv)},700)}
+function closeStats(){const o=document.getElementById('stsheet');if(o){o.hidden=true;o.innerHTML=''}if(!document.querySelector('#psheet:not([hidden])'))document.body.classList.remove('lock')}
+function sayFace(b){b.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=pick((b.dataset.say||'Ciao!').split('|'));b.appendChild(t);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');setTimeout(()=>t.remove(),1800)}
+
 function askConfirm(html,yes,no){return new Promise(res=>{const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox">${html}<div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn" data-a="0">${no}</button><button class="btn pri" data-a="1">${yes}</button></div></div>`;
   d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b&&e.target!==d)return;d.remove();res(!!b&&b.dataset.a==='1')});document.body.appendChild(d)})}
 function logout(){pin='';admin=false;try{localStorage.removeItem('cm_pin')}catch(_){}render()}
@@ -989,6 +1208,7 @@ function placeTeam(team,form){
 /* ---------- trascinamento ---------- */
 let drag=null;
 document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.gpm'))return;
   const el=e.target.closest('[data-drag]');if(!el||!admin)return;
   e.preventDefault();
   const g=el.cloneNode(true);g.classList.add('ghost');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.width=el.offsetWidth+'px';document.body.appendChild(g);
@@ -1095,13 +1315,36 @@ function cheerSvg(o){if(typeof o==='string')o={...CHEERS[0],top:o,pp:o};const {t
 <path d="M31 71 Q40 73 49 71 L52 88 L42 89 L40 82 L38 89 L28 88Z" fill="${sh}" stroke="#111" stroke-width="1.6"/>
 <path d="M33 88 V117 M47 88 V117" stroke="${sk}" stroke-width="6" stroke-linecap="round"/><path d="M28 120 h10 M42 120 h10" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 120 h10 M42 120 h10" stroke="#111" stroke-width="7.5" stroke-linecap="round" opacity=".25"/>
 <circle cx="40" cy="31" r="11" fill="${sk}" stroke="#111" stroke-width="1.6"/>${H}<ellipse cx="35.5" cy="30.5" rx="2.3" ry="2.8" fill="#fff" stroke="#111" stroke-width=".8"/><circle cx="35.8" cy="31" r="1.5" fill="#3a2a1a"/><circle cx="36.3" cy="30.3" r=".5" fill="#fff"/><path d="M33 28.2 l-1.3 -1.3 M34.3 27.6 l-.6 -1.5 M35.8 27.5 l0 -1.6" stroke="#111" stroke-width=".7"/>${o.wink?`<path d="M42 31 q2.5 -2 5 0" stroke="#111" stroke-width="1.3" fill="none"/><path d="M46.5 30 l1.3 -1.2" stroke="#111" stroke-width=".7"/>`:`<ellipse cx="44.5" cy="30.5" rx="2.3" ry="2.8" fill="#fff" stroke="#111" stroke-width=".8"/><circle cx="44.2" cy="31" r="1.5" fill="#3a2a1a"/><circle cx="44.7" cy="30.3" r=".5" fill="#fff"/><path d="M47 28.2 l1.3 -1.3 M45.7 27.6 l.6 -1.5 M44.2 27.5 l0 -1.6" stroke="#111" stroke-width=".7"/>`}<path d="M36.5 36.2 q3.5 3.6 7 0 q-3.5 1.2 -7 0Z" fill="#e0245e" stroke="#a0153e" stroke-width=".6"/><circle cx="32.8" cy="34.6" r="2.2" fill="#ff7eb6" opacity=".55"/><circle cx="47.2" cy="34.6" r="2.2" fill="#ff7eb6" opacity=".55"/></svg>`}
+/* coriandoli: due cannoni dai lati, poi pioggia continua su tutta la pagina; non blocca i tocchi */
+function confetti(dur=90000){
+  let c=document.getElementById('confcv');if(!c){c=document.createElement('canvas');c.id='confcv';document.body.appendChild(c)}
+  const x=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);let W,H;
+  const fit=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
+  const cols=['#e6ff3a','#ffffff','#1e88e5','#d5392c','#1c7a3a','#f2c230','#ff7ac6','#111111'];
+  const low=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P=[];const mk=(px,py,vx,vy)=>P.push({x:px,y:py,vx,vy,w:6+Math.random()*6,h:4+Math.random()*5,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,f:Math.random()*6.3,vf:.08+Math.random()*.15,c:cols[Math.random()*cols.length|0],sw:Math.random()*6.3});
+  const shoot=(left)=>{for(let i=0;i<(low?40:110);i++){const a=(left?-1:1)*(.18+Math.random()*.42)-Math.PI/2*(left?-1:1)*0,sp=11+Math.random()*9;
+    const ang=left?(-Math.PI/2+.25+Math.random()*.55):(-Math.PI/2-.25-Math.random()*.55);mk(left?-5:W+5,H*.92,Math.cos(ang)*sp,Math.sin(ang)*sp)}};
+  shoot(true);shoot(false);setTimeout(()=>{shoot(true);shoot(false)},450);
+  const t0=performance.now();clearTimeout(confetti.st);cancelAnimationFrame(confetti.raf);
+  let last=t0;
+  const step=now=>{const dt=Math.min(2,(now-last)/16.7);last=now;const age=now-t0,ending=age>dur;
+    if(!ending&&age>1500&&P.length<(low?40:140)&&Math.random()<(low?.3:.9))mk(Math.random()*W,-12,(Math.random()-.5)*1.5,1+Math.random()*1.5);
+    x.clearRect(0,0,W,H);
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=.18*dt;p.vx*=Math.pow(.985,dt);p.vy=Math.min(p.vy,2.6+Math.sin(p.sw)*.6);p.sw+=.05*dt;
+      p.x+=(p.vx+Math.sin(p.sw)*.6)*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.f+=p.vf*dt;
+      if(p.y>H+20||p.x<-60||p.x>W+60){P.splice(i,1);continue}
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(p.f));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      if(p.c==='#ffffff'){x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;x.strokeRect(-p.w/2,-p.h/2,p.w,p.h)}x.restore()}
+    if(ending&&!P.length){x.clearRect(0,0,W,H);c.remove();removeEventListener('resize',fit);return}
+    confetti.raf=requestAnimationFrame(step)};
+  confetti.raf=requestAnimationFrame(step);
+}
 function party(a,b){
   const p=$('#party');const win=a>b?'Vincono i Bianchi!':b>a?'Vincono gli Scuri!':'Pareggio!';
   $('#party-msg').textContent=`${win}\nBianchi ${a} – ${b} Scuri`;$('#party-msg').style.whiteSpace='pre-line';
   $('#cheers').innerHTML=CHEERS.map(cheerSvg).join('');
-  p.querySelectorAll('.conf').forEach(x=>x.remove());
-  const cols=['#e6ff3a','#fff','#1e88e5','#d5392c','#1c7a3a'];
-  for(let i=0;i<60;i++){const c=document.createElement('span');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%5];c.style.animationDelay=(Math.random()*1.2)+'s';p.appendChild(c)}
+  p.querySelectorAll('.conf').forEach(x=>x.remove());confetti();
   p.hidden=false;clearTimeout(party.t);party.t=setTimeout(()=>p.hidden=true,4500);
 }
 document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').hidden=true});
@@ -1684,19 +1927,30 @@ document.addEventListener('click',async e=>{
     if(await put('matches/'+id,o)){$('#p-list').value='';$('#p-count').textContent='';toast(`Presenze salvate: ${ids.length}`+(r.unk.length?` (${r.unk.length} nuovi)`:''));location.hash='';window.scrollTo(0,0)}return;
   }
   if(d.inj){injSet.has(d.inj)?injSet.delete(d.inj):injSet.add(d.inj);renderPrep();return}
-  if(d.sc){const el=d.sc==='a'?$('#fa'):$('#fb');let v=(d.sc==='a'?scA:scB)+(+d.dv);if(v<0)v=0;if(v>99)v=99;if(d.sc==='a')scA=v;else scB=v;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');setTimeout(()=>el.textContent=v,200);return}
+  if(d.sc){const el=d.sc==='a'?$('#fa'):$('#fb');let v=(d.sc==='a'?scA:scB)+(+d.dv);if(v<0)v=0;if(v>99)v=99;if(d.sc==='a')scA=v;else scB=v;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');setTimeout(()=>el.textContent=v,200);paintGoals();return}
+  if(t.id==='r-gopen'){openGoals();return}
+  if(t.id==='r-stats'){const m=planned();if(!m)return;
+    if(seasonIdx(m)<STATS_MIN){const w=t.parentNode;w.querySelectorAll('.mbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='mbub';b.textContent=`Statistiche e Migliore in campo sono disponibili dalla ${STATS_MIN}ª partita della stagione in poi!`;w.appendChild(b);setTimeout(()=>b.remove(),3200);return}
+    STATS_AFTER=true;$('#r-save').click();return}
+  if('gclose' in d){closeGoals();return}
+  if(d.gp!==undefined){const m=planned();if(!m)return;const inA=(m.teamA||[]).includes(d.gp),t=inA?m.teamA:m.teamB;if(gSum(t,GOALS)<(inA?scA:scB))GOALS[d.gp]=(GOALS[d.gp]||0)+1;paintGoals();return}
+  if(d.gm!==undefined){GOALS[d.gm]=Math.max(0,(GOALS[d.gm]||0)-1);if(!GOALS[d.gm])delete GOALS[d.gm];paintGoals();return}
   if(d.rain!==undefined){rainSel=d.rain;document.querySelectorAll('[data-rain]').forEach(b=>b.classList.toggle('on',b.dataset.rain===rainSel));return}
   if(t.id==='r-save'||t.id==='r-skip'){
     const m=planned();if(!m)return;
     if(t.id==='r-save'){const a=scA,b=scB;
-      if(!await askConfirm(`<b style="font-size:20px">Bianchi ${a} – ${b} Scuri</b><p>Confermi il risultato?</p><p class="small">Una volta salvati, <b>risultato e formazione non si potranno più modificare</b> e la partita entra in classifica.</p>`,'Sì, salva','Annulla'))return}
+      {const ga=gSum(m.teamA,GOALS),gb=gSum(m.teamB,GOALS);const bad=[];if(ga&&ga!==a)bad.push(`Bianchi ${ga} su ${a}`);if(gb&&gb!==b)bad.push(`Scuri ${gb} su ${b}`);
+       if(bad.length){STATS_AFTER=false;toast('Marcatori incompleti ('+bad.join(', ')+'): completali oppure azzerali');openGoals();return}}
+      const sa=STATS_AFTER;STATS_AFTER=false;t.dataset.st=sa?'1':'';
+      if(!await askConfirm(`<b style="font-size:20px">Bianchi ${a} – ${b} Scuri</b><p>${sa?'Per vedere statistiche e Migliore in campo la partita va salvata. Il risultato è confermato?':'Confermi il risultato?'}</p><p class="small">Una volta salvati, <b>risultato e formazione non si potranno più modificare</b> e la partita entra in classifica.</p>`,sa?'Sì, salva e vai':'Sì, salva','Annulla'))return}
     const base={...(wxOf(m)||{})};delete base.fc;
     if(rainSel==='1'&&!/Pioggia|Temporale/.test(base.sky||''))base.sky='Pioggia';
     if(rainSel==='0'&&/Pioggia|Temporale|Pioviggine/.test(base.sky||''))base.sky='Nuvoloso';
-    let o={...m,weather:base,short:$('#r-short').value,updated:Date.now()};
+    const gl={},G0=goalsFromGL();Object.entries(G0).forEach(([i,n])=>{if(n>0&&[...(m.teamA||[]),...(m.teamB||[])].includes(i))gl[i]=n});
+    let o={...m,weather:base,short:$('#r-short').value,goals:gl,updated:Date.now()};
     if(t.id==='r-save')o={...o,scoreA:scA,scoreB:scB,status:'played'};
     if(t.id==='r-skip'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi? Tocca di nuovo';return}o.status='cancelled'}
-    if(await put('matches/'+m.id,o)){if(t.id==='r-save')party(scA,scB);else toast('Partita segnata come saltata')}
+    if(await put('matches/'+m.id,o)){if(t.id==='r-save'){if(t.dataset.st==='1'){confetti();setTimeout(()=>openStats(M.find(x=>x.id===m.id&&x.status==='played')||o),700)}else party(scA,scB)}else toast('Partita segnata come saltata')}
     return;
   }
   if(d.mdel){if(d.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi?';return}await del('matches/'+d.mdel);return}
@@ -1709,6 +1963,13 @@ document.addEventListener('click',async e=>{
   if(d.pedit){delete AVTMP[d.pedit];delete AVOPEN[d.pedit];delete SHOWTMP[d.pedit];editing=d.pedit;renderPlayers();return}
   if('pcancel' in d){editing=null;renderGlist();return}
   if(d.phpick){const box=document.querySelector(`[data-phbox="${CSS.escape(d.phpick)}"]`);if(box)box.hidden=!box.hidden;return}
+  if(d.mstats){const m=M.find(x=>x.id===d.mstats);if(!m)return;
+    if(seasonIdx(m)<STATS_MIN){const w=t.parentNode;w.querySelectorAll('.mbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='mbub';b.textContent=`Le statistiche sono disponibili dalla ${STATS_MIN}ª partita della stagione in poi!`;w.appendChild(b);setTimeout(()=>b.remove(),3200);return}
+    openStats(m);return}
+  if('stclose' in d){closeStats();return}
+  if(t.classList.contains('sface')){sayFace(t);return}
+  if('how' in d){showInfo('<h3 style="margin-top:0">Come si sceglie</h3>'+MVP_RULES);return}
+  if('why' in d){const l=t.closest('.mvpbox').querySelector('.whylist');l.hidden=!l.hidden;t.classList.toggle('open',!l.hidden);return}
   if(d.psort){PSORT=d.psort;renderPlayers();return}
   if(d.pshow){const p=byId(d.id);if(d.pshow==='foto'&&!PHRE.test(p&&p.photo||'')){toast('Prima carica una foto');return}SHOWTMP[d.id]=d.pshow;t.closest('.showrow').querySelectorAll('[data-pshow]').forEach(b=>b.classList.toggle('pri',b.dataset.pshow===d.pshow));return}
   if(d.avopen){const id=d.avopen;AVOPEN[id]=!AVOPEN[id];const pc=t.closest('.pc');const old=pc.querySelector('.avpanel');if(old)old.remove();if(AVOPEN[id])pc.querySelector('.showrow').insertAdjacentHTML('afterend',avPanel(id));t.textContent='✏️ '+(AVOPEN[id]?'Chiudi avatar':'Modifica avatar');return}
