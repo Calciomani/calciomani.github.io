@@ -367,7 +367,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .rainq[hidden]{display:none}.rainq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .rainq button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:14px}
 .rainq button.on{background:#1e88e5;color:#fff;border-color:#1e88e5}
-.party{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:grid;place-items:center;overflow:hidden}
+.party{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:grid;place-items:center;overflow:hidden}
 .party[hidden]{display:none}
 #l-reset[hidden]{display:none!important}
 .party .msg{position:absolute;top:14%;left:0;right:0;text-align:center;color:#fff;font:700 40px/1.05 "Barlow Condensed",sans-serif;text-shadow:0 2px 6px #000;padding:0 12px}
@@ -398,7 +398,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   <div class="rainq" id="r-rain"><span class="small mut" style="flex-basis:100%">Le previsioni davano possibile pioggia: ha piovuto o piovigginato durante la partita?</span><button data-rain="0">No</button><button data-rain="1">Sì</button><span class="small mut" id="r-wxinfo" style="flex-basis:100%"></span></div>
   <div class="row"><button class="btn pri" id="r-save">Salva risultato</button></div>
 </div>
-<div class="party" id="party" hidden><div class="msg" id="party-msg"></div><div class="cheers" id="cheers"></div></div>
+<div class="party" id="party" hidden><button class="pclose" data-pclose aria-label="Chiudi">✕</button><div class="msg" id="party-msg"></div><div class="pfoot"><div class="cheers" id="cheers"></div><span class="mstw pstw"><button class="btn pri pbig" id="p-stats">👑 Guarda il Migliore in campo e le statistiche</button></span></div></div>
 
 <style>
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
@@ -407,6 +407,9 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
 .tbl td:first-child{font:700 18px "Barlow Condensed",sans-serif;width:28px;text-align:center}
 .who{display:flex;gap:8px;align-items:center}
+.tbl th,.tbl td{white-space:nowrap}.tbl td:nth-child(2){white-space:normal;width:100%}.tbl .who .small{font-size:11px;line-height:1.2;display:block}
+.tbl th.vnp,.tbl td.vnp{text-align:center;padding-left:2px;padding-right:2px;width:22px;font-size:14px}.tbl td.vnp.v{color:#1c7a3a;font-weight:700}.tbl td.vnp.p{color:#d5392c}
+@media (max-width:400px){.tbl{font-size:14px}.tbl td{padding:7px 3px}.tbl th{padding:6px 3px}.who .av{width:30px;height:30px}}
 .who .av{width:34px;height:34px;font-size:14px;border-width:2px;border-color:var(--line)}
 .who b{display:block;line-height:1.2}
 .pts{font:700 22px "Barlow Condensed",sans-serif}
@@ -436,10 +439,15 @@ body.lock{overflow:hidden}
 .grow{display:flex;align-items:center;gap:4px;padding:2px 0;border-bottom:1px solid var(--line)}.grow .gnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px Fredoka,sans-serif}.grow.on .gnm{color:var(--pitch)}
 .grow button{width:30px;height:30px;flex:none;padding:0;border-radius:8px;border:2px solid #111;background:#fff;color:#111;font:700 17px/1 Fredoka,sans-serif}.grow button[disabled]{opacity:.3}.grow .gn{width:16px;text-align:center;font:700 15px Fredoka,sans-serif}
 .rbtns .mbub{top:calc(100% + 10px);bottom:auto;left:auto;right:0}.rbtns .mbub::after{top:auto;bottom:100%;left:auto;right:22px;border-top-color:transparent;border-bottom-color:#111}
-#confcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400}#party{pointer-events:none}
+#confcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400}
+.party .pfoot{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 12px}
+.party .pbig{font-size:18px;padding:14px 20px;border:3px solid #111;box-shadow:4px 4px 0 #111;max-width:340px;line-height:1.25;animation:pbig 1.2s ease-in-out infinite alternate}
+@keyframes pbig{to{transform:scale(1.05)}}
+.party .pstw .mbub{bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);animation:none}
+.party .pclose{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:42px;height:42px;border-radius:50%;border:3px solid #111;background:#fff;color:#111;font:700 20px/1 Fredoka,sans-serif;z-index:2}
 .rbtns{justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.scorers2{margin:8px 0 4px}.sth2{text-align:center;margin:0 0 4px;font:400 17px Bangers,sans-serif;letter-spacing:1px}.scols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scols>div{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 14px Fredoka,sans-serif;text-align:center}.scols .gt{margin-bottom:3px}.balls{font-size:12px;white-space:nowrap}
 .scorers{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:6px 0;font:600 14px Fredoka,sans-serif}.scorers .sa{text-align:right}.scorers .sb{text-align:left}.scorers>span{font-size:13px;padding-top:1px}
-#gsheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain}#gsheet[hidden]{display:none}#gsheet .sthead .btn.pri{padding:6px 14px}#gsheet .gcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}#gsheet .ghd .gt{display:none}#gsheet .ghd{justify-content:center}#gsheet .grow{gap:3px}#gsheet .grow button{width:28px;height:28px}
+#gsheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain}#gsheet[hidden]{display:none}#gsheet .sthead .btn.pri{padding:6px 14px}#gsheet .gcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}#gsheet .gcol{border:3px solid #111;border-radius:14px;padding:6px 6px 8px;box-shadow:3px 3px 0 #111}#gsheet .gcol.ca{background:#fff;color:#111}#gsheet .gcol.cb{background:#1f2328;color:#fff}#gsheet .gcol.cb .grow{border-bottom-color:rgba(255,255,255,.15)}#gsheet .gcol.ca .grow{border-bottom-color:#e6e6e6}#gsheet .gcol.cb .grow.on .gnm{color:#7ee08f}#gsheet .gcol.ca .grow.on .gnm{color:#1c7a3a}#gsheet .gcol .grow:last-child{border-bottom:0}#gsheet .ghd .gt{display:inline-block!important}#gsheet .ghd{justify-content:space-between!important;padding:0 2px 4px}#gsheet .gcol.cb .gct{color:#bbb}#gsheet .gcol.cb .gct.ok{color:#7ee08f}#gsheet .grow .gnm{font-size:13px}#gsheet .grow button{width:26px;height:26px;font-size:16px}#gsheet .gcol.cb .gt.b{border:1px solid #fff}#gsheet .ghd .gt{display:none}#gsheet .ghd{justify-content:center}#gsheet .grow{gap:3px}#gsheet .grow button{width:28px;height:28px}
 .gsc{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-top:8px}.gsc>div{display:flex;flex-direction:column;align-items:center;gap:2px}.gsc b{font:400 52px/1 Bangers,sans-serif}.gsc>span{font:400 36px Bangers,sans-serif}.gsc .tn{font:400 16px Bangers,sans-serif;letter-spacing:1px;padding:2px 10px;border-radius:6px}.gsc .tn.a{background:#fff;color:#111;border:2px solid #111}.gsc .tn.b{background:#111;color:#fff;border:2px solid #111}
 #stsheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain}#stsheet[hidden]{display:none}
 .stpage{max-width:560px;min-height:100%;margin:0 auto;background:var(--card);color:var(--ink);padding:0 14px 40px}
@@ -453,6 +461,7 @@ body.lock{overflow:hidden}
 .sface .crown{position:absolute;top:-4px;font-size:20px;z-index:2;animation:crown 1.6s ease-in-out infinite}.sface.mvp .av2{box-shadow:0 0 0 3px #f2c230;border-radius:50%}
 .sface.big{width:auto;padding:0;animation:sbob 1.8s ease-in-out infinite}.sface.big .av2{width:70px;height:70px}
 .sface.hop{animation:shop .5s ease}.award{position:relative}.stpage .bub2{border:2px solid #111;box-shadow:2px 2px 0 #111;font-size:15px;padding:3px 10px;border-radius:12px}
+.nomvp{margin:16px auto 8px;max-width:340px;text-align:center;border:2px dashed var(--mut);border-radius:14px;padding:10px 12px}
 .mvpbox{margin:56px 0 8px;display:flex;flex-direction:column;align-items:center}.mvpbox .award{margin:0}.sface.big .bub2{bottom:calc(100% + 12px);top:auto;left:-4px;transform:none}
 .awtxt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;padding:0;color:#111;text-align:left;cursor:pointer;font:inherit}.awtxt b{font-size:18px}.whybtn{font:600 13px Fredoka,sans-serif;text-decoration:underline;color:#6b4e00}.whybtn i{display:inline-block;font-style:normal;transition:transform .2s}.awtxt.open .whybtn i{transform:rotate(180deg)}
 .mstw{position:relative;display:inline-block}.mbub{position:absolute;bottom:calc(100% + 10px);left:0;width:230px;background:#fff;color:#111;border:2px solid #111;border-radius:12px;box-shadow:2px 2px 0 #111;padding:6px 10px;font:600 13px/1.3 Fredoka,sans-serif;z-index:20;animation:mbub 3.2s ease forwards}.mbub::after{content:'';position:absolute;left:22px;top:100%;border:8px solid transparent;border-top-color:#111}
@@ -621,6 +630,7 @@ const MVP_RULES=`<p><b>👑 Migliore in campo.</b> Si sceglie solo tra i giocato
 <li><b>Imbattibile:</b> +1,2 se arriva a 4 o più vittorie di fila.</li>
 <li><b>Sulla carta meno quotato:</b> fino a +1,5 se il suo indice era sotto la media della partita.</li>
 <li><b>Indice guadagnato:</b> +1 ogni 40 punti di indice bilanciamento presi in questa partita.</li></ul>
+<p><b>Senza marcatori</b> (risultato salvato ma gol non assegnati) il Migliore in campo non viene assegnato, perché senza i gol la scelta non sarebbe giusta; le altre statistiche restano.</p>
 <p>Vince chi ha più punti, ma serve almeno un'impresa vera (un gol, la bestia nera, la fine del digiuno, il debutto o la serie): se nessuno l'ha fatta, il Migliore in campo non viene assegnato.</p>
 <p><b>Menzioni speciali.</b> Al massimo 3 giocatori di tutte e due le squadre, con gli stessi punti; per chi perde conta anche il <b>gol della bandiera</b> (+1). Compaiono solo se c'è qualcosa di speciale da raccontare.</p>`;
 function showInfo(html){const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox infobox">${html}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-a="1">Ho capito</button></div></div>`;
@@ -806,7 +816,7 @@ function renderTable(){
   const ids=Object.keys(tab).filter(i=>tab[i].pg>0);
   const sorter=(a,b)=>tab[b].pt-tab[a].pt||tab[b].pg-tab[a].pg||rating(b)-rating(a);
   const q=ids.filter(i=>tab[i].pg>=min).sort(sorter),o=ids.filter(i=>tab[i].pg<min).sort(sorter);
-  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th>V-N-P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${(p&&!usePh(p)?avatarSvg(avOf(p),'av av2'):avatar(p))}<div><b>${esc(nm(p))}</b><span class="small mut">${role(i)?esc(role(i))+' · ':''}Indice bilanciamento (Elo) ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td>${r.v}-${r.n}-${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
+  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th class="vnp">V</th><th class="vnp">N</th><th class="vnp">P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${(p&&!usePh(p)?avatarSvg(avOf(p),'av av2'):avatar(p))}<div><b>${esc(nm(p))}</b><span class="small mut">${role(i)?esc(role(i))+' · ':''}Indice bilanciamento (Elo) ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td class="vnp v">${r.v}</td><td class="vnp">${r.n}</td><td class="vnp p">${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
   $('#c-table').innerHTML=q.length?tbl(q):'<p class="mut">Ancora nessuna partita: il pallone è fermo a centrocampo ⚽</p>';
   $('#c-occ').innerHTML=o.length?`<h3 style="margin:18px 0 6px">Occasionali</h3><p class="small mut">Meno di ${min} presenze su ${n}.</p>`+tbl(o):'';
 }
@@ -904,7 +914,7 @@ function renderSettings(){
   ${S('3. Punteggio')}<p>Per ogni partita giocata ogni giocatore riceve:</p><p><b>Vittoria 3 punti · Pareggio 2 punti · Sconfitta 1 punto · Assenza 0 punti</b></p><p>Il punto assegnato per la sconfitta premia la partecipazione: poiché le squadre cambiano ogni settimana, sul lungo periodo ottiene più punti chi gioca con maggiore continuità e contribuisce più spesso alla vittoria della propria squadra.</p></div>
   ${S('4. Classifica e stagioni')}<p>La classifica è ordinata per punti totali. In caso di parità prevale chi ha giocato più partite e, successivamente, chi ha l'indice bilanciamento (Elo) più alto.</p><p>Fino al ${esc(from)} è in corso un periodo di prova, utile a calibrare i valori: le partite confluiscono in una classifica di prova. Da quella data parte la classifica ufficiale della stagione 2026/27.</p><p>Dalla stagione successiva il campionato va dall'ultimo giovedì di settembre al primo giovedì di luglio e il cambio di stagione avviene automaticamente. Le partite giocate fuori da questo periodo sono considerate amichevoli: non assegnano punti in classifica ma contano per presenze e indice bilanciamento (Elo). A ogni nuova stagione i punti ripartono da zero; presenze e indice bilanciamento (Elo) vengono mantenuti.</p><p>Per entrare nella classifica principale occorre aver giocato almeno il ${pc}% delle partite ufficiali della stagione; gli altri giocatori compaiono nella sezione "Occasionali".</p></div>
   ${S('5. Indice bilanciamento (Elo)')}<p>L'indice bilanciamento è il valore Elo di ogni giocatore, un indice di forza individuale. Il sistema è stato ideato negli anni '60 dal fisico Arpad Elo per gli scacchi ed è tuttora utilizzato per la classifica mondiale della FIDE e in molti altri sport.</p><p><b>Principio.</b> Prima di ogni partita il confronto tra i valori indica quale squadra è favorita. Dopo la partita il risultato viene confrontato con questa previsione: chi ottiene più del previsto guadagna punti Elo, chi ottiene meno ne perde. Battere un avversario più forte fa guadagnare molto; battere un avversario più debole fa guadagnare poco.</p><p><b>Applicazione alle partite a squadre.</b> Per ogni squadra si calcola la media dei valori dei suoi giocatori. Dopo la partita ogni giocatore riceve la stessa variazione della propria squadra, con queste regole:</p><ul style="margin:6px 0 8px;padding-left:18px;line-height:1.5"><li>la variazione massima per partita è di 32 punti, raddoppiata nelle prime 5 partite di ciascun giocatore per calibrare rapidamente i nuovi;</li><li>vittorie con 2-3 gol di scarto valgono 1,25 volte, con 4 o più gol di scarto 1,5 volte;</li><li>in caso di inferiorità numerica (squadre dispari in formazione, oppure un infortunio segnalato a fine partita), la squadra con meno giocatori non perde valore e chi la batte guadagna la metà.</li></ul><p><b>Valori di partenza.</b> I valori iniziali sono stati stimati prima dell'avvio del sistema sulla base dello storico delle partite del gruppo, su una scala da 800 a 1200 punti (1000 è il valore medio). Da quel momento vengono aggiornati esclusivamente in base ai risultati: dopo una decina di partite dipendono quasi interamente dalle partite giocate.</p><p><b>Utilizzo.</b> Il valore Elo serve a proporre squadre equilibrate e come ultimo criterio di spareggio in classifica. Non modifica i punti della classifica.</p></div>
-  ${S('6. Marcatori e statistiche')}<p>Dopo il risultato, il pulsante <b>⚽ Marcatori</b> apre la finestra in cui assegnare i gol con + e −. È facoltativo, ma se si compila il totale deve tornare con il risultato. I marcatori si segnano al momento del salvataggio.</p><p>Le <b>statistiche</b> di ogni partita (pulsante 📊 in Classifica) compaiono dalla ${STATS_MIN}ª partita della stagione, per avere abbastanza dati.</p>${MVP_RULES}</div>
+  ${S('6. Marcatori e statistiche')}<p>Dopo il risultato, il pulsante <b>⚽ Marcatori</b> apre la finestra in cui assegnare i gol con + e −. È facoltativo, ma se si compila il totale deve tornare con il risultato. I marcatori si segnano al momento del salvataggio.</p><p>Dopo il salvataggio, durante la festa, compare il pulsante <b>👑 Guarda il Migliore in campo e le statistiche</b>; poi le <b>statistiche</b> di ogni partita restano sul pulsante 📊 in Classifica. Compaiono dalla ${STATS_MIN}ª partita della stagione, per avere abbastanza dati.</p>${MVP_RULES}</div>
   ${S('7. Campi e stagioni')}<p>La grafica del campo cambia automaticamente in base al campo indicato nella lista (il campo G. Mora ha una grafica dedicata) e in base al periodo dell'anno.</p></div>
   ${S('8. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Il risultato si salva solo dopo una conferma. Da quel momento la formazione è definitiva; il punteggio si può ancora correggere per 24 ore dall'inizio della partita, poi diventa definitivo anche quello. Eventuali errori successivi vengono corretti solo dall'amministratore. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
   ${S('9. Privacy')}<p>Calciomani è un'app amatoriale e senza scopo di lucro, creata per organizzare le partite del gruppo di calcetto del giovedì. Il gestore dell'app è l'amministratore del gruppo, contattabile all'indirizzo indicato nella sezione Contatti.</p><p><b>Dati trattati.</b> Nome o soprannome, ruolo, eventuali dati facoltativi della scheda (età, altezza, peso, mestiere), avatar disegnato o foto, presenze, risultati, classifica e indice bilanciamento. Il numero di cellulare, se inserito, è visibile solo ai senatori e serve unicamente per contattarsi su WhatsApp.</p><p><b>Finalità.</b> Organizzare le partite, comporre squadre equilibrate e tenere la classifica del gruppo. I dati non vengono venduti, ceduti o usati per pubblicità.</p><p><b>Foto.</b> La foto è facoltativa e viene pubblicata solo se la carica l'interessato o con il suo consenso; in alternativa si usa l'avatar disegnato.</p><p><b>Cookie e memoria del dispositivo.</b> L'app non usa cookie né strumenti di statistica, pubblicità o profilazione. Sul dispositivo dei senatori viene memorizzato solo il PIN, per evitare di reinserirlo a ogni accesso: si tratta di uno strumento tecnico necessario al funzionamento e si cancella toccando il pulsante "Senatore ✓". I caratteri grafici e le librerie sono ospitati sul sito stesso.</p><p><b>Dove sono i dati.</b> Il sito è pubblicato su GitHub Pages; i dati sono conservati su Supabase. Le previsioni meteo sono richieste a Open-Meteo indicando solo la posizione del campo.</p><p><b>I tuoi diritti.</b> Puoi chiedere in qualsiasi momento di vedere, correggere o cancellare i tuoi dati (ad esempio togliere la foto o il nome) scrivendo a <a href="mailto:calciomanigenova@gmail.com">calciomanigenova@gmail.com</a>. Resta salvo il diritto di reclamo al Garante per la protezione dei dati personali.</p></div>
@@ -923,7 +933,8 @@ function route(){
   const ok=(document.body.classList.contains('guest')?['home','classifica','hof','gestione']:['home','classifica','hof','giocatori','gestione']).includes(v)?v:'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
-  window.scrollTo(0,0);
+  /* torna in cima solo quando si cambia pagina, non a ogni aggiornamento */
+  if(route.last!==ok){if(route.last!==undefined)window.scrollTo(0,0);route.last=ok}
 }
 addEventListener('hashchange',route);route();
 
@@ -958,18 +969,17 @@ function paintGoals(){
   const m=planned(),box=$('#r-goalrows');if(!box)return;
   const gs=document.getElementById('gsheet');
   if(!admin||!m||!(m.teamA||[]).length){box.innerHTML='';if(gs&&!gs.hidden)closeGoals();return}
-  const stb=`<button class="btn" id="r-stats">📊 Statistiche e Migliore in campo</button>`;
-  if(scA+scB===0){box.innerHTML=`<div class="row rbtns"><span class="mstw">${stb}</span></div>`;if(gs&&!gs.hidden)closeGoals();return}
+  if(scA+scB===0){box.innerHTML='';if(gs&&!gs.hidden)closeGoals();return}
   const all=[...(m.teamA||[]),...(m.teamB||[])];Object.keys(GOALS).forEach(i=>{if(!all.includes(i)||!(GOALS[i]>0))delete GOALS[i]});
   [[m.teamA||[],scA],[m.teamB||[],scB]].forEach(([t,sc])=>{while(gSum(t,GOALS)>sc){const top=t.filter(i=>GOALS[i]>0).sort((x,y)=>GOALS[y]-GOALS[x])[0];if(!top)break;GOALS[top]--;if(!GOALS[top])delete GOALS[top]}});
   const ga=gSum(m.teamA,GOALS),gb=gSum(m.teamB,GOALS),part=(ga&&ga!==scA)||(gb&&gb!==scB);
-  box.innerHTML=`<div class="row rbtns"><button class="btn" id="r-gopen">⚽ Marcatori</button><span class="mstw">${stb}</span></div>${scorersHtml(m,GOALS)}${part?'<p class="small" style="text-align:center;color:var(--red);margin:2px 0">Marcatori incompleti</p>':''}`;
+  box.innerHTML=`<div class="row rbtns"><button class="btn" id="r-gopen">⚽ Marcatori</button></div>${scorersHtml(m,GOALS)}${part?'<p class="small" style="text-align:center;color:var(--red);margin:2px 0">Marcatori incompleti</p>':''}`;
   if(gs&&!gs.hidden)gs.innerHTML=goalSheetHtml(m);
 }
 function goalSheetHtml(m){
   const ord=k=>{const t=(k==='A'?m.teamA:m.teamB)||[],sl=slots(m,k).filter(i=>i&&t.includes(i));return [...sl,...t.filter(i=>!sl.includes(i))]};
   const col=(t,sc,lab,cls)=>{const g=gSum(t,GOALS),full=g>=sc;
-    return `<div class="gcol"><div class="ghd"><b class="gt ${cls}">${lab}</b><span class="gct${g===sc?' ok':''}">${g}/${sc}</span></div>${sc?t.map(i=>{const n=GOALS[i]||0;return `<div class="grow${n?' on':''}"><span class="gnm">${esc(nm(byId(i)||{name:i}))}</span><button data-gm="${esc(i)}"${n?'':' disabled'} aria-label="Togli un gol">−</button><b class="gn">${n}</b><button data-gp="${esc(i)}"${full?' disabled':''} aria-label="Aggiungi un gol">+</button></div>`}).join(''):'<span class="small mut">nessun gol</span>'}</div>`};
+    return `<div class="gcol c${cls}"><div class="ghd"><b class="gt ${cls}">${lab}</b><span class="gct${g===sc?' ok':''}">${g}/${sc}</span></div>${sc?t.map(i=>{const n=GOALS[i]||0;return `<div class="grow${n?' on':''}"><span class="gnm">${esc(nm(byId(i)||{name:i}))}</span><button data-gm="${esc(i)}"${n?'':' disabled'} aria-label="Togli un gol">−</button><b class="gn">${n}</b><button data-gp="${esc(i)}"${full?' disabled':''} aria-label="Aggiungi un gol">+</button></div>`}).join(''):'<span class="small mut">nessun gol</span>'}</div>`};
   const ok=gSum(m.teamA,GOALS)===scA&&gSum(m.teamB,GOALS)===scB;
   return `<div class="stpage"><div class="sthead"><button class="btn" data-gclose>← Indietro</button><b>⚽ Marcatori</b><button class="btn pri" data-gclose>Fatto</button></div>
   <div class="gsc"><div><span class="tn a">BIANCHI</span><b>${scA}</b></div><span>–</span><div><span class="tn b">SCURI</span><b>${scB}</b></div></div>
@@ -1026,11 +1036,14 @@ function matchStats(m){
   /* migliore in campo: solo dalla squadra che ha vinto (col pareggio da tutte e due) */
   const pool=res==='X'?[...A,...B]:(res==='A'?A:B);
   const cand=pool.map(score).filter(c=>c.key).sort((x,y)=>y.sc-x.sc);
-  const mvp=cand[0]||null;
+  const noSc=(sa+sb)>0&&!Object.keys(goals).some(i=>goals[i]>0&&(A.includes(i)||B.includes(i)));
+  const mvp=noSc?null:(cand[0]||null);
   if(mvp){const r0=rp[mvp.i]!=null?rp[mvp.i]:rating(mvp.i);mvp.why=mvp.f.map(x=>x.d);if((avgAll-r0)>=50)mvp.why.push('sulla carta era tra i meno quotati');const d=dl[mvp.i]||0;if(d>=1)mvp.why.push(`+${Math.round(d)} indice bilanciamento`)}
   /* menzioni speciali: massimo 3, da tutte e due le squadre, solo con imprese vere */
-  const ment=[...A,...B].filter(i=>!mvp||i!==mvp.i).map(score).filter(c=>c.f.some(x=>x.k!=='under')).sort((x,y)=>y.sc-x.sc).slice(0,3)
+  const ment=(()=>{const all=[...A,...B].filter(i=>!mvp||i!==mvp.i).map(score).filter(c=>c.f.some(x=>x.k!=='under')).sort((x,y)=>y.sc-x.sc)
     .map(c=>{const top=c.f.find(x=>x.k==='band')||c.f.filter(x=>x.k!=='under').sort((x,y)=>y.sc-x.sc)[0];return{i:c.i,t:top.t,d:c.f.map(x=>x.d).join(' · '),f:c.f}});
+    const out=[],seen=new Set();all.forEach(x=>{if(out.length<3&&!seen.has(x.t)){out.push(x);seen.add(x.t)}});
+    all.forEach(x=>{if(out.length<3&&!out.includes(x))out.push(x)});return out})();
   /* frasi da vanto in base all'impresa */
   const boast=(i,f)=>{const s=[];f.forEach(x=>{
     if(x.k==='gol')s.push(...(x.g>=3?[`${x.g} gol, chiamatemi bomber!`,`${NAMES[x.g]||x.g+' gol'}, roba da Champions!`,'Il pallone mi cerca, che ci posso fare?']:x.g===2?['Doppietta, e domani pure!','Due gol, e non mi sono neanche scaldato','Ho fatto il doppio dei gol di tutti voi']:['Gol da campione!','Avete visto che gol?','Un gol è un gol, segnatevelo!']));
@@ -1074,7 +1087,7 @@ function matchStats(m){
   {let n=0,v=0;upto.forEach(x=>{const w=t=>{const a=(t||[]).map(i=>num((byId(i)||{}).weight)).filter(Boolean);return a.length>=Math.max(1,(t||[]).length*.7)?a.reduce((p,q)=>p+q,0)/a.length:null};const wa=w(x.teamA),wb=w(x.teamB),xa=+x.scoreA||0,xb=+x.scoreB||0;if(wa==null||wb==null||Math.abs(wa-wb)<1||xa===xb)return;n++;if((wa>wb)===(xa>xb))v++});
     if(n>=5&&(v/n>=.65||v/n<=.35))cur.push(`⚖️ La squadra più pesante ha vinto ${v} ${v===1?'volta':'volte'} su ${n}${v/n>=.65?V([': peso massimo!',': la stazza conta!']):V([': leggeri e veloci vincono!',': meno chili, più vittorie!'])}`)}
   if(m.short||A.length!==B.length){const s=m.short||(A.length<B.length?'A':'B');cur.push(V([`⚖️ ${TBc(s)} hanno giocato con uno in meno.`,`⚖️ ${TBc(s)} erano in inferiorità numerica.`]))}
-  return{A,B,sa,sb,res,tape,goals,mvp,ment,cur,boast};
+  return{A,B,sa,sb,res,tape,goals,mvp,ment,cur,boast,noSc};
 }
 function statsHtml(m){
   const s=matchStats(m),mv=s.mvp;
@@ -1093,7 +1106,7 @@ function statsHtml(m){
   ${scorersHtml(m,s.goals)}
   <p class="stres">${s.res==='X'?'Pareggio!':s.res==='A'?'Vincono i Bianchi!':'Vincono gli Scuri!'}</p>
   ${wx?`<p class="small mut" style="text-align:center">${esc(wx)}</p>`:''}
-  ${award}${ment}
+  ${award}${s.noSc?`<div class="nomvp">👑 <b>Migliore in campo non assegnato</b><br><span class="small">I marcatori non sono stati segnati: senza i gol non si può scegliere in modo giusto.</span></div>`:''}${ment}
   <h4 class="sth">Bianchi contro Scuri</h4>${s.tape.map(bar).join('')}
   <h4 class="sth">Curiosità</h4><ul class="stcur">${s.cur.map(c=>`<li>${c}</li>`).join('')}</ul>
   ${mv||s.ment.length?'<p class="small mut" style="text-align:center;margin-top:14px">Tocca le faccine per sentire cosa dicono.</p>':''}
@@ -1358,14 +1371,19 @@ function confetti(dur=90000){
     confetti.raf=requestAnimationFrame(step)};
   confetti.raf=requestAnimationFrame(step);
 }
-function party(a,b){
+function party(a,b,mid){
   const p=$('#party');const win=a>b?'Vincono i Bianchi!':b>a?'Vincono gli Scuri!':'Pareggio!';
   $('#party-msg').textContent=`${win}\nBianchi ${a} – ${b} Scuri`;$('#party-msg').style.whiteSpace='pre-line';
   $('#cheers').innerHTML=CHEERS.map(cheerSvg).join('');
   p.querySelectorAll('.conf').forEach(x=>x.remove());confetti();
-  p.hidden=false;clearTimeout(party.t);party.t=setTimeout(()=>p.hidden=true,4500);
+  p.dataset.mid=mid||'';$('#p-stats').parentNode.hidden=!mid;p.querySelectorAll('.mbub').forEach(x=>x.remove());
+  p.hidden=false;clearTimeout(party.t);if(!mid)party.t=setTimeout(()=>p.hidden=true,4500);
 }
-document.addEventListener('click',e=>{if(e.target.closest('#party'))$('#party').hidden=true});
+document.addEventListener('click',e=>{const p=$('#party');if(p.hidden||!e.target.closest('#party'))return;
+  if(e.target.closest('#p-stats')){const m=M.find(x=>x.id===p.dataset.mid);if(!m)return;
+    if(seasonIdx(m)<STATS_MIN){const w=$('#p-stats').parentNode;w.querySelectorAll('.mbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='mbub';b.textContent=`Statistiche e Migliore in campo sono disponibili dalla ${STATS_MIN}ª partita della stagione in poi!`;w.appendChild(b);setTimeout(()=>b.remove(),3200);return}
+    p.hidden=true;openStats(m);return}
+  if(e.target.closest('[data-pclose]')||!e.target.closest('.pfoot'))p.hidden=true});
 /* ---------- Baffo ---------- */
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
 const CHANGELOG=[
@@ -1968,7 +1986,7 @@ document.addEventListener('click',async e=>{
     let o={...m,weather:base,short:$('#r-short').value,goals:gl,updated:Date.now()};
     if(t.id==='r-save')o={...o,scoreA:scA,scoreB:scB,status:'played'};
     if(t.id==='r-skip'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi? Tocca di nuovo';return}o.status='cancelled'}
-    if(await put('matches/'+m.id,o)){if(t.id==='r-save'){if(t.dataset.st==='1'){confetti();setTimeout(()=>openStats(M.find(x=>x.id===m.id&&x.status==='played')||o),700)}else party(scA,scB)}else toast('Partita segnata come saltata')}
+    if(await put('matches/'+m.id,o)){if(t.id==='r-save'){party(scA,scB,m.id)}else toast('Partita segnata come saltata')}
     return;
   }
   if(d.mdel){if(d.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi?';return}await del('matches/'+d.mdel);return}
