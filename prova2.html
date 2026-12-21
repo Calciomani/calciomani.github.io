@@ -41,7 +41,7 @@ body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><div id="provabar">🧪 <b>PAGINA DI PROVA</b> · dati inventati, niente viene salvato · <a href="javascript:location.reload()">ricomincia</a> · inizio stagione (3ª partita, precampionato): statistiche non ancora disponibili</div>
+<body><div id="provabar">🧪 <b>PAGINA DI PROVA</b> · dati inventati, niente viene salvato · <a href="javascript:location.reload()">ricomincia</a> · inizio stagione (3ª partita, precampionato), partita in corso: statistiche non ancora disponibili</div>
 
 <style>
 header.top{background:var(--pitch);color:#fff;border-bottom:4px solid #111}
@@ -383,6 +383,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 <div class="panel adm" id="res" hidden>
   <h3>Com'è finita?</h3>
   <p class="small mut" id="r-when"></p>
+  <div id="r-clock" hidden></div>
   <div class="boardw"><div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div>
   <div class="bcol"><div class="sponsor"><svg class="bclk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fdf6e3" stroke="#c9a54b" stroke-width="3"/><g stroke="#14213d" stroke-width="1.6"><path d="M20 4v3M20 33v3M4 20h3M33 20h3"/></g><g class="bhands" style="transform-origin:20px 20px"><path d="M20 21 q-4 -1 -7 -5 q1 4 7 7 q6 -3 7 -7 q-3 4 -7 5z" fill="#5a5a5a"/></g><circle cx="20" cy="21" r="1.8" fill="#14213d"/></svg><span class="sname">Ora del Baffo</span></div>
   <div class="board">
@@ -461,6 +462,20 @@ body.lock{overflow:hidden}
 .phase{display:inline-block;background:#e6ff3a;color:#111;border:2px solid #111;border-radius:10px;padding:2px 10px;font:400 15px Bangers,sans-serif;letter-spacing:.5px;margin-bottom:6px}.phase.pre{background:#fff}
 .dates{display:block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 8px;font-size:14px;color:var(--ink)}
 .ctabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 0;background:var(--bg)}.ctabs button{border:2px solid #111;border-radius:12px;background:var(--card);color:var(--ink);font:400 15px Bangers,sans-serif;letter-spacing:.5px;padding:8px 2px;box-shadow:2px 2px 0 #111}.ctabs button.on{background:#e6ff3a;color:#111}
+#res.waiting>:not(h3):not(#r-when):not(#r-clock){display:none!important}
+.clk{display:flex;align-items:center;gap:12px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px}.clk1{font-size:34px}
+.bwbtn{position:relative;flex:none;width:68px;height:88px;padding:0;border:0;background:none;cursor:pointer}.bwbtn .bw{width:100%;height:100%;overflow:visible}
+.bwbtn .bub2{bottom:calc(100% - 4px);left:0;transform:none;white-space:nowrap;font-size:13px;border:2px solid #111;box-shadow:2px 2px 0 #111;border-radius:12px;padding:3px 9px;z-index:5}
+.bw-arm{transform-origin:304px 350px;transform-box:view-box;animation:bwarm 3.2s ease-in-out infinite}.bw-head{transform-origin:256px 320px;transform-box:view-box;animation:bwhead 3.2s ease-in-out infinite}.bw-hand{transform-origin:216px 366px;transform-box:view-box;animation:bwtick 4s steps(12) infinite}.bw-eyes{transform-box:view-box}
+.bw-eyes{animation:bweyes 3.2s ease-in-out infinite}.bwbtn.hop .bw{animation:shop .5s ease}
+@keyframes bwarm{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-12deg)}}
+@keyframes bwhead{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-6deg) translateY(1px)}}
+@keyframes bweyes{0%,35%,100%{transform:translate(0,0)}45%,60%{transform:translate(-3px,4px)}}
+@keyframes bwtick{to{transform:rotate(360deg)}}
+.clk{position:relative}.clk.live{padding-left:8px}
+.clk.live{border-color:#1c7a3a}.clkmin{font:400 46px/1 Bangers,sans-serif;color:#1c7a3a;min-width:64px;text-align:center}
+.clkbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}.clkbar i{display:block;height:100%;background:#1c7a3a}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;font:600 13px Fredoka,sans-serif;cursor:pointer}
 .rbtns{justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.scorers2{margin:8px 0 4px}.sth2{text-align:center;margin:0 0 4px;font:400 17px Bangers,sans-serif;letter-spacing:1px}.scols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scols>div{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 14px Fredoka,sans-serif;text-align:center}.scols .gt{margin-bottom:3px}.balls{font-size:12px;white-space:nowrap}
 .scorers{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin:6px 0;font:600 14px Fredoka,sans-serif}.scorers .sa{text-align:right}.scorers .sb{text-align:left}.scorers>span{font-size:13px;padding-top:1px}
 #gsheet{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain}#gsheet[hidden]{display:none}#gsheet .sthead .btn.pri{padding:6px 14px}#gsheet .gcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}#gsheet .gcol{border:3px solid #111;border-radius:14px;padding:6px 6px 8px;box-shadow:3px 3px 0 #111}#gsheet .gcol.ca{background:#fff;color:#111}#gsheet .gcol.cb{background:#1f2328;color:#fff}#gsheet .gcol.cb .grow{border-bottom-color:rgba(255,255,255,.15)}#gsheet .gcol.ca .grow{border-bottom-color:#e6e6e6}#gsheet .gcol.cb .grow.on .gnm{color:#7ee08f}#gsheet .gcol.ca .grow.on .gnm{color:#1c7a3a}#gsheet .gcol .grow:last-child{border-bottom:0}#gsheet .ghd .gt{display:inline-block!important}#gsheet .ghd{justify-content:space-between!important;padding:0 2px 4px}#gsheet .gcol.cb .gct{color:#bbb}#gsheet .gcol.cb .gct.ok{color:#7ee08f}#gsheet .grow .gnm{font-size:13px}#gsheet .grow button{width:26px;height:26px;font-size:16px}#gsheet .gcol.cb .gt.b{border:1px solid #fff}#gsheet .ghd .gt{display:none}#gsheet .ghd{justify-content:center}#gsheet .grow{gap:3px}#gsheet .grow button{width:28px;height:28px}
@@ -478,6 +493,11 @@ body.lock{overflow:hidden}
 .sface.big{width:auto;padding:0;animation:sbob 1.8s ease-in-out infinite}.sface.big .av2{width:70px;height:70px}
 .sface.hop{animation:shop .5s ease}.award{position:relative}.stpage .bub2{border:2px solid #111;box-shadow:2px 2px 0 #111;font-size:15px;padding:3px 10px;border-radius:12px}
 .nomvp{margin:16px auto 8px;max-width:340px;text-align:center;border:2px dashed var(--mut);border-radius:14px;padding:10px 12px}
+.shbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:34px;height:34px;padding:0;border:2px solid #111;border-radius:50%;background:#fff;box-shadow:2px 2px 0 #111;cursor:pointer;vertical-align:middle}.shbtn svg{width:24px;height:24px}
+.shbtn.big{width:auto;border-radius:20px;padding:4px 12px 4px 6px;font:600 13px Fredoka,sans-serif;color:#111;margin-top:8px}
+.stcur li{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}.stcur li>span{flex:1}.stcur .shbtn{width:30px;height:30px}.stcur .shbtn svg{width:20px;height:20px}
+.ment{position:relative}.ment>.shbtn{position:absolute;top:-6px;right:0;width:28px;height:28px;z-index:3}.ment>.shbtn svg{width:18px;height:18px}
+.sth.shh{display:flex;align-items:center;justify-content:space-between}
 .mvpbox{margin:56px 0 8px;display:flex;flex-direction:column;align-items:center}.mvpbox .award{margin:0}.sface.big .bub2{bottom:calc(100% + 12px);top:auto;left:-4px;transform:none}
 .awtxt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;padding:0;color:#111;text-align:left;cursor:pointer;font:inherit}.awtxt b{font-size:18px}.whybtn{font:600 13px Fredoka,sans-serif;text-decoration:underline;color:#6b4e00}.whybtn i{display:inline-block;font-style:normal;transition:transform .2s}.awtxt.open .whybtn i{transform:rotate(180deg)}
 .mstw{position:relative;display:inline-block}.mbub{position:absolute;bottom:calc(100% + 10px);left:0;width:230px;background:#fff;color:#111;border:2px solid #111;border-radius:12px;box-shadow:2px 2px 0 #111;padding:6px 10px;font:600 13px/1.3 Fredoka,sans-serif;z-index:20;animation:mbub 3.2s ease forwards}.mbub::after{content:'';position:absolute;left:22px;top:100%;border:8px solid transparent;border-top-color:#111}
@@ -610,7 +630,9 @@ nav.tabs a>span{display:grid;justify-items:center;line-height:1.05}
 <script>
 /* PAGINA DI PROVA: database finto in memoria, niente viene salvato davvero */
 (function(){
-const DB={"players": {"d-luca": {"name": "Luca", "role": "Portiere", "age": "41", "height": "184", "weight": "88", "show": "foto", "guest": false, "photo": "data:image/jpeg;base64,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"}, "d-paolo": {"name": "Paolo", "role": "Portiere", "show": "avatar", "guest": false}, "d-marco": {"name": "Marco", "role": "Difensore", "age": "39", "height": "186", "weight": "90", "show": "avatar", "guest": false}, "d-andrea": {"name": "Andrea", "role": "Difensore", "age": "33", "height": "181", "weight": "80", "show": "avatar", "guest": false}, "d-simone": {"name": "Simone", "role": "Difensore", "age": "45", "height": "177", "weight": "85", "show": "avatar", "guest": false}, "d-davide": {"name": "Davide", "role": "Difensore", "age": "29", "height": "188", "weight": "86", "show": "avatar", "guest": false}, "d-fabio": {"name": "Fabio", "show": "avatar", "guest": false}, "d-stefano": {"name": "Stefano", "role": "Centrocampista", "age": "42", "height": "172", "weight": "79", "show": "avatar", "guest": false}, "d-matteo": {"name": "Matteo", "role": "Centrocampista", "age": "31", "height": "180", "weight": "77", "show": "avatar", "guest": false}, "d-giorgio": {"name": "Giorgio", "role": "Ala", "age": "27", "height": "174", "weight": "70", "show": "avatar", "guest": true}, "d-roberto": {"name": "Roberto", "role": "Ala", "age": "38", "height": "171", "weight": "72", "show": "avatar", "guest": true}, "d-alessio": {"name": "Alessio", "role": "Attaccante", "age": "30", "height": "183", "weight": "81", "show": "foto", "guest": false, "photo": "data:image/jpeg;base64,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"}, "d-nicola": {"name": "Nicola", "role": "Attaccante", "age": "34", "height": "178", "weight": "76", "show": "avatar", "guest": false}, "d-federico": {"name": "Federico", "role": "Attaccante", "age": "26", "height": "176", "weight": "73", "show": "avatar", "guest": false}, "d-enrico": {"name": "Enrico", "role": "Jolly", "age": "44", "show": "avatar", "guest": false}, "d-daniele": {"name": "Daniele", "role": "Jolly", "age": "35", "height": "179", "weight": "78", "show": "avatar", "guest": false}}, "matches": {"d-m00": {"date": "2026-12-10", "ora": "21:30", "campo": "Campo G. Mora, Via Stefano Prasca 64", "status": "played", "teamA": ["d-luca", "d-marco", "d-simone", "d-stefano", "d-matteo", "d-federico", "d-nicola"], "teamB": ["d-paolo", "d-davide", "d-andrea", "d-enrico", "d-daniele", "d-fabio", "d-alessio"], "slotA": ["d-luca", "d-marco", "d-simone", "d-stefano", "d-matteo", "d-federico", "d-nicola"], "slotB": ["d-paolo", "d-davide", "d-andrea", "d-enrico", "d-daniele", "d-fabio", "d-alessio"], "presenti": ["d-luca", "d-marco", "d-simone", "d-stefano", "d-matteo", "d-federico", "d-nicola", "d-paolo", "d-davide", "d-andrea", "d-enrico", "d-daniele", "d-fabio", "d-alessio"], "scoreA": 2, "scoreB": 2, "goals": {"d-matteo": 1, "d-federico": 1, "d-enrico": 2}, "short": "", "weather": {"sky": "Nuvoloso", "t": 11, "h": 55, "w": 4, "p": 14}, "updated": 1}, "d-m01": {"date": "2026-12-17", "ora": "21:30", "campo": "Campo G. Mora, Via Stefano Prasca 64", "status": "played", "teamA": ["d-luca", "d-marco", "d-davide", "d-daniele", "d-enrico", "d-stefano", "d-federico"], "teamB": ["d-paolo", "d-andrea", "d-simone", "d-matteo", "d-giorgio", "d-roberto", "d-alessio"], "slotA": ["d-luca", "d-marco", "d-davide", "d-daniele", "d-enrico", "d-stefano", "d-federico"], "slotB": ["d-paolo", "d-andrea", "d-simone", "d-matteo", "d-giorgio", "d-roberto", "d-alessio"], "presenti": ["d-luca", "d-marco", "d-davide", "d-daniele", "d-enrico", "d-stefano", "d-federico", "d-paolo", "d-andrea", "d-simone", "d-matteo", "d-giorgio", "d-roberto", "d-alessio"], "scoreA": 1, "scoreB": 6, "goals": {"d-marco": 1, "d-giorgio": 2, "d-alessio": 2, "d-matteo": 2}, "short": "", "weather": {"sky": "Sereno", "t": 11, "h": 86, "w": 7, "p": 17}, "updated": 1}, "d-next": {"date": "2026-12-24", "ora": "21:30", "campo": "Campo G. Mora, Via Stefano Prasca 64", "status": "planned", "teamA": ["d-luca", "d-simone", "d-daniele", "d-enrico", "d-stefano", "d-fabio", "d-alessio"], "teamB": ["d-paolo", "d-marco", "d-andrea", "d-matteo", "d-roberto", "d-nicola", "d-federico"], "slotA": ["d-luca", "d-simone", "d-daniele", "d-enrico", "d-stefano", "d-fabio", "d-alessio"], "slotB": ["d-paolo", "d-marco", "d-andrea", "d-matteo", "d-roberto", "d-nicola", "d-federico"], "presenti": ["d-luca", "d-simone", "d-daniele", "d-enrico", "d-stefano", "d-fabio", "d-alessio", "d-paolo", "d-marco", "d-andrea", "d-matteo", "d-roberto", "d-nicola", "d-federico"], "extra": [], "forse": [], "assenti": ["Davide", "Giorgio"], "updated": 2}}, "config": {"main": {"officialFrom": "2027-02-04"}}};
+const DB={"players": {"d-luca": {"name": "Luca", "role": "Portiere", "age": "41", "height": "184", "weight": "88", "show": "foto", "guest": false, "photo": "data:image/jpeg;base64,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"}, "d-paolo": {"name": "Paolo", "role": "Portiere", "show": "avatar", "guest": false}, "d-marco": {"name": "Marco", "role": "Difensore", "age": "39", "height": "186", "weight": "90", "show": "avatar", "guest": false}, "d-andrea": {"name": "Andrea", "role": "Difensore", "age": "33", "height": "181", "weight": "80", "show": "avatar", "guest": false}, "d-simone": {"name": "Simone", "role": "Difensore", "age": "45", "height": "177", "weight": "85", "show": "avatar", "guest": false}, "d-davide": {"name": "Davide", "role": "Difensore", "age": "29", "height": "188", "weight": "86", "show": "avatar", "guest": false}, "d-fabio": {"name": "Fabio", "show": "avatar", "guest": false}, "d-stefano": {"name": "Stefano", "role": "Centrocampista", "age": "42", "height": "172", "weight": "79", "show": "avatar", "guest": false}, "d-matteo": {"name": "Matteo", "role": "Centrocampista", "age": "31", "height": "180", "weight": "77", "show": "avatar", "guest": false}, "d-giorgio": {"name": "Giorgio", "role": "Ala", "age": "27", "height": "174", "weight": "70", "show": "avatar", "guest": true}, "d-roberto": {"name": "Roberto", "role": "Ala", "age": "38", "height": "171", "weight": "72", "show": "avatar", "guest": true}, "d-alessio": {"name": "Alessio", "role": "Attaccante", "age": "30", "height": "183", "weight": "81", "show": "foto", "guest": false, "photo": "data:image/jpeg;base64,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"}, "d-nicola": {"name": "Nicola", "role": "Attaccante", "age": "34", "height": "178", "weight": "76", "show": "avatar", "guest": false}, "d-federico": {"name": "Federico", "role": "Attaccante", "age": "26", "height": "176", "weight": "73", "show": "avatar", "guest": false}, "d-enrico": {"name": "Enrico", "role": "Jolly", "age": "44", "show": "avatar", "guest": false}, "d-daniele": {"name": "Daniele", "role": "Jolly", "age": "35", "height": "179", "weight": "78", "show": "avatar", "guest": false}, "d-gigi": {"name": "Gigi", "guest": true, "show": "avatar"}}, "matches": {"d-m00": {"date": "2026-12-10", "ora": "21:30", "campo": "Campo G. Mora, Via Stefano Prasca 64", "status": "played", "teamA": ["d-luca", "d-marco", "d-simone", "d-stefano", "d-matteo", "d-federico", "d-nicola"], "teamB": ["d-paolo", "d-davide", "d-andrea", "d-enrico", "d-daniele", "d-fabio", "d-alessio"], "slotA": ["d-luca", "d-marco", "d-simone", "d-stefano", "d-matteo", "d-federico", "d-nicola"], "slotB": ["d-paolo", "d-davide", "d-andrea", "d-enrico", "d-daniele", "d-fabio", "d-alessio"], "presenti": ["d-luca", "d-marco", "d-simone", "d-stefano", "d-matteo", "d-federico", "d-nicola", "d-paolo", "d-davide", "d-andrea", "d-enrico", "d-daniele", "d-fabio", "d-alessio"], "scoreA": 2, "scoreB": 2, "goals": {"d-matteo": 1, "d-federico": 1, "d-enrico": 2}, "short": "", "weather": {"sky": "Nuvoloso", "t": 11, "h": 55, "w": 4, "p": 14}, "updated": 1}, "d-m01": {"date": "2026-12-17", "ora": "21:30", "campo": "Campo G. Mora, Via Stefano Prasca 64", "status": "played", "teamA": ["d-luca", "d-marco", "d-davide", "d-daniele", "d-enrico", "d-stefano", "d-federico"], "teamB": ["d-paolo", "d-andrea", "d-simone", "d-matteo", "d-giorgio", "d-roberto", "d-alessio"], "slotA": ["d-luca", "d-marco", "d-davide", "d-daniele", "d-enrico", "d-stefano", "d-federico"], "slotB": ["d-paolo", "d-andrea", "d-simone", "d-matteo", "d-giorgio", "d-roberto", "d-alessio"], "presenti": ["d-luca", "d-marco", "d-davide", "d-daniele", "d-enrico", "d-stefano", "d-federico", "d-paolo", "d-andrea", "d-simone", "d-matteo", "d-giorgio", "d-roberto", "d-alessio"], "scoreA": 1, "scoreB": 6, "goals": {"d-marco": 1, "d-giorgio": 2, "d-alessio": 2, "d-matteo": 2}, "short": "", "weather": {"sky": "Sereno", "t": 11, "h": 86, "w": 7, "p": 17}, "updated": 1}, "d-next": {"date": "2026-12-24", "ora": "21:30", "campo": "Campo G. Mora, Via Stefano Prasca 64", "status": "planned", "teamA": ["d-luca", "d-simone", "d-daniele", "d-enrico", "d-stefano", "d-fabio", "d-alessio"], "teamB": ["d-paolo", "d-marco", "d-andrea", "d-matteo", "d-roberto", "d-nicola", "d-federico"], "slotA": ["d-luca", "d-simone", "d-daniele", "d-enrico", "d-stefano", "d-fabio", "d-alessio"], "slotB": ["d-paolo", "d-marco", "d-andrea", "d-matteo", "d-roberto", "d-nicola", "d-federico"], "presenti": ["d-luca", "d-simone", "d-daniele", "d-enrico", "d-stefano", "d-fabio", "d-alessio", "d-paolo", "d-marco", "d-andrea", "d-matteo", "d-roberto", "d-nicola", "d-federico", "d-gigi"], "extra": [], "forse": [], "assenti": ["Davide", "Giorgio"], "updated": 2}}, "config": {"main": {"officialFrom": "2027-02-04"}}};
+/* la partita in programma è sempre oggi: iniziata OFFSET minuti fa */
+(function(){const m=DB.matches&&DB.matches['d-next'];if(!m)return;const k=new Date(Date.now()-20*60000),p=n=>String(n).padStart(2,'0');m.date=k.getFullYear()+'-'+p(k.getMonth()+1)+'-'+p(k.getDate());m.ora=p(k.getHours())+':'+p(k.getMinutes())})();
 const cp=o=>JSON.parse(JSON.stringify(o));
 const ok=d=>Promise.resolve({data:d,error:null});
 window.supabase={createClient(){return{
@@ -641,7 +663,7 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const STATS_MIN=7;
 /* giocatore fisso: ha le presenze minime (allora l'etichetta "ospite" non serve più) */
-let FIXMIN=0;const isFixed=p=>pres(p.id)>0&&pres(p.id)>=FIXMIN;
+let FIXMIN=0;const isFixed=p=>{const tot=(+C.histN||0)+(stats?stats.nAll:0),mp=Math.ceil(tot*(+C.minPct||0)/100);return pres(p.id)>0&&pres(p.id)>=mp};
 /* fase della partita (precampionato / campionato) e suo numero nella stagione */
 const fmtY=d=>dObj(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const isPre=m=>m.date<C.officialFrom;
@@ -939,6 +961,51 @@ function mcards(list,empty){
 }
 
 let picked=new Set();
+/* tabellone del risultato: compare un'ora dopo l'inizio (si gioca un'ora); prima si vedono i minuti di gioco */
+const GAME_MIN=60,RES_FORCE={};
+const BAFFO_W=`<svg class="bw" viewBox="126 92 268 352" aria-hidden="true">
+<rect x="196" y="320" width="120" height="122" rx="30" fill="#fff" stroke="#111" stroke-width="8"/>
+<path d="M200 338 Q206 322 236 320 L252 372 L256 442 L226 442 Q200 442 197 414Z" fill="#2c4a7a" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M312 338 Q306 322 276 320 L260 372 L256 442 L286 442 Q312 442 315 414Z" fill="#2c4a7a" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M256 380 V440" stroke="#c9ccce" stroke-width="4"/><circle cx="256" cy="384" r="4" fill="#c9ccce" stroke="#111" stroke-width="2"/>
+<path d="M214 400 h24 M274 400 h24" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+<path d="M226 322 L246 352 M286 322 L266 352" stroke="#1a2f52" stroke-width="5" stroke-linecap="round"/>
+<g class="bw-head">
+<circle cx="256" cy="215" r="112" fill="#f2c9a0" stroke="#111" stroke-width="9"/>
+<path d="M144 205 Q140 160 160 140 Q172 112 205 106 Q230 92 256 98 Q284 90 310 104 Q342 112 354 138 Q374 160 368 205 Q356 186 344 192 Q336 168 314 172 Q298 156 278 164 Q262 150 246 162 Q226 152 210 168 Q188 166 178 186 Q160 182 144 205Z" fill="#8c8c8c" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M190 128 q14 -10 28 0 M240 116 q14 -10 28 0 M292 124 q14 -10 28 0" stroke="#6a6a6a" stroke-width="4" fill="none"/>
+<ellipse cx="146" cy="222" rx="14" ry="22" fill="#f2c9a0" stroke="#111" stroke-width="7"/><ellipse cx="366" cy="222" rx="14" ry="22" fill="#f2c9a0" stroke="#111" stroke-width="7"/>
+<circle cx="218" cy="214" r="17" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="294" cy="214" r="17" fill="#fff" stroke="#111" stroke-width="4"/>
+<g class="bw-eyes"><circle cx="216" cy="218" r="11" fill="#111"/><circle cx="292" cy="218" r="11" fill="#111"/><circle cx="219" cy="214" r="3.5" fill="#fff"/><circle cx="295" cy="214" r="3.5" fill="#fff"/></g>
+<path d="M198 188 l32 -4 M282 184 l32 4" stroke="#8c8c8c" stroke-width="9" stroke-linecap="round"/>
+<path d="M226 168 q30 -8 60 0 M234 156 q22 -6 44 0" stroke="#c58f6a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M186 208 l-12 -6 M186 220 l-12 4 M326 208 l12 -6 M326 220 l12 4" stroke="#c58f6a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="200" cy="250" r="12" fill="#e9a98a" opacity=".55"/><circle cx="312" cy="250" r="12" fill="#e9a98a" opacity=".55"/><ellipse cx="256" cy="242" rx="16" ry="13" fill="#e8a882" stroke="#111" stroke-width="5"/>
+<path class="bw-must" d="M256 258 Q226 248 196 264 Q180 274 172 264 Q182 298 218 288 Q240 282 256 272 Q272 282 294 288 Q330 298 340 264 Q332 274 316 264 Q286 248 256 258Z" fill="#8c8c8c" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+<path d="M234 300 Q256 312 278 300" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g class="bw-arm">
+<path d="M304 350 Q300 392 252 386 Q222 382 204 370" stroke="#111" stroke-width="34" stroke-linecap="round" fill="none"/><path d="M304 350 Q300 392 252 386 Q222 382 204 370" stroke="#fff" stroke-width="22" stroke-linecap="round" fill="none"/>
+<circle cx="192" cy="362" r="17" fill="#f2c9a0" stroke="#111" stroke-width="6"/>
+<rect x="206" y="352" width="18" height="34" rx="4" fill="#6b4e2e" stroke="#111" stroke-width="4" transform="rotate(20 215 369)"/>
+<circle cx="216" cy="366" r="21" fill="#fdf6e3" stroke="#111" stroke-width="6"/>
+<g class="bw-hand"><path d="M216 366 v-14" stroke="#d5392c" stroke-width="4" stroke-linecap="round"/></g><path d="M216 366 h9" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="366" r="3" fill="#111"/>
+</g>
+</svg>`;
+const BAFFO_SAY={pre:['Ancora presto, ragazzi!','Il campo è pronto?','Chi porta i palloni?','Puntuali, mi raccomando!'],live:['Su, che voglio andare a casa!','Vi ho già fatto giocare di più!','Forza che sono le 10:40!','Tic tac, tic tac…','Dai che manca poco!','Alle 23 chiudo il cancello!','Ho la cena che si fredda!','Guardate che spengo le luci!','Ultimi minuti, ragazzi!','Mia moglie mi aspetta!'],end:['Tempo scaduto!','Fine, tutti a casa!']};
+
+const kickOf=m=>{const [h,mi]=String(m.ora||'21:30').split(/[:.]/).map(Number);const d=dObj(m.date);d.setHours(h||21,mi||0,0,0);return d};
+function paintClock(m){
+  const c=$('#r-clock'),res=$('#res');if(!c||!m)return;
+  const k=kickOf(m),end=new Date(k.getTime()+GAME_MIN*60000),now=new Date();
+  const wait=now<end&&!RES_FORCE[m.id];res.classList.toggle('waiting',wait);c.hidden=!wait;if(!wait)return;
+  const hm=d=>d.toTimeString().slice(0,5),left=Math.ceil((end-now)/60000);
+  const skip=`<button class="linkbtn" data-rforce="${esc(m.id)}">Finita prima? Inserisci il risultato</button>`;
+  if(now<k){const days=Math.round((dObj(m.date)-dObj(ymd(now)))/864e5);
+    c.innerHTML=`<div class="clk"><button class="bwbtn" data-bwsay="pre" aria-label="Baffo il custode">${BAFFO_W}</button><div><b>${days>0?(days===1?'Domani':fmtD(m.date))+' alle '+hm(k):'Si gioca alle '+hm(k)}</b><div class="small mut">Il tabellone del risultato compare a fine partita, alle ${hm(end)}${days<=0?` (tra ${Math.floor((end-now)/36e5)?Math.floor((end-now)/36e5)+' h ':''}${Math.round(((end-now)%36e5)/60000)} min)`:''}.</div></div></div>`;return}
+  const min=Math.min(GAME_MIN,Math.floor((now-k)/60000)+1),pct=Math.round((now-k)/(end-k)*100);
+  c.innerHTML=`<div class="clk live"><button class="bwbtn" data-bwsay="live" aria-label="Baffo il custode">${BAFFO_W}</button><div class="clkmin">${min}'</div><div style="flex:1"><b>Si sta giocando!</b><div class="clkbar"><i style="width:${pct}%"></i></div><div class="small mut">Mancano ${left} minut${left===1?'o':'i'}: il tabellone compare alle ${hm(end)}.</div></div></div>${skip}`;
+}
+setInterval(()=>{const m=planned();if(admin&&m&&!$('#res').hidden){const was=$('#res').classList.contains('waiting');paintClock(m);if(was&&!$('#res').classList.contains('waiting'))paintGoals()}},20000);
 function renderPrep(){
   $('#res').hidden=true;
   const m=planned();
@@ -948,6 +1015,7 @@ function renderPrep(){
   if(m&&m.teamA&&m.teamA.length){
     $('#res').hidden=false;
     $('#r-when').textContent=fmtD(m.date)+(m.campo?' · '+m.campo:'');
+    paintClock(m);
     if(filledFor!==m.id+':'+(m.updated||'')){
       filledFor=m.id+':'+(m.updated||'');
       scA=+m.scoreA||0;scB=+m.scoreB||0;$('#fa').textContent=scA;$('#fb').textContent=scB;$('#r-short').value=m.short||'';
@@ -1148,6 +1216,7 @@ function matchStats(m){
 }
 function statsHtml(m){
   const s=matchStats(m),mv=s.mvp;
+  const shb=(k,l)=>`<button class="shbtn${l?' big':''}" data-sh="${k}" aria-label="Condividi su WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 17.5l.8-2.6A5.6 5.6 0 1 1 10 17l-3 .5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.3c.2 1.6 1.7 3.4 3.6 3.9l.8-.9 1.2.6-.3 1c-2.6.3-5.6-2.5-5.6-5l1-.3.6 1.2z" fill="#fff"/></svg>${l?`<span>${l}</span>`:''}</button>`;
   const bar=([l,a,b,u])=>{const fa=a.avg,fb=b.avg,t=fa+fb||1,pa=Math.round(fa/t*100);const f=v=>Math.round(v);
     return `<div class="tape"><div class="tl3"><b>${f(fa)}${u}</b><span>${l}</span><b>${f(fb)}${u}</b></div><div class="tbar"><i style="width:${pa}%"></i></div></div>`};
   const wx=m.weather&&wxText(m.weather)?wxText(m.weather):'';
@@ -1155,23 +1224,25 @@ function statsHtml(m){
   const award=mv?`<div class="mvpbox"><div class="award mvp"><button class="sface big mvp" data-say="${esc(s.boast(mv.i,mv.f).join('|'))}"><span class="crown">👑</span>${avatar(P(mv.i),'av2')}</button>
     <button class="awtxt" data-why><span class="small mut">👑 Migliore in campo</span><b>${esc(nm(P(mv.i)))}</b><span class="whybtn">Perché lui? <i>▾</i></span></button></div><button class="howbtn" data-how>ℹ️ Come si sceglie il Migliore in campo</button>
     <ul class="whylist" hidden>${mv.why.map(w=>`<li>${w}</li>`).join('')}</ul></div>`:'';
-  const ment=s.ment.length?`<h4 class="sth">Menzioni speciali</h4><div class="ments">${s.ment.map(x=>`<div class="ment"><button class="sface" data-say="${esc(s.boast(x.i,x.f).join('|'))}">${avatar(P(x.i),'av2')}</button><b class="mn">${esc(nm(P(x.i)))}</b><span class="mtag">${x.t}</span><div class="small mut">${x.d}</div></div>`).join('')}</div>`:'';
+  const ment=s.ment.length?`<h4 class="sth">Menzioni speciali</h4><div class="ments">${s.ment.map((x,k)=>`<div class="ment"><button class="sface" data-say="${esc(s.boast(x.i,x.f).join('|'))}">${avatar(P(x.i),'av2')}</button><b class="mn">${esc(nm(P(x.i)))}</b><span class="mtag">${x.t}</span><div class="small mut">${x.d}</div></div>`).join('')}</div>`:'';
   return `<div class="sthead"><button class="btn" data-stclose>← Indietro</button><b>Statistiche</b><span></span></div>
   <div class="stbody">
   <p class="small mut" style="text-align:center">${esc(fmtS(m.date))}${m.campo?' · '+esc(m.campo):''}</p>
   <div class="stscore"><div><span class="tn a">BIANCHI</span><b>${s.sa}</b></div><span>–</span><div><b>${s.sb}</b><span class="tn b">SCURI</span></div></div>
   ${scorersHtml(m,s.goals)}
   <p class="stres">${s.res==='X'?'Pareggio!':s.res==='A'?'Vincono i Bianchi!':'Vincono gli Scuri!'}</p>
+  <div class="row" style="justify-content:center;margin:0 0 8px">${shb('all','Condividi su WhatsApp')}</div>
   ${wx?`<p class="small mut" style="text-align:center">${esc(wx)}</p>`:''}
   ${award}${s.noSc?`<div class="nomvp">👑 <b>Migliore in campo non assegnato</b><br><span class="small">I marcatori non sono stati segnati: senza i gol non si può scegliere in modo giusto.</span></div>`:''}${ment}
   <h4 class="sth">Bianchi contro Scuri</h4>${s.tape.map(bar).join('')}
-  <h4 class="sth">Curiosità</h4><ul class="stcur">${s.cur.map(c=>`<li>${c}</li>`).join('')}</ul>
+  <h4 class="sth">Curiosità</h4><ul class="stcur">${s.cur.map(c=>`<li><span>${c}</span></li>`).join('')}</ul>
+  <div class="row" style="justify-content:center;margin:16px 0 4px">${shb('all','Condividi su WhatsApp')}</div>
   ${mv||s.ment.length?'<p class="small mut" style="text-align:center;margin-top:14px">Tocca le faccine per sentire cosa dicono.</p>':''}
   </div>`;
 }
-function openStats(m){let o=document.getElementById('stsheet');if(!o){o=document.createElement('div');o.id='stsheet';document.body.appendChild(o)}
+function openStats(m){openStats.m=m;let o=document.getElementById('stsheet');if(!o){o=document.createElement('div');o.id='stsheet';document.body.appendChild(o)}
   o.innerHTML=`<div class="stpage">${statsHtml(m)}</div>`;o.hidden=false;o.scrollTop=0;document.body.classList.add('lock');
-  setTimeout(()=>{const mv=o.querySelector('.sface.big.mvp');if(mv)sayFace(mv)},700)}
+  setTimeout(()=>{const mv=o.querySelector('.sface.big.mvp');if(mv)sayFace(mv)},700);setTimeout(()=>prepStatCards(m),900)}
 function closeStats(){const o=document.getElementById('stsheet');if(o){o.hidden=true;o.innerHTML=''}if(!document.querySelector('#psheet:not([hidden])'))document.body.classList.remove('lock')}
 function sayFace(b){b.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=pick((b.dataset.say||'Ciao!').split('|'));b.appendChild(t);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');setTimeout(()=>t.remove(),1800)}
 
@@ -1278,7 +1349,7 @@ function renderLista(){
   const [cl,tx]=m?ruleFor(m.date,n):['',''];
   $('#l-rule').innerHTML=tx?`<div class="rule ${cl}">${esc(tx)}</div>`:'';
   const free=ids.filter(i=>!on.has(i));
-  $('#l-chips').innerHTML=free.map(i=>{const p=byId(i);return `<span class="pchip${p&&p.guest&&!(+p.pres0)?' new':''}"${admin?` data-drag="pool:${esc(i)}"`:''}>${avatar(p)}${esc(nm(p))}</span>`}).join('')||(m&&n?'<span class="small mut">Tutti schierati in campo.</span>':'');
+  $('#l-chips').innerHTML=free.map(i=>{const p=byId(i);return `<span class="pchip${p&&p.guest&&!isFixed(p)?' new':''}"${admin?` data-drag="pool:${esc(i)}"`:''}>${avatar(p)}${esc(nm(p))}</span>`}).join('')||(m&&n?'<span class="small mut">Tutti schierati in campo.</span>':'');
   const f=(m&&m.forse)||[],a=(m&&m.assenti)||[];
   $('#l-reset').hidden=!(admin&&m);
 }
@@ -1558,6 +1629,94 @@ async function shareImg(m){
   let b;try{b=await pr}catch(e){toast('Immagine non riuscita: usa "Copia testo"');return}
   const f=new File([b],name,{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Immagine scaricata: allegala su WhatsApp');
+}
+/* ---------- immagini delle statistiche, una per ogni statistica, da condividere su WhatsApp ---------- */
+function statCard(m,key){
+  const s=matchStats(m),X=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const plain=h=>String(h).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  const wrap=(t,n)=>{const w=plain(t).split(' '),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>n){if(l)out.push(l);l=x}else l=(l+' '+x).trim()});if(l)out.push(l);return out};
+  const face=(id,x,y,r)=>{const p=byId(id)||{id,name:id};const ring=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="#fff" stroke="#111" stroke-width="6"/>`;
+    if(usePh(p))return ring+`<clipPath id="fc${x}${y}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="${p.photo}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#fc${x}${y})"/>`;
+    return ring+avatarSvg(avOf(p),'').replace(/^<svg class="[^"]*"/,`<svg x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"`)};
+  const N=id=>nm(byId(id)||{name:id});
+  const d=fmtD(m.date).replace(/^./,c=>c.toUpperCase());
+  const res=s.res==='X'?'PAREGGIO':s.res==='A'?'VINCONO I BIANCHI':'VINCONO GLI SCURI';
+  let y=0,b='';
+  const head=t=>{b+=`<rect width="1080" height="200" fill="#1e88e5"/><text x="48" y="76" font-size="58" font-weight="700" fill="#111" font-family="Arial Black,Arial,sans-serif">CALCIOMANI</text><text x="44" y="72" font-size="58" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">CALCIO<tspan fill="#e6ff3a">MANI</tspan></text>
+    <text x="48" y="128" font-size="36" font-weight="700" fill="#fff">${X(d)} · Bianchi ${s.sa} – ${s.sb} Scuri</text><text x="48" y="172" font-size="28" fill="#dff0ff">${X(phaseLbl(m))}</text>
+    <text x="540" y="268" text-anchor="middle" font-size="46" font-weight="700" fill="#e6ff3a" font-family="Arial Black,Arial,sans-serif">${X(t)}</text>`;y=310};
+  if(key==='all'){
+    b+=`<rect width="1080" height="200" fill="#1e88e5"/><text x="48" y="76" font-size="58" font-weight="700" fill="#111" font-family="Arial Black,Arial,sans-serif">CALCIOMANI</text><text x="44" y="72" font-size="58" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">CALCIO<tspan fill="#e6ff3a">MANI</tspan></text>
+    <text x="48" y="128" font-size="36" font-weight="700" fill="#fff">📊 Statistiche · ${X(d)}</text><text x="48" y="172" font-size="28" fill="#dff0ff">${X(phaseLbl(m))}${m.campo?' · '+X(m.campo):''}</text>`;y=240;
+    b+=`<rect x="36" y="${y}" width="1008" height="210" rx="28" fill="#111"/><rect x="80" y="${y+30}" width="200" height="56" rx="10" fill="#fff"/><text x="180" y="${y+70}" text-anchor="middle" font-size="34" font-weight="700" fill="#111">BIANCHI</text>
+    <rect x="800" y="${y+30}" width="200" height="56" rx="10" fill="#333" stroke="#fff" stroke-width="3"/><text x="900" y="${y+70}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">SCURI</text>
+    <text x="540" y="${y+160}" text-anchor="middle" font-size="140" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">${s.sa} – ${s.sb}</text>`;y+=270;
+    b+=`<text x="540" y="${y}" text-anchor="middle" font-size="50" font-weight="700" fill="#e6ff3a" font-family="Arial Black,Arial,sans-serif">${res}!</text>`;
+    const col=t=>(t||[]).filter(i=>+s.goals[i]>0).sort((a,c)=>s.goals[c]-s.goals[a]).map(i=>N(i)+(s.goals[i]>1?' ×'+s.goals[i]:''));
+    const ga=col(m.teamA),gb=col(m.teamB);
+    if(ga.length||gb.length){y+=70;b+=`<text x="540" y="${y}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">⚽ HANNO SEGNATO</text>`;y+=10;
+      for(let k=0;k<Math.max(ga.length,gb.length);k++){y+=46;b+=`<text x="500" y="${y}" text-anchor="end" font-size="35" fill="#fff">${X(ga[k]||'')}</text><text x="580" y="${y}" font-size="35" fill="#fff">${X(gb[k]||'')}</text>`}}
+    const sec=t=>{y+=80;b+=`<text x="48" y="${y}" font-size="38" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">${X(t)}</text>`;y+=24};
+    if(s.mvp){const mv=s.mvp,ls=[];mv.why.forEach(t=>wrap(t,38).forEach((l,k)=>ls.push((k?'   ':'• ')+l)));const h=Math.max(230,150+ls.length*40);y+=60;
+      b+=`<rect x="36" y="${y}" width="1008" height="${h}" rx="28" fill="#fff6c2" stroke="#111" stroke-width="6"/>${face(mv.i,160,y+h/2+10,90)}<text x="160" y="${y+h/2-78}" text-anchor="middle" font-size="60">👑</text>
+      <text x="290" y="${y+56}" font-size="28" font-weight="700" fill="#6b4e00">MIGLIORE IN CAMPO</text><text x="290" y="${y+112}" font-size="58" font-weight="700" fill="#111" font-family="Arial Black,Arial,sans-serif">${X(N(mv.i))}</text>
+      ${ls.map((l,k)=>`<text x="290" y="${y+160+k*40}" font-size="29" fill="#333">${X(l)}</text>`).join('')}`;y+=h}
+    else if(s.noSc){y+=50;b+=`<rect x="36" y="${y}" width="1008" height="100" rx="26" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/><text x="540" y="${y+62}" text-anchor="middle" font-size="31" fill="#fff">👑 Migliore in campo non assegnato (marcatori non segnati)</text>`;y+=100}
+    if(s.ment.length){sec('⭐ MENZIONI SPECIALI');
+      s.ment.forEach(x=>{const ls=[];x.d.split(' · ').forEach(t=>wrap(t,46).forEach((l,k)=>ls.push((k?'   ':'• ')+l)));const h=Math.max(150,90+ls.length*36);y+=12;
+        b+=`<rect x="36" y="${y}" width="1008" height="${h}" rx="24" fill="#fff" stroke="#111" stroke-width="5"/>${face(x.i,112,y+h/2,52)}
+        <text x="200" y="${y+54}" font-size="40" font-weight="700" fill="#111">${X(N(x.i))}</text><text x="${210+N(x.i).length*24}" y="${y+52}" font-size="28" font-weight="700" fill="#1c7a3a">${X(plain(x.t))}</text>
+        ${ls.map((l,k)=>`<text x="200" y="${y+96+k*36}" font-size="28" fill="#444">${X(l)}</text>`).join('')}`;y+=h})}
+    if(s.cur.length){sec('💡 CURIOSITÀ');s.cur.slice(0,10).forEach(c=>{wrap(c,50).forEach((l,k)=>{y+=44;b+=`<text x="${k?90:56}" y="${y}" font-size="31" fill="#fff">${X(l)}</text>`});y+=10})}
+    y+=40}
+  else if(key==='res'){head('IL RISULTATO');
+    b+=`<rect x="36" y="${y}" width="1008" height="230" rx="28" fill="#111"/><rect x="80" y="${y+30}" width="200" height="56" rx="10" fill="#fff"/><text x="180" y="${y+70}" text-anchor="middle" font-size="34" font-weight="700" fill="#111">BIANCHI</text>
+    <rect x="800" y="${y+30}" width="200" height="56" rx="10" fill="#333" stroke="#fff" stroke-width="3"/><text x="900" y="${y+70}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">SCURI</text>
+    <text x="540" y="${y+170}" text-anchor="middle" font-size="150" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">${s.sa} – ${s.sb}</text>`;y+=290;
+    b+=`<text x="540" y="${y}" text-anchor="middle" font-size="50" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">${res}!</text>`;y+=30;
+    const col=t=>(t||[]).filter(i=>+s.goals[i]>0).sort((a,c)=>s.goals[c]-s.goals[a]).map(i=>N(i)+(s.goals[i]>1?' ×'+s.goals[i]:''));
+    const ga=col(m.teamA),gb=col(m.teamB);
+    if(ga.length||gb.length){y+=50;b+=`<text x="540" y="${y}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">⚽ HANNO SEGNATO</text>`;y+=16;
+      for(let k=0;k<Math.max(ga.length,gb.length);k++){y+=48;b+=`<text x="500" y="${y}" text-anchor="end" font-size="36" fill="#fff">${X(ga[k]||'')}</text><text x="580" y="${y}" font-size="36" fill="#fff">${X(gb[k]||'')}</text>`}}
+    const w=m.weather&&wxText(m.weather);if(w){y+=70;b+=`<text x="540" y="${y}" text-anchor="middle" font-size="30" fill="#dff0ff">${X(w)}</text>`}}
+  else if(key==='mvp'&&s.mvp){head('👑 MIGLIORE IN CAMPO');const mv=s.mvp;
+    b+=`${face(mv.i,540,y+170,150)}<text x="540" y="${y+40}" text-anchor="middle" font-size="90">👑</text>`;y+=380;
+    b+=`<text x="540" y="${y}" text-anchor="middle" font-size="80" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">${X(N(mv.i))}</text>`;y+=30;
+    mv.why.forEach(t=>wrap(t,40).forEach((l,k)=>{y+=50;b+=`<text x="540" y="${y}" text-anchor="middle" font-size="36" fill="#fff6c2">${k?'':'• '}${X(l)}</text>`}))}
+  else if(key[0]==='m'&&s.ment[+key.slice(1)]){const x=s.ment[+key.slice(1)];head('⭐ MENZIONE SPECIALE');
+    b+=`${face(x.i,540,y+130,115)}`;y+=310;
+    b+=`<text x="540" y="${y}" text-anchor="middle" font-size="70" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">${X(N(x.i))}</text>`;y+=34;
+    const tw=plain(x.t);b+=`<rect x="${540-tw.length*13-30}" y="${y}" width="${tw.length*26+60}" height="64" rx="32" fill="#111"/><text x="540" y="${y+44}" text-anchor="middle" font-size="34" font-weight="700" fill="#e6ff3a">${X(tw)}</text>`;y+=80;
+    x.d.split(' · ').forEach(t=>wrap(t,40).forEach((l,k)=>{y+=50;b+=`<text x="540" y="${y}" text-anchor="middle" font-size="36" fill="#fff">${k?'':'• '}${X(l)}</text>`}))}
+  else if(key==='tape'){head('BIANCHI CONTRO SCURI');
+    s.tape.forEach(([l,a,c,u])=>{const fa=a.avg,fb=c.avg,pa=fa/((fa+fb)||1);y+=30;
+      b+=`<text x="540" y="${y+30}" text-anchor="middle" font-size="34" fill="#dff0ff">${X(l)}</text><text x="60" y="${y+30}" font-size="44" font-weight="700" fill="#fff">${Math.round(fa)}${X(u)}</text><text x="1020" y="${y+30}" text-anchor="end" font-size="44" font-weight="700" fill="#fff">${Math.round(fb)}${X(u)}</text>
+      <rect x="60" y="${y+50}" width="960" height="30" rx="15" fill="#111" stroke="#111" stroke-width="5"/><rect x="62" y="${y+52}" width="${Math.max(0,956*pa)}" height="26" rx="13" fill="#fff"/>`;y+=100});
+    b+=`<text x="60" y="${y+40}" font-size="30" font-weight="700" fill="#fff">BIANCHI</text><text x="1020" y="${y+40}" text-anchor="end" font-size="30" font-weight="700" fill="#fff">SCURI</text>`;y+=50}
+  else if(key[0]==='c'&&s.cur[+key.slice(1)]!==undefined){head('CURIOSITÀ');
+    const ls=wrap(s.cur[+key.slice(1)],30);y+=40;b+=`<rect x="36" y="${y}" width="1008" height="${ls.length*66+90}" rx="28" fill="#fff6c2" stroke="#111" stroke-width="6"/>`;y+=30;
+    ls.forEach(l=>{y+=66;b+=`<text x="540" y="${y}" text-anchor="middle" font-size="50" font-weight="700" fill="#111">${X(l)}</text>`});y+=60}
+  else return null;
+  const H=Math.max(700,y+110);
+  return {h:H,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" viewBox="0 0 1080 ${H}" font-family="Arial,Helvetica,sans-serif"><rect width="1080" height="${H}" fill="#1c7a3a"/>${b}<text x="1032" y="${H-34}" text-anchor="end" font-size="28" fill="#fff" opacity=".9">calciomani.github.io</text></svg>`};
+}
+async function cardPng(c){
+  const url=URL.createObjectURL(new Blob([c.svg],{type:'image/svg+xml'}));
+  try{const img=new Image();img.src=url;await img.decode();const cv=document.createElement('canvas');cv.width=1080;cv.height=c.h;cv.getContext('2d').drawImage(img,0,0);
+    return await new Promise((ok,ko)=>{try{cv.toBlob(b=>b?ok(b):ko(new Error('blob')),'image/png')}catch(e){ko(e)}});
+  }finally{URL.revokeObjectURL(url)}
+}
+let STSH={id:'',b:{}};
+async function prepStatCards(m){STSH={id:m.id,b:{}};const o=document.getElementById('stsheet');if(!o)return;
+  for(const el of o.querySelectorAll('[data-sh]')){const k=el.dataset.sh;if(STSH.id!==m.id)return;try{const c=statCard(m,k);if(c)STSH.b[k]=await cardPng(c)}catch(_){}}}
+async function shareStat(m,key){
+  if(!m)return;const name='calciomani-'+m.date+'-'+key+'.png';
+  let b=STSH.id===m.id&&STSH.b[key];
+  if(!b){const c=statCard(m,key);if(!c)return;toast('Preparo l\'immagine…');try{b=await cardPng(c)}catch(e){toast('Immagine non riuscita');return}}
+  const f=new File([b],name,{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Immagine copiata: incollala su WhatsApp');return}catch(_){}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Immagine scaricata: allegala su WhatsApp');
 }
 /* ---------- campi e stagioni ---------- */
@@ -2032,6 +2191,8 @@ document.addEventListener('click',async e=>{
   if(d.inj){injSet.has(d.inj)?injSet.delete(d.inj):injSet.add(d.inj);renderPrep();return}
   if(d.sc){const el=d.sc==='a'?$('#fa'):$('#fb');let v=(d.sc==='a'?scA:scB)+(+d.dv);if(v<0)v=0;if(v>99)v=99;if(d.sc==='a')scA=v;else scB=v;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');setTimeout(()=>el.textContent=v,200);paintGoals();return}
   if(d.ctab){document.querySelectorAll('.ctabs [data-ctab]').forEach(b=>b.classList.toggle('on',b===t));['pre','cls','camp'].forEach(k=>$('#ct-'+k).hidden=k!==d.ctab);return}
+  if(d.bwsay){const pool=BAFFO_SAY[d.bwsay]||BAFFO_SAY.live;t.querySelectorAll('.bub2').forEach(x=>x.remove());const b=document.createElement('span');b.className='bub2';b.textContent=pick(pool);t.appendChild(b);t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop');setTimeout(()=>b.remove(),2200);return}
+  if(d.rforce){RES_FORCE[d.rforce]=1;paintClock(planned());return}
   if(t.id==='r-gopen'){openGoals();return}
   if(t.id==='r-stats'){const m=planned();if(!m)return;
     if(statsBlock(m)){const w=t.parentNode;w.querySelectorAll('.mbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='mbub';b.textContent=statsBlock(m);w.appendChild(b);setTimeout(()=>b.remove(),3200);return}
@@ -2074,6 +2235,7 @@ document.addEventListener('click',async e=>{
   if(d.mstats){const m=M.find(x=>x.id===d.mstats);if(!m)return;
     if(statsBlock(m)){const w=t.parentNode;w.querySelectorAll('.mbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='mbub';b.textContent=statsBlock(m);w.appendChild(b);setTimeout(()=>b.remove(),3200);return}
     openStats(m);return}
+  if(d.sh&&t.closest('#stsheet')){shareStat(openStats.m,d.sh);return}
   if('stclose' in d){closeStats();return}
   if(t.classList.contains('sface')){sayFace(t);return}
   if('how' in d){showInfo('<h3 style="margin-top:0">Come si sceglie</h3>'+MVP_RULES);return}
