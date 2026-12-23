@@ -194,6 +194,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .tl{position:absolute;font:400 15px Bangers,sans-serif;letter-spacing:1px;padding:0 8px;border-radius:5px;top:2.5%;border:2px solid #111}
   .tl{top:15.5%!important;font-size:13px!important;opacity:.92;z-index:1}.tl.a{left:6%;background:#fff;color:#111}.tl.b{left:auto;right:6%;background:#111;color:#fff}
   #baffo{position:absolute;right:13%;top:0;width:12%;height:14%;background:none;border:0;padding:0;cursor:pointer}
+  .fbaffo{transform-box:fill-box;transform-origin:50% 100%}.fbaffo.jump{animation:fbj .6s ease}
+  @keyframes fbj{0%{transform:none}20%{transform:translateY(1px) scale(1.08,.9)}45%{transform:translateY(-7px) scale(.95,1.06)}70%{transform:translateY(0) scale(1.05,.94)}100%{transform:none}}
   .bub.win{z-index:5}.bub.win::after{content:'';position:absolute;right:28%;top:100%;border:6px solid transparent;border-top-color:#fff}
   .bub{position:absolute;right:24%;top:-2%;background:#fff;color:#111;font:700 14px "Barlow Condensed",sans-serif;padding:4px 8px;border-radius:10px;animation:pop 1.6s ease forwards;pointer-events:none}
   @keyframes pop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
@@ -1962,7 +1964,7 @@ ${S==='natale'?`<path d="M-3 11 L2 4 L46 4 L51 11 Q44 8.5 36 10 Q26 8 16 10 Q6 8
 ${S==='inverno'?`<path d="M2 14 v4 M14 13 v5 M30 11 v4 M44 10 v5" stroke="#cfe3f2" stroke-width="1.2"/>`:''}
 ${S==='primavera'?`<rect x="20" y="28" width="16" height="3" fill="#6cbf4a"/><circle cx="23" cy="28" r="1.8" fill="#ff7eb6"/><circle cx="28" cy="28" r="1.8" fill="#ffe14d"/><circle cx="33" cy="28" r="1.8" fill="#c58bff"/>`:''}
 ${S==='autunno'?`<path d="M8 4 l3 -3 l3 3 l-3 3z M34 0 l3 -3 l3 3 l-3 3z" fill="#e07b24"/>`:''}</g>
-<g transform="translate(314 4) scale(1.15)"><rect x="-1" y="14" width="2" height="20" fill="#b5835a"/><rect x="-4" y="32" width="9" height="3" fill="#d5392c"/><rect x="4" y="18" width="10" height="12" rx="3" fill="#fff" stroke="#111" stroke-width="1"/><path d="M6 30 v5 M12 30 v5" stroke="#1b3a6b" stroke-width="2.5"/><circle cx="9" cy="11" r="7" fill="#f2c9a0" stroke="#111" stroke-width="1"/><path d="M2.5 9 Q3 3 9 3 Q15 3 15.5 9 Q13 6 9 6.5 Q5 6 2.5 9Z" fill="#8c8c8c" stroke="#111" stroke-width=".6"/><path d="M5 13.5 Q9 11.5 13 13.5 Q11 15 9 14 Q7 15 5 13.5Z" fill="#8c8c8c" stroke="#111" stroke-width=".5"/><circle cx="7" cy="10.5" r=".9" fill="#111"/><circle cx="11" cy="10.5" r=".9" fill="#111"/>${acc(S,9,11,7)}${S==='estate'?`<path d="M15 20 l6 -4 l1 5z" fill="#e6ff3a" stroke="#111" stroke-width=".5"/>`:''}</g>`,
+<g transform="translate(314 4) scale(1.15)"><g class="fbaffo"><rect x="-1" y="14" width="2" height="20" fill="#b5835a"/><rect x="-4" y="32" width="9" height="3" fill="#d5392c"/><rect x="4" y="18" width="10" height="12" rx="3" fill="#fff" stroke="#111" stroke-width="1"/><path d="M6 30 v5 M12 30 v5" stroke="#1b3a6b" stroke-width="2.5"/><circle cx="9" cy="11" r="7" fill="#f2c9a0" stroke="#111" stroke-width="1"/><path d="M2.5 9 Q3 3 9 3 Q15 3 15.5 9 Q13 6 9 6.5 Q5 6 2.5 9Z" fill="#8c8c8c" stroke="#111" stroke-width=".6"/><path d="M5 13.5 Q9 11.5 13 13.5 Q11 15 9 14 Q7 15 5 13.5Z" fill="#8c8c8c" stroke="#111" stroke-width=".5"/><circle cx="7" cy="10.5" r=".9" fill="#111"/><circle cx="11" cy="10.5" r=".9" fill="#111"/>${acc(S,9,11,7)}${S==='estate'?`<path d="M15 20 l6 -4 l1 5z" fill="#e6ff3a" stroke="#111" stroke-width=".5"/>`:''}</g></g>`,
   special:f=>{const b=document.createElement('div');b.className='rb';b.style.setProperty('--rx','20%');f.appendChild(b);setTimeout(()=>b.remove(),2400)},
   below:S=>`<div class="road one ${S}" id="road">${S==='inverno'?'<i class="pd" style="left:30%;top:20%"></i>':''}`+mover('r',16,0,carSvg('#1e88e5'),CAR_SAY,'flash','Macchina')+mover('l',16,-8,carSvg('#f2c230'),CAR_SAY,'flash','Macchina')+`</div>`+`<div class="park">`+['#d5392c','#e6e8ea','#2f6b3a','#6a3fa0','#ff9f1c'].map(c=>parkedB(S,c)).join('')+`</div>`
     +`<div class="strip" id="strip">`+bldB(S,'#5f6670','#d8c7a3','<rect x="13" y="21" width="10" height="7" fill="#8d949c" stroke="#333" stroke-width="1"/><circle cx="47" cy="42" r="4" fill="#9aa1a8" stroke="#333" stroke-width="1"/>','bld')+treeB(S)
@@ -2010,7 +2012,7 @@ function characterTap(){
   const f=$('#fld'),T=curTheme,S=curSeason,r=Math.random();
   const say=txt=>{const b=document.createElement('div');b.className='bub';b.style.cssText=T.bub;b.textContent=txt;f.appendChild(b);setTimeout(()=>b.remove(),1700)};
   /* al campo G. Mora i palloni escono dallo spogliatoio (houseTap): Baffo parla e basta */
-  if(T.id==='mora'){say(pick(r<.6?T.lines:SAY_SEASON[S]));return}
+  if(T.id==='mora'){const g=f.querySelector('.fbaffo');if(g){g.classList.remove('jump');void g.getBBox();g.classList.add('jump')}say(pick(r<.6?T.lines:SAY_SEASON[S]));return}
   if(r<.35)say(pick(T.lines));
   else if(r<.6)say(pick(SAY_SEASON[S]));
   else{T.special(f);if(Math.random()<.5)setTimeout(()=>say(pick(T.lines)),300)}
