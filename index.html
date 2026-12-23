@@ -888,7 +888,8 @@ function renderTable(){
   const pre=OFF()>ymd(new Date());
   $('#c-title').textContent=champName(s.CUR)==='Mini campionato'?'Classifica Mini campionato '+(s.CUR+1):'Classifica '+champName(s.CUR);
   $('#c-sub').textContent=n?n+(n===1?' partita':' partite'):'';
-  $('#c-band').innerHTML='';
+  {const nm0=champLow(s.CUR),Nm=nm0.charAt(0).toUpperCase()+nm0.slice(1);
+   $('#c-band').innerHTML=!off&&pre?`<div class="band"><b>${esc(Nm)}: si parte ${esc(fmtD(OFF()))} ${OFF().slice(0,4)}.</b> Da quel giorno partono la classifica e la classifica marcatori. Le partite di pre e post-campionato non contano per le classifiche: servono per presenze e statistiche.</div>`:'';}
   const ids=Object.keys(tab).filter(i=>tab[i].pg>0);
   const sorter=(a,b)=>tab[b].pt-tab[a].pt||tab[b].pg-tab[a].pg||rating(b)-rating(a);
   /* durante il campionato ci sono tutti (gli occasionali con l'etichetta); a campionato finito solo chi ha le presenze minime */
