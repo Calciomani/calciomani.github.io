@@ -194,11 +194,12 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .tl{position:absolute;font:400 15px Bangers,sans-serif;letter-spacing:1px;padding:0 8px;border-radius:5px;top:2.5%;border:2px solid #111}
   .tl{top:15.5%!important;font-size:13px!important;opacity:.92;z-index:1}.tl.a{left:6%;background:#fff;color:#111}.tl.b{left:auto;right:6%;background:#111;color:#fff}
   #baffo{position:absolute;right:13%;top:0;width:12%;height:14%;background:none;border:0;padding:0;cursor:pointer}
+  .bub.win{z-index:5}.bub.win::after{content:'';position:absolute;right:28%;top:100%;border:6px solid transparent;border-top-color:#fff}
   .bub{position:absolute;right:24%;top:-2%;background:#fff;color:#111;font:700 14px "Barlow Condensed",sans-serif;padding:4px 8px;border-radius:10px;animation:pop 1.6s ease forwards;pointer-events:none}
   @keyframes pop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
   .rb,.park .shot,.roofball:not(.pc){background:#fff url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22%3E%3CclipPath id=%22c%22%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%2210%22/%3E%3C/clipPath%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%2210%22 fill=%22%23fff%22/%3E%3Cg clip-path=%22url%28%23c%29%22 fill=%22%23111%22%3E%3Cpolygon points=%2210.00,6.40 13.42,8.89 12.12,12.91 7.88,12.91 6.58,8.89%22/%3E%3Cpolygon points=%2213.47,5.23 12.27,1.54 15.41,-0.74 18.55,1.54 17.35,5.23%22/%3E%3Cpolygon points=%2215.61,11.82 18.75,9.54 21.89,11.82 20.69,15.51 16.81,15.51%22/%3E%3Cpolygon points=%2210.00,15.90 13.14,18.18 11.94,21.87 8.06,21.87 6.86,18.18%22/%3E%3Cpolygon points=%224.39,11.82 3.19,15.51 -0.69,15.51 -1.89,11.82 1.25,9.54%22/%3E%3Cpolygon points=%226.53,5.23 2.65,5.23 1.45,1.54 4.59,-0.74 7.73,1.54%22/%3E%3C/g%3E%3Cg stroke=%22%23111%22 stroke-width=%22.55%22%3E%3Cline x1=%2210.00%22 y1=%226.40%22 x2=%2210.00%22 y2=%223.60%22/%3E%3Cline x1=%2213.42%22 y1=%228.89%22 x2=%2216.09%22 y2=%228.02%22/%3E%3Cline x1=%2212.12%22 y1=%2212.91%22 x2=%2213.76%22 y2=%2215.18%22/%3E%3Cline x1=%227.88%22 y1=%2212.91%22 x2=%226.24%22 y2=%2215.18%22/%3E%3Cline x1=%226.58%22 y1=%228.89%22 x2=%223.91%22 y2=%228.02%22/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat!important}
   .rb{position:absolute;width:4%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #111;pointer-events:none;animation:roll 2.2s cubic-bezier(.2,.7,.3,1) forwards}
-  @keyframes roll{from{right:var(--rx,20%);top:14%;transform:rotate(0)}to{right:60%;top:62%;transform:rotate(-720deg)}}
+  @keyframes roll{from{right:var(--rx,20%);top:14%;transform:rotate(0)}to{right:var(--ex,60%);top:var(--ey,62%);transform:rotate(var(--er,-720deg))}}
   .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .fx .fl{position:absolute;top:-4%;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.9;animation:snow linear infinite}
   @keyframes snow{from{top:-4%;transform:translateX(0)}to{top:104%;transform:translateX(16px)}}
@@ -2015,8 +2016,9 @@ function characterTap(){
   else{T.special(f);if(Math.random()<.5)setTimeout(()=>say(pick(T.lines)),300)}
 }
 function houseTap(){const f=$('#fld'),T=curTheme;if(!T||T.id!=='mora')return;
-  const n=1+Math.floor(Math.random()*3);
-  for(let i=0;i<n;i++)setTimeout(()=>{const b=document.createElement('div');b.className='rb';b.style.setProperty('--rx',(6+Math.random()*9).toFixed(1)+'%');f.appendChild(b);setTimeout(()=>b.remove(),2400)},i*260)}
+  if(!f.querySelector('.bub.win')){const w=document.createElement('div');w.className='bub win';w.style.cssText='right:1%;left:auto;top:-9%';w.textContent=pick(['I miei palloni!','Non perdetemi i palloni!','Ehi, quelli sono miei!','Poi li riportate dentro!','Li ho contati, eh!']);f.appendChild(w);setTimeout(()=>w.remove(),1700)}
+  const n=2+Math.floor(Math.random()*3);
+  for(let i=0;i<n;i++)setTimeout(()=>{const b=document.createElement('div');b.className='rb';const rx=6+Math.random()*9,ex=8+Math.random()*80;b.style.setProperty('--rx',rx.toFixed(1)+'%');b.style.setProperty('--ex',ex.toFixed(1)+'%');b.style.setProperty('--ey',(28+Math.random()*62).toFixed(1)+'%');b.style.setProperty('--er',(ex<rx?720:-720)*(1+Math.random())+'deg');b.style.animationDuration=(1.6+Math.random()*1.1).toFixed(2)+'s';f.appendChild(b);setTimeout(()=>b.remove(),2400)},i*260)}
 let curTheme=null,curSeason=null;
 /* ---------- avatar disegnati ---------- */
 const AVO={
