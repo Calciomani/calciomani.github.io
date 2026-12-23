@@ -262,7 +262,13 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .verrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.verlink{background:none;border:0;padding:4px 0;color:inherit;font:inherit;text-align:left;cursor:pointer}.gear{background:none;border:0;padding:6px;color:#9aa0a6;opacity:.55;cursor:pointer;-webkit-tap-highlight-color:transparent}.gear.spin svg{animation:gsp .4s ease}@keyframes gsp{to{transform:rotate(90deg)}}
 .admpg{position:fixed;inset:0;z-index:150;background:var(--bg,#f4f1e8);overflow:auto;-webkit-overflow-scrolling:touch}.admbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#111;color:#fff}.admbar b{font:700 20px Fredoka,sans-serif}.admbar .btn{color:#111!important;background:#fff!important}
 .admin{padding:12px 14px 60px;display:grid;gap:10px}.adms{background:#fff;color:#111;border:2px solid #111;border-radius:14px;padding:10px 12px}.adms summary{font:700 18px Fredoka,sans-serif;cursor:pointer}.admin label{display:grid;gap:3px;margin:8px 0;font-size:14px}.admin input,.admin select{font-size:16px;padding:8px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;width:100%;box-sizing:border-box}
-.admin h4{margin:14px 0 2px}.admbox{display:block}.admin .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.admin .row select{flex:1 1 180px}.admin .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin .gl{grid-template-columns:1fr 64px;align-items:center;margin:4px 0}.admin .gl input{padding:4px 6px}.btn.danger{background:#b3261e;color:#fff;border-color:#111}.btn[disabled]{opacity:.4}body.noscroll{overflow:hidden}
+.admin h4{margin:14px 0 2px}.alist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.achip{display:inline-flex;align-items:center;gap:4px;background:#e8f3ea;border:2px solid #111;border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px}.achip.fix{background:#f1f1f1}.achip button{background:none;border:0;font:700 18px/1 sans-serif;padding:0 0 0 2px;cursor:pointer;color:#b3261e}.admbox{display:block}.admin .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.admin .row select{flex:1 1 180px}.admin .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin .gl{grid-template-columns:1fr 64px;align-items:center;margin:4px 0}.admin .gl input{padding:4px 6px}.btn.danger{background:#b3261e;color:#fff;border-color:#111}.btn[disabled]{opacity:.4}body.noscroll{overflow:hidden}
+/* finestre e area riservata sempre chiare, anche col telefono in modalità scura */
+.askbox,.admin .adms{color-scheme:light}
+.askbox .btn:not(.pri):not(.danger),.admin .btn:not(.pri):not(.danger){background:#fff!important;color:#111!important;border-color:#111!important}
+.askbox input,.askbox select,.admin input,.admin select{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border-color:#111!important;caret-color:#111}
+.admin .adms .mut,.admin .adms .small{color:#555}
+.askbox input::placeholder,.admin input::placeholder{color:#999!important;-webkit-text-fill-color:#999!important}
   .nline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nline h3{margin:0}.pc .nick{margin:1px 0 2px;line-height:1.2}
 #chiesa{position:absolute;left:50%;top:0;width:18%;height:13%;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}#chiesa .bub2{bottom:auto;top:85%}
     .bird{position:absolute;width:5.5%;min-width:18px;aspect-ratio:6/5;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}.bird svg{width:100%;height:auto;display:block}.bird .bub2{bottom:auto;top:100%}
@@ -1395,8 +1401,9 @@ function parseList(text){
   const bare=s=>norm(s).replace(/["“”()]/g,'').replace(/ (amic[oaie]|ospite|cugin[oa]|fratello|sorella|collega)( (di|del|della|dello))? /g,' ').replace(/\s+/g,' ').trim();
   for(const l of lines){
     const n=bare(l);if(!n)continue;const guest=/[("]/.test(l),first=n.split(' ')[0];
-    let p=P.find(x=>bare(x.name)===n||(x.nick&&bare(x.nick)===n));
-    if(!p&&!guest)p=P.find(x=>bare(x.name)===first||bare(x.name).split(' ')[0]===first&&!/[("]/.test(x.name)||(x.nick&&bare(x.nick)===first));
+    const al=(x,v)=>(x.aliases||[]).some(a=>bare(a)===v);
+    let p=P.find(x=>bare(x.name)===n||(x.nick&&bare(x.nick)===n))||P.find(x=>al(x,n));
+    if(!p&&!guest)p=P.find(x=>bare(x.name)===first||bare(x.name).split(' ')[0]===first&&!/[("]/.test(x.name)||(x.nick&&bare(x.nick)===first))||(!guest&&P.find(x=>al(x,first)));
     if(!p&&!guest)p=P.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first);
     if(!p&&guest){const host=n.split(' ').slice(-1)[0];p=P.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first&&bare(x.name).endsWith(host))}
     if(p)found.add(p.id);else if(!unk.includes(l))unk.push(l);
@@ -2468,7 +2475,10 @@ function admRender(){const a=$('#admpg');if(!a||!AD)return;
     <label>Presenze iniziali (prima dell'app)<input type="number" min="0" id="a-pres0" value="${esc(raw.pres0??'')}"></label>
     <label>Elo attuale (valore nascosto, di solito 1000)<input type="number" id="a-elo" value="${elo??''}" placeholder="non impostato"></label>
     <div class="row"><button class="btn pri" data-a="psave">Salva valori</button>${isArch(p)?'<button class="btn" data-a="punarch">Togli dall\'archivio</button>':''}</div>
-    <h4>Unisci con un altro profilo</h4><p class="small mut">Tutto quello che ha l'altro profilo (partite, gol, presenze, cellulare) passa a <b>${esc(nm(p))}</b>, poi l'altro profilo viene cancellato.</p>
+    <h4>Nomi con cui l'app lo riconosce</h4><p class="small mut">Quando nella lista WhatsApp compare uno di questi nomi, l'app lo assegna a ${esc(nm(p))}.</p>
+    <div class="alist"><span class="achip fix">${esc(p.name||'')}</span>${p.nick?`<span class="achip fix">${esc(p.nick)}</span>`:''}${(raw.aliases||[]).map((a,i)=>`<span class="achip">${esc(a)}<button type="button" data-a="aldel" data-i="${i}" aria-label="Togli ${esc(a)}">×</button></span>`).join('')}</div>
+    <div class="row"><input id="a-alias" placeholder="Altro nome, es. Ricky" autocomplete="off" style="flex:1 1 160px"><button class="btn" data-a="aladd">Aggiungi</button></div>
+    <h4>Unisci con un altro profilo</h4><p class="small mut">Tutto quello che ha l'altro profilo (partite, gol, presenze, cellulare) passa a <b>${esc(nm(p))}</b>, poi l'altro profilo viene cancellato. Il suo nome resta tra i nomi riconosciuti, così la volta dopo l'app non crea un doppione.</p>
     <div class="row"><select id="a-mrg"><option value="">— scegli il profilo da assorbire —</option>${ps.filter(x=>x.id!==p.id).map(x=>opt(x.id)).join('')}</select><button class="btn" data-a="pmerge">Unisci</button></div>
     <h4>Elimina profilo</h4><p class="small mut">${n?`Ha giocato ${n} ${n===1?'partita':'partite'}: per non rovinare le partite, invece di cancellarlo uniscilo a un altro profilo.`:'Non ha mai giocato con l\'app: si può cancellare.'}</p>
     <button class="btn danger" data-a="pdel"${n?' disabled':''}>Elimina ${esc(nm(p))}</button></div>`})():'';
@@ -2508,13 +2518,22 @@ async function admClick(e){const b=e.target.closest('[data-a]');if(!b)return;con
   if(a==='psave'){const p=byId(admSel);if(!p)return;const raw=admRaw('players',p.id)||{};const pr=v('a-pres0'),el=v('a-elo');
     if(!await askConfirm(`<p>Salvo i valori di <b>${esc(nm(p))}</b>?<br>Presenze iniziali: ${pr||'0'} · Elo: ${el||'non impostato'}</p>`,'Salva','Annulla'))return;
     raw.pres0=pr===''?0:+pr;await aq('admin_save',{p_table:'players',p_id:p.id,p_data:raw});if(el!=='')await aq('admin_save',{p_table:'ratings',p_id:p.id,p_data:{level:+el}});toast('Salvato');await admReload();return}
+  if(a==='aladd'||a==='aldel'){const p=byId(admSel);if(!p)return;const raw=admRaw('players',p.id)||{};const al=Array.isArray(raw.aliases)?raw.aliases:[];
+    if(a==='aldel'){const x=al[+b.dataset.i];if(!await askConfirm(`<p>Tolgo <b>${esc(x)}</b> dai nomi di ${esc(nm(p))}?</p>`,'Togli','Annulla'))return;al.splice(+b.dataset.i,1)}
+    else{const x=v('a-alias').replace(/\s+/g,' ');if(!x)return toast('Scrivi un nome');const n=norm(x);
+      if([p.name,p.nick,...al].some(y=>y&&norm(y)===n))return toast('Questo nome c\'è già');
+      const other=P.find(q=>q.id!==p.id&&[q.name,q.nick,...(q.aliases||[])].some(y=>y&&norm(y)===n));
+      if(other)return toast(`"${x}" è già usato da ${nm(other)}`);
+      if(!await askConfirm(`<p>D'ora in poi, se nella lista c'è scritto <b>${esc(x)}</b>, l'app lo assegna a <b>${esc(nm(p))}</b>. Va bene?</p>`,'Aggiungi','Annulla'))return;al.push(x)}
+    raw.aliases=al;await aq('admin_save',{p_table:'players',p_id:p.id,p_data:raw});toast('Nomi aggiornati');await admReload();return}
   if(a==='punarch'){const p=byId(admSel);const raw=admRaw('players',p.id)||{};raw.restored=ymd(new Date());await aq('admin_save',{p_table:'players',p_id:p.id,p_data:raw});toast(nm(p)+' tolto dall\'archivio');await admReload();return}
   if(a==='pmerge'){const k=admSel,d=v('a-mrg');if(!k||!d)return toast('Scegli il profilo da assorbire');const uses=admUses(d);
     if(!await askConfirm(`<p>Unisco <b>${esc(admName(d))}</b> dentro <b>${esc(admName(k))}</b>.</p><p class="small">${uses.length} ${uses.length===1?'partita passa':'partite passano'} a ${esc(admName(k))}, insieme a gol e presenze. Poi il profilo ${esc(admName(d))} viene cancellato. Non si può annullare.</p>`,'Unisci','Annulla'))return;
     for(const r of uses){const m=JSON.parse(JSON.stringify(r.data));const g=m.goals||{};if(g[d]){g[k]=(+g[k]||0)+(+g[d]);delete g[d]}m.goals=g;
       let o=JSON.parse(JSON.stringify(m).split(`"${d}"`).join(`"${k}"`));['teamA','teamB'].forEach(t=>{if(Array.isArray(o[t]))o[t]=o[t].filter((x,i,arr)=>arr.indexOf(x)===i)});
       await aq('admin_save',{p_table:'matches',p_id:r.id,p_data:o})}
-    const kp=admRaw('players',k)||{},dp=admRaw('players',d)||{};kp.pres0=(+kp.pres0||0)+(+dp.pres0||0);['role','birth','age','height','weight','nick','photo','av','foot'].forEach(f=>{if((kp[f]===undefined||kp[f]==='')&&dp[f]!==undefined&&dp[f]!=='')kp[f]=dp[f]});
+    const kp=admRaw('players',k)||{},dp=admRaw('players',d)||{};kp.pres0=(+kp.pres0||0)+(+dp.pres0||0);
+    {const al=Array.isArray(kp.aliases)?kp.aliases:[];[dp.name,dp.nick,...(dp.aliases||[])].forEach(x=>{if(x&&![kp.name,kp.nick,...al].some(y=>y&&norm(y)===norm(x)))al.push(x)});kp.aliases=al}['role','birth','age','height','weight','nick','photo','av','foot'].forEach(f=>{if((kp[f]===undefined||kp[f]==='')&&dp[f]!==undefined&&dp[f]!=='')kp[f]=dp[f]});
     await aq('admin_save',{p_table:'players',p_id:k,p_data:kp});
     if(admRating(k)==null&&admRating(d)!=null)await aq('admin_save',{p_table:'ratings',p_id:k,p_data:{level:admRating(d)}});
     if(!admPhone(k)&&admPhone(d))await aq('admin_save',{p_table:'contacts',p_id:k,p_data:{phone:admPhone(d)}});
