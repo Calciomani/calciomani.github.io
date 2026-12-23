@@ -553,7 +553,8 @@ svg.avs{border-radius:50%;flex:none;display:inline-block;vertical-align:middle;p
 :root[data-theme=dark] .elo{color:var(--acc)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .elo{color:var(--acc)}}
 .dots{display:flex;gap:4px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.dot.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
+.dottip{position:absolute;bottom:calc(100% + 8px);z-index:20;width:140px;background:#111;color:#fff;border-radius:10px;padding:6px 8px;font:500 12px/1.35 Fredoka,sans-serif;text-align:center;box-shadow:0 4px 12px #0004;pointer-events:none}
 .dot.w{background:var(--pitch)}.dot.d{background:#b9b9b9}.dot.l{background:var(--red)}
 .tag{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--line)}
 .pc.ed{cursor:pointer}
@@ -721,10 +722,25 @@ const champLow=k=>k===seasonKey(C.officialFrom)?'Mini campionato':'campionato '+
 const phaseOf=m=>isChamp(m.date)?'camp':m.date>seasonTo(seasonKey(m.date))?'post':'pre';
 const OFF=()=>champFrom(seasonKey(ymd(new Date())));
 const seasonLbl=k=>k+'/'+String((k+1)%100).padStart(2,'0');
+/* tocco su un pallino della forma: data, risultato e quanto tempo fa */
+function dotTip(el){
+  const was=el.classList.contains('on');
+  document.querySelectorAll('.dottip').forEach(x=>x.remove());document.querySelectorAll('.dot.on').forEach(x=>x.classList.remove('on'));
+  if(was)return;
+  const [dt,me,ot]=(el.dataset.fdot||'').split('|');if(!dt)return;
+  const g=Math.round((dObj(ymd(new Date()))-dObj(dt))/864e5);
+  const fa=g<=0?'oggi':g===1?'ieri':g<14?g+' giorni fa':g<60?Math.round(g/7)+' settimane fa':Math.round(g/30.4)+' mesi fa';
+  const es=+me>+ot?'Vinta':+me<+ot?'Persa':'Pareggio';
+  const tip=document.createElement('div');tip.className='dottip';
+  tip.innerHTML=`<b>${es} ${me}–${ot}</b><br>${esc(fmtS(dt))} · ${fa}`;
+  el.classList.add('on');el.parentNode.style.position='relative';el.parentNode.appendChild(tip);
+  tip.style.left=Math.max(0,el.offsetLeft+el.offsetWidth/2-70)+'px';
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.dot,.dottip')){document.querySelectorAll('.dottip').forEach(x=>x.remove());document.querySelectorAll('.dot.on').forEach(x=>x.classList.remove('on'))}},true);
 function compute(){
-  const R={},G={},S={},T={},F={},PRE={},FI={};
+  const R={},G={},S={},T={},F={},FM={},PRE={},FI={};
   const PR={},LD={},RC={};let RT=0,FIRST=null;const CUT=(seasonKey(ymd(new Date())))+'-09-01';
-  const init=id=>{if(!(id in R)){const p=byId(id);R[id]=(id in HID)?+HID[id]:(+(p&&p.level)||1000);PR[id]=+(p&&p.pres0)||0;G[id]=0;S[id]={pg:0,v:0,n:0,s:0,pt:0};T[id]={pg:0,v:0,n:0,s:0,pt:0};F[id]=[]}};
+  const init=id=>{if(!(id in R)){const p=byId(id);R[id]=(id in HID)?+HID[id]:(+(p&&p.level)||1000);PR[id]=+(p&&p.pres0)||0;G[id]=0;S[id]={pg:0,v:0,n:0,s:0,pt:0};T[id]={pg:0,v:0,n:0,s:0,pt:0};F[id]=[];FM[id]=[]}};
   P.forEach(p=>init(p.id));
   const played=M.filter(m=>m.status==='played'&&Array.isArray(m.teamA)&&Array.isArray(m.teamB)&&m.teamA.length&&m.teamB.length).sort(byDate);
   let nOff=0,nTest=0,nAll=0;const K=+C.k||32;const CUR=seasonKey(ymd(new Date()));
@@ -743,11 +759,11 @@ function compute(){
     PRE[m.id].r={};for(const i in dl)PRE[m.id].r[i]=R[i];PRE[m.id].d={...dl};
     for(const i in dl){R[i]+=dl[i];G[i]++}
     const tab=!inCur?null:off?S:T;
-    const rec=(team,s)=>team.forEach(i=>{F[i].push(s);if(!tab)return;const r=tab[i];r.pg++;if(s===1){r.v++;r.pt+=3}else if(s===0){r.s++;r.pt+=1}else{r.n++;r.pt+=2}});
-    rec(m.teamA,Sa);rec(m.teamB,1-Sa);
+    const rec=(team,s,me,ot)=>team.forEach(i=>{F[i].push(s);FM[i].push([m.date,me,ot]);if(!tab)return;const r=tab[i];r.pg++;if(s===1){r.v++;r.pt+=3}else if(s===0){r.s++;r.pt+=1}else{r.n++;r.pt+=2}});
+    rec(m.teamA,Sa,+m.scoreA||0,+m.scoreB||0);rec(m.teamB,1-Sa,+m.scoreB||0,+m.scoreA||0);
     FI[m.id]={};[...m.teamA,...m.teamB].forEach(i=>FI[m.id][i]=F[i].length-1);
   }
-  return {R,G,S,T,F,PR,PRE,FI,LD,RC,RT,FIRST,CUT,nOff,nTest,nAll,CUR};
+  return {R,G,S,T,F,FM,PR,PRE,FI,LD,RC,RT,FIRST,CUT,nOff,nTest,nAll,CUR};
 }
 const rating=id=>stats&&id in stats.R?stats.R[id]:((id in HID)?+HID[id]:(+(byId(id)||{}).level||1000));
 const pres=id=>stats&&stats.PR&&id in stats.PR?stats.PR[id]:(+(byId(id)||{}).pres0||0);
@@ -903,12 +919,12 @@ function pinfo(p){
 }
 function lastSeen(id){const m=M.filter(m=>m.status==='played'&&[...(m.teamA||[]),...(m.teamB||[])].includes(id)).sort(byDate).pop();return m?m.date:''}
 function card(p,s,lite){
-  const f=(s.F[p.id]||[]).slice(-5);const ed=admin&&editing===p.id;
+  const f=(s.F[p.id]||[]).slice(-5),fm=(s.FM&&s.FM[p.id]||[]).slice(-5);const ed=admin&&editing===p.id;
   const sel=ROLES.map(r=>`<option${p.role===r?' selected':''}>${r}</option>`).join('');
   return `<div class="pc${admin?' ed':''}${ed?' sheet':''}"${admin&&!ed?` data-pedit="${esc(p.id)}"`:''}>${ed?`<div class="sheetbar"><button class="btn" data-pcancel>← Indietro</button><b>Scheda giocatore</b><button class="btn pri" data-psave="${esc(p.id)}">Salva</button></div>`:''}<div class="head"><div><h3>${esc(p.name||'')}</h3>${PH[p.id]?`<a class="wa" href="https://wa.me/${esc((PH[p.id].startsWith('+')?PH[p.id].slice(1):(PH[p.id].startsWith('00')?PH[p.id].slice(2):'39'+PH[p.id])))}" target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="M7 17.5l.8-2.6A5.6 5.6 0 1 1 10 17l-3 .5z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9.3c.2 1.6 1.7 3.4 3.6 3.9l.8-.9 1.2.6-.3 1c-2.6.3-5.6-2.5-5.6-5l1-.3.6 1.2z" fill="#fff"/></svg></a>`:''}${p.nick?`<span class="mut small">${esc(p.nick)}</span> `:''}${!isFixed(p)?'<span class="tag occ">occasionale</span>':''}</div></div>
     ${mediaRow(p,ed)}
     ${lite?`<div class="small">${p.role?esc(p.role):'<span class="mut">Ruolo da inserire</span>'}${lastSeen(p.id)?` · <span class="mut">ultima volta ${esc(fmtS(lastSeen(p.id)))}</span>`:''}</div>`:pinfo(p)}
-    <div class="prow"><div class="ppres"><div class="pp1"><span class="elo">${recPres(p)}</span><span class="small mut">presenze su ${recTot()} partite</span></div>${f.length?`<div class="dots" title="Ultime partite: verde vinta, rosso persa, grigio pareggio">${f.map(x=>`<span class="dot ${x===1?'w':x===0?'l':'d'}"></span>`).join('')}</div><span class="tiny mut">ultime ${f.length}</span>`:''}</div>${lite?'':`<div class="pelo" title="Indice bilanciamento (Elo)"><b>${Math.round(rating(p.id))}</b><span>Elo</span></div>`}</div>
+    <div class="prow"><div class="ppres"><div class="pp1"><span class="elo">${recPres(p)}</span><span class="small mut">${recPres(p)===1?'partita':'partite'} su ${recTot()}${recTot()?` (${Math.round(recPres(p)*100/recTot())}%)`:''}</span></div>${f.length?`<div class="dots" title="Ultime partite: verde vinta, rosso persa, grigio pareggio">${f.map((x,k)=>`<button type="button" class="dot ${x===1?'w':x===0?'l':'d'}" data-fdot="${fm[k]?esc(fm[k].join('|')):''}" aria-label="Dettagli partita"></button>`).join('')}</div><span class="tiny mut">ultime ${f.length}</span>`:''}</div>${lite?'':`<div class="pelo" title="Indice bilanciamento (Elo)"><b>${Math.round(rating(p.id))}</b><span>Elo</span></div>`}</div>
     ${ed&&lite?`<div class="gedit"><div class="grid2">
       <label class="namefld">Nome<input data-f="name" data-orig="${esc(p.name||'')}" value="${esc(p.name||'')}"><span class="namewarn" hidden>⚠️ L'app riconosce i giocatori dal <b>nome scritto nella lista WhatsApp</b>. Se lo cambi qui, nella lista va scritto uguale, altrimenti l'app lo prende per un'altra persona.</span></label>
       <label>Ruolo<select data-f="role"><option value=""></option>${sel}</select></label></div>
@@ -2175,6 +2191,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('.gedit')&&!e.target.closest('button'))return;
   const t=e.target.closest('button,a,[data-pedit]');if(!t)return;
   const d=t.dataset;
+  if('fdot' in d){dotTip(t);return}
   if(t.id==='h-copy'){const m=shown();const txt=waText(m);try{await navigator.clipboard.writeText(txt);toast('Copiato: incollalo nel gruppo')}catch(_){const b=$('#copybox');b.hidden=false;b.value=txt;b.select();toast('Seleziona e copia il testo')}return}
   if(t.closest&&t.closest('.chl')){const c=t.closest('.chl'),fx=pick(['jmp','spn','spl','toss']);['jmp','spn','spl','toss'].forEach(x=>c.classList.remove(x));void c.offsetWidth;c.classList.add(fx);
     c.querySelectorAll('.bub2').forEach(x=>x.remove());{const pm=planned(),ids=pm?[...(pm.teamA||[]),...(pm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Piantala!','Sono qui solo per il Baffo!','Alex, smettila!',who+', smettila!','Giù le mani!','Ehi, non si tocca!','Adesso chiamo il Baffo!','Pensa a giocare, tu!','Guarda che sei sposato!','Hai una moglie a casa!','Lo dico al Baffo!','Lo dico a tua moglie!','Forza Bianchi!','Vai Scuri!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
