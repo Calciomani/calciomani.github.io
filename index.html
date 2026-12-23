@@ -397,7 +397,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   <label>Qualcuno si è infortunato e la sua squadra è rimasta con uno in meno?<select id="r-short"><option value="">No, nessun infortunio</option><option value="A">Sì, i Bianchi sono rimasti in uno in meno</option><option value="B">Sì, gli Scuri sono rimasti in uno in meno</option></select></label>
   <p class="small" id="r-odd" hidden style="margin:4px 0;padding:8px 10px;border-radius:10px;background:var(--bg)"></p>
   <div class="rainq" id="r-rain"><span class="small mut" id="r-rainq" style="flex-basis:100%">☔ Le previsioni davano possibile pioggia. Ha piovuto?</span><button data-rain="1">Sì</button><button data-rain="0">No</button><span class="small mut" id="r-wxinfo" style="flex-basis:100%"></span></div>
-  <div class="row"><button class="btn pri" id="r-save">Salva risultato</button></div>
+  <div class="row savrow"><button class="btn pri" id="r-save">Salva risultato</button><button type="button" class="bhouse" data-bwsay="fine" aria-label="Baffo alla porta di casa" id="r-house"></button></div>
 </div>
 <div class="party" id="party" hidden><button class="pclose" data-pclose aria-label="Chiudi">✕</button><div class="msg" id="party-msg"></div><div class="pmid"><div class="pmvp" id="p-mvp" hidden></div><span class="mstw pstw"><button class="btn pri pbig" id="p-stats">👑 Guarda il Migliore in campo e le statistiche</button></span></div><div class="pfoot"><div class="cheers" id="cheers"></div></div></div>
 
@@ -465,6 +465,7 @@ body.lock{overflow:hidden}
 .pmiss{margin:10px 0 4px;background:#fff6c2;color:#111;border:2px solid #111;border-radius:14px;padding:8px 12px}.pmiss summary{font:600 15px Fredoka,sans-serif;cursor:pointer}.pmiss ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}.pmiss .mut{color:#555}
 .archive{margin-top:18px;border:2px dashed var(--line);border-radius:14px;padding:8px 12px}.archive summary{font:400 18px Bangers,sans-serif;letter-spacing:1px;cursor:pointer}
 .ctabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 0;background:var(--bg)}.ctabs button{border:2px solid #111;border-radius:12px;background:var(--card);color:var(--ink);font:400 15px Bangers,sans-serif;letter-spacing:.5px;padding:8px 2px;box-shadow:2px 2px 0 #111}.ctabs button.on{background:#e6ff3a;color:#111}
+#res .savrow{align-items:flex-end;justify-content:space-between;flex-wrap:nowrap;position:relative}.bhouse{background:none;border:0;padding:0;margin:0 0 -6px;width:140px;flex:0 0 140px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}.bhouse svg.bh{display:block;width:100%;height:auto}.bhouse .bub2{left:auto;right:0;transform:none;bottom:100%;margin-bottom:4px;border:2px solid #111}
 #res.waiting>:not(h3):not(#r-when):not(#r-clock){display:none!important}
 .clk{display:flex;align-items:center;gap:12px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px}.clk1{font-size:34px}
 .bwbtn{position:relative;flex:none;width:68px;height:88px;padding:0;border:0;background:none;cursor:pointer}.bwbtn .bw{width:100%;height:100%;overflow:visible}
@@ -669,11 +670,11 @@ const phaseLbl=m=>(PHN[phaseOf(m)]||champName(seasonKey(m.date)))+' · partita n
 const histIdx=m=>M.filter(x=>x.status==='played'&&x.id!==m.id&&(x.teamA||[]).length&&byDate(x,m)<=0).length+1;
 const statsBlock=m=>histIdx(m)<STATS_MIN?`Statistiche e Migliore in campo sono disponibili dalla ${STATS_MIN}ª partita giocata in poi!`:'';
 const seasonIdx=m=>M.filter(x=>x.status==='played'&&x.id!==m.id&&(x.teamA||[]).length&&seasonKey(x.date)===seasonKey(m.date)&&byDate(x,m)<=0).length+1;
-const GOALW={Portiere:3,Difensore:2,Centrocampista:1.5,Jolly:1.25,Ala:1,Attaccante:1};
+const GOALW={Portiere:3,Difensore:2,Centrocampista:1.1,Jolly:1.1,Ala:1.1,Attaccante:1};
 const num=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)&&n>0?n:null};
 let GOALS={},STATS_AFTER=false;
 const MVP_RULES=`<p><b>👑 Migliore in campo.</b> Si sceglie solo tra i giocatori della squadra che ha vinto (in caso di pareggio, tra tutti). Ogni giocatore raccoglie punti:</p><ul class="rules">
-<li><b>Gol:</b> 3 punti per gol, moltiplicati per il ruolo: portiere ×3, difensore ×2, centrocampista ×1,5, jolly ×1,25, ala e attaccante ×1. Il gol di chi di solito non segna vale di più.</li>
+<li><b>Gol:</b> 3 punti per gol, moltiplicati per il ruolo: difensore ×2 (e portiere ×3, se un giorno ci sarà un portiere fisso); centrocampista, ala e jolly ×1,1; attaccante ×1. Da noi in attacco ci vanno quasi tutti a turno, quindi tra loro la differenza è piccola; il gol di un difensore vero vale invece molto di più.</li>
 <li><b>Bestia nera battuta:</b> +2,5 se ha vinto contro un avversario con cui aveva perso spesso (almeno 2 volte e il 60% delle sfide, su almeno 3).</li>
 <li><b>Fine del digiuno:</b> +2 se vince dopo 3 o più sconfitte di fila.</li>
 <li><b>Debutto vincente:</b> +1,5 alla prima partita, se vinta.</li>
@@ -1022,8 +1023,53 @@ const BAFFO_W=`<svg class="bw" viewBox="126 92 268 352" aria-hidden="true">
 <g class="bw-hand"><path d="M216 366 v-14" stroke="#d5392c" stroke-width="4" stroke-linecap="round"/></g><path d="M216 366 h9" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="366" r="3" fill="#111"/>
 </g>
 </svg>`;
-const BAFFO_SAY={pre:['Ancora presto, ragazzi!','Il campo è pronto?','Chi porta i palloni?','Puntuali, mi raccomando!'],live:['Su, che voglio andare a casa!','Vi ho già fatto giocare di più!','Forza che sono le 10:40!','Tic tac, tic tac…','Dai che manca poco!','Alle 23 chiudo il cancello!','Ho la cena che si fredda!','Guardate che spengo le luci!','Ultimi minuti, ragazzi!','Mia moglie mi aspetta!'],end:['Tempo scaduto!','Fine, tutti a casa!']};
+const BAFFO_SAY={pre:['Puntuali, mi raccomando!','Ma oggi ci siete tutti?','Sono 8 euro a testa!','Ehi tu, come ti chiami?','Dov\'è Giovanni con la mia focaccia?','Ma Kevin c\'è?','Angelotti è sempre in ritardo!','Non c\'è ancora nessuno negli spogliatoi!'],live:['Su, che voglio andare a casa!','Vi ho già fatto giocare di più!','Forza che sono le 10:40!','Tic tac, tic tac…','Dai che manca poco!','Alle 23 chiudo il cancello!','Ho la cena che si fredda!','Guardate che spengo le luci!','Ultimi minuti, ragazzi!','Mia moglie mi aspetta!'],end:['Tempo scaduto!','Fine, tutti a casa!']};BAFFO_SAY.fine=[...BAFFO_SAY.end,...BAFFO_SAY.live];
 
+/* casetta del custode a fine partita: luce accesa, Baffo sulla porta */
+const BAFFO_FULL=`<svg viewBox="100 92 300 534" aria-hidden="true">
+<path d="M212 462 h40 v116 h-40z M262 462 h40 v116 h-40z" fill="#24365e" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 594 q4 -22 52 -18 v18z M312 594 q-4 -22 -52 -18 v18z" fill="#111" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+<rect x="140" y="250" width="14" height="340" rx="7" fill="#b07a44" stroke="#111" stroke-width="6"/>
+<path d="M116 584 h62 l6 26 h-74z" fill="#d5392c" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M124 610 v10 M138 610 v12 M152 610 v12 M166 610 v10" stroke="#f0d36a" stroke-width="6" stroke-linecap="round"/>
+<rect x="196" y="320" width="120" height="152" rx="28" fill="#fff" stroke="#111" stroke-width="8"/>
+<path d="M200 338 Q206 322 236 320 L252 372 L256 472 L222 472 Q200 472 198 444Z" fill="#2c4a7a" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M312 338 Q306 322 276 320 L260 372 L256 472 L290 472 Q312 472 314 444Z" fill="#2c4a7a" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M256 380 V470" stroke="#c9ccce" stroke-width="4"/><circle cx="256" cy="384" r="4" fill="#c9ccce" stroke="#111" stroke-width="2"/>
+<path d="M214 420 h24 M274 420 h24" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+<path d="M226 322 L246 352 M286 322 L266 352" stroke="#1a2f52" stroke-width="5" stroke-linecap="round"/>
+<path d="M204 350 Q172 378 156 402" stroke="#111" stroke-width="32" stroke-linecap="round" fill="none"/><path d="M204 350 Q172 378 156 402" stroke="#fff" stroke-width="20" stroke-linecap="round" fill="none"/>
+<circle cx="150" cy="404" r="17" fill="#f2c9a0" stroke="#111" stroke-width="6"/>
+<g transform="translate(18 26)"><circle cx="338" cy="436" r="40" fill="#fff" stroke="#111" stroke-width="7"/><path d="M338 418 l16 12 -6 19 h-20 l-6 -19z" fill="#111"/><path d="M338 418 v-18 M354 430 l17 -6 M348 449 l10 15 M328 449 l-10 15 M322 430 l-17 -6" stroke="#111" stroke-width="5"/></g>
+<path d="M314 348 Q346 366 346 412" stroke="#111" stroke-width="32" stroke-linecap="round" fill="none"/><path d="M314 348 Q346 366 346 412" stroke="#fff" stroke-width="20" stroke-linecap="round" fill="none"/>
+<circle cx="350" cy="424" r="16" fill="#f2c9a0" stroke="#111" stroke-width="6"/>
+<g class="bw-head">
+<circle cx="256" cy="215" r="112" fill="#f2c9a0" stroke="#111" stroke-width="9"/>
+<path d="M144 205 Q140 160 160 140 Q172 112 205 106 Q230 92 256 98 Q284 90 310 104 Q342 112 354 138 Q374 160 368 205 Q356 186 344 192 Q336 168 314 172 Q298 156 278 164 Q262 150 246 162 Q226 152 210 168 Q188 166 178 186 Q160 182 144 205Z" fill="#8c8c8c" stroke="#111" stroke-width="8" stroke-linejoin="round"/><path d="M190 128 q14 -10 28 0 M240 116 q14 -10 28 0 M292 124 q14 -10 28 0" stroke="#6a6a6a" stroke-width="4" fill="none"/>
+<ellipse cx="146" cy="222" rx="14" ry="22" fill="#f2c9a0" stroke="#111" stroke-width="7"/><ellipse cx="366" cy="222" rx="14" ry="22" fill="#f2c9a0" stroke="#111" stroke-width="7"/>
+<circle cx="218" cy="214" r="17" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="294" cy="214" r="17" fill="#fff" stroke="#111" stroke-width="4"/>
+<g class="bw-eyes"><circle cx="216" cy="218" r="11" fill="#111"/><circle cx="292" cy="218" r="11" fill="#111"/><circle cx="219" cy="214" r="3.5" fill="#fff"/><circle cx="295" cy="214" r="3.5" fill="#fff"/></g>
+<path d="M198 188 l32 -4 M282 184 l32 4" stroke="#8c8c8c" stroke-width="9" stroke-linecap="round"/>
+<path d="M226 168 q30 -8 60 0 M234 156 q22 -6 44 0" stroke="#c58f6a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M186 208 l-12 -6 M186 220 l-12 4 M326 208 l12 -6 M326 220 l12 4" stroke="#c58f6a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="200" cy="250" r="12" fill="#e9a98a" opacity=".55"/><circle cx="312" cy="250" r="12" fill="#e9a98a" opacity=".55"/><ellipse cx="256" cy="242" rx="16" ry="13" fill="#e8a882" stroke="#111" stroke-width="5"/>
+<path class="bw-must" d="M256 258 Q226 248 196 264 Q180 274 172 264 Q182 298 218 288 Q240 282 256 272 Q272 282 294 288 Q330 298 340 264 Q332 274 316 264 Q286 248 256 258Z" fill="#8c8c8c" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+<path d="M234 300 Q256 312 278 300" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>`;
+const BAFFO_HOUSE=()=>`<svg viewBox="0 0 220 160" aria-hidden="true" class="bh">
+<defs><radialGradient id="bhglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd84d" stop-opacity=".8"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient></defs>
+<rect x="2" y="14" width="216" height="144" rx="16" fill="#1d2b4f"/>
+<path d="M2 150 h216 v4 q0 4 -4 4 h-208 q-4 0 -4 -4z" fill="#1b6b35"/>
+<ellipse cx="62" cy="146" rx="62" ry="22" fill="url(#bhglow)"/>
+<rect x="10" y="60" width="200" height="90" fill="#a7abb0" stroke="#111" stroke-width="5"/>
+<path d="M18 30 L202 30 L216 56 L4 56Z" fill="#4a4f57" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M22 38 H198 M16 46 H204" stroke="#3a3e45" stroke-width="3"/><rect x="2" y="54" width="216" height="8" rx="2" fill="#3c3f44" stroke="#111" stroke-width="4"/>
+<rect x="26" y="74" width="72" height="76" fill="#ffd25a" stroke="#111" stroke-width="5"/>
+<rect x="31" y="79" width="62" height="71" fill="#ffeeb0"/>
+<path d="M26 74 L12 81 L12 152 L26 150Z" fill="#7a4a26" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<rect x="126" y="84" width="60" height="38" fill="#ffd84d" stroke="#111" stroke-width="5"/>
+<path d="M156 86v34" stroke="#111" stroke-width="4"/>
+${BAFFO_FULL.replace('<svg viewBox','<svg x="18" y="32" width="84" height="128" viewBox')}
+</svg>`;
 const kickOf=m=>{const [h,mi]=String(m.ora||'21:30').split(/[:.]/).map(Number);const d=dObj(m.date);d.setHours(h||21,mi||0,0,0);return d};
 function paintClock(m){
   const c=$('#r-clock'),res=$('#res');if(!c||!m)return;
@@ -1046,7 +1092,7 @@ function renderPrep(){
   if(m&&m.teamA&&m.teamA.length){
     $('#res').hidden=false;
     $('#r-when').textContent=fmtD(m.date)+(m.campo?' · '+m.campo:'');
-    paintClock(m);
+    paintClock(m);{const h=$('#r-house');if(h&&!h.innerHTML)h.innerHTML=BAFFO_HOUSE()}
     if(filledFor!==m.id+':'+(m.updated||'')){
       filledFor=m.id+':'+(m.updated||'');
       scA=+m.scoreA||0;scB=+m.scoreB||0;$('#fa').textContent=scA;$('#fb').textContent=scB;$('#r-short').value=m.short||'';
@@ -1178,8 +1224,8 @@ function matchStats(m){
   /* imprese di ogni giocatore: servono per migliore in campo e menzioni */
   const NAMES={2:'Doppietta',3:'Tripletta',4:'Poker',5:'Manita'};
   const feats=i=>{const f=[];const g=+goals[i]||0,rl=role(i),w=GOALW[rl]||1,W=won(i),L=res!=='X'&&!W;
-    if(g){const t=g>=2?(NAMES[g]||g+' gol'):(w>1?'Gol da '+rl.toLowerCase():'In gol');
-      f.push({k:'gol',sc:3*g*w,t:w>1&&g>=2?`${t} da ${rl.toLowerCase()}`:t,d:(g===1?'1 gol':g+' gol')+(w>1?' da '+rl.toLowerCase():''),g});
+    if(g){const t=g>=2?(NAMES[g]||g+' gol'):(w>=2?'Gol da '+rl.toLowerCase():'In gol');
+      f.push({k:'gol',sc:3*g*w,t:w>=2&&g>=2?`${t} da ${rl.toLowerCase()}`:t,d:(g===1?'1 gol':g+' gol')+(w>1?' da '+rl.toLowerCase():''),g});
       if(L)f.push({k:'band',sc:1,t:g>=2?'Bomber sfortunato':'Gol della bandiera',d:'ha segnato anche se ha perso'})}
     const bn=W?bestia(i):null;if(bn)f.push({k:'bestia',sc:2.5,t:'Bestia nera battuta',d:`ha battuto ${N(bn.q)}, contro cui aveva perso ${bn.l} volte su ${bn.n}`,q:bn.q});
     const st=streakBefore(i);if(W&&st<=-3)f.push({k:'stop',sc:2,t:'Fine del digiuno',d:`ha interrotto ${-st} sconfitte di fila`,n:-st});
@@ -1909,8 +1955,8 @@ mora:{id:'mora',who:'Baffo il custode',g0:'#1a6f35',g1:'#1c7a3a',bot:[280,29.5],
   btn:'right:13%;left:auto;top:0;width:12%;height:14%',bub:'right:24%;top:-2%',rx:'20%',
   lines:['Bfff!','Pfff…','Uffa!','Mah!','Si chiude alle 22:30!','Pulitevi le scarpe!','Chi ha lasciato la luce accesa?','Ai miei tempi si giocava a 11!','Ragazzi, è l\'ora!','Uscite, che chiudo!','Chi c\'è nello spogliatoio?','Sono 8 euro!','Dov\'è la mia focaccia?','Kevin, hai finito?','Angelotti, esci!','C\'è ancora Angelotti, vero?','Kevin, ti chiudo dentro!','Angelotti, spengo la luce!','Sempre loro: Kevin e Angelotti!','Kevin, la doccia è finita!','Angelotti, domani si apre!'],
   deco:S=>ROWTREES(S)+CHURCH(S)+`<line x1="388" y1="44" x2="388" y2="26" stroke="#ddd" stroke-width="1.5"/><path d="M388 26 l12 4 -12 4z" fill="#e6ff3a"/>
-<g transform="translate(330 4)"><path d="M-2 10 L50 4 L53 8 L-5 14Z" fill="#3c3f44" stroke="#111" stroke-width="1"/><rect x="0" y="12" width="48" height="24" fill="#a7abb0" stroke="#111" stroke-width="1"/><rect x="6" y="20" width="10" height="16" fill="#7a4a26" stroke="#111" stroke-width="1"/><rect x="22" y="19" width="12" height="9" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width="1"/>
-${S==='natale'?`<path d="M-5 13 L-2 9 L50 3 L54 7 Q44 10 36 8 Q26 12 16 9 Q6 13 -5 13Z" fill="#fff"/>`+Array.from({length:7},(_,i)=>`<circle class="xl" cx="${2+i*7.5}" cy="13.5" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}
+<g transform="translate(330 4)"><rect x="0" y="12" width="48" height="24" fill="#a7abb0" stroke="#111" stroke-width="1"/><path d="M2 4 L46 4 L51 11 L-3 11Z" fill="#4a4f57" stroke="#111" stroke-width="1" stroke-linejoin="round"/><path d="M1 6.5 H47 M0 9 H48" stroke="#3a3e45" stroke-width=".6"/><rect x="-4" y="10.5" width="56" height="2.6" rx=".6" fill="#3c3f44" stroke="#111" stroke-width=".9"/><rect x="6" y="20" width="10" height="16" fill="#7a4a26" stroke="#111" stroke-width="1"/><rect x="22" y="19" width="12" height="9" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width="1"/>
+${S==='natale'?`<path d="M-3 11 L2 4 L46 4 L51 11 Q44 8.5 36 10 Q26 8 16 10 Q6 8 -3 11Z" fill="#fff"/>`+Array.from({length:7},(_,i)=>`<circle class="xl" cx="${2+i*7.5}" cy="13" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}
 ${S==='inverno'?`<path d="M2 14 v4 M14 13 v5 M30 11 v4 M44 10 v5" stroke="#cfe3f2" stroke-width="1.2"/>`:''}
 ${S==='primavera'?`<rect x="20" y="28" width="16" height="3" fill="#6cbf4a"/><circle cx="23" cy="28" r="1.8" fill="#ff7eb6"/><circle cx="28" cy="28" r="1.8" fill="#ffe14d"/><circle cx="33" cy="28" r="1.8" fill="#c58bff"/>`:''}
 ${S==='autunno'?`<path d="M8 4 l3 -3 l3 3 l-3 3z M34 0 l3 -3 l3 3 l-3 3z" fill="#e07b24"/>`:''}</g>
