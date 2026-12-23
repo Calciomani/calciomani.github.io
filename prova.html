@@ -262,7 +262,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .verrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.verlink{background:none;border:0;padding:4px 0;color:inherit;font:inherit;text-align:left;cursor:pointer}.gear{background:none;border:0;padding:6px;color:#9aa0a6;opacity:.55;cursor:pointer;-webkit-tap-highlight-color:transparent}.gear.spin svg{animation:gsp .4s ease}@keyframes gsp{to{transform:rotate(90deg)}}
 .admpg{position:fixed;inset:0;z-index:150;background:var(--bg,#f4f1e8);overflow:auto;-webkit-overflow-scrolling:touch}.admbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#111;color:#fff}.admbar b{font:700 20px Fredoka,sans-serif}.admbar .btn{color:#111!important;background:#fff!important}
 .admin{padding:12px 14px 60px;display:grid;gap:10px}.adms{background:#fff;color:#111;border:2px solid #111;border-radius:14px;padding:10px 12px}.adms summary{font:700 18px Fredoka,sans-serif;cursor:pointer}.admin label{display:grid;gap:3px;margin:8px 0;font-size:14px}.admin input,.admin select{font-size:16px;padding:8px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;width:100%;box-sizing:border-box}
-.admin h4{margin:14px 0 2px}.alist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.achip{display:inline-flex;align-items:center;gap:4px;background:#e8f3ea;border:2px solid #111;border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px}.achip.fix{background:#f1f1f1}.achip button{background:none;border:0;font:700 18px/1 sans-serif;padding:0 0 0 2px;cursor:pointer;color:#b3261e}.admbox{display:block}.admin .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.admin .row select{flex:1 1 180px}.admin .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin .gl{grid-template-columns:1fr 64px;align-items:center;margin:4px 0}.admin .gl input{padding:4px 6px}.btn.danger{background:#b3261e;color:#fff;border-color:#111}.btn[disabled]{opacity:.4}body.noscroll{overflow:hidden}
+.admin h4{margin:14px 0 2px}.admbox.seas{border-top:2px dashed #ccc;margin-top:10px;padding-top:4px}.alist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.achip{display:inline-flex;align-items:center;gap:4px;background:#e8f3ea;border:2px solid #111;border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px}.achip.fix{background:#f1f1f1}.achip button{background:none;border:0;font:700 18px/1 sans-serif;padding:0 0 0 2px;cursor:pointer;color:#b3261e}.admbox{display:block}.admin .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.admin .row select{flex:1 1 180px}.admin .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin .gl{grid-template-columns:1fr 64px;align-items:center;margin:4px 0}.admin .gl input{padding:4px 6px}.btn.danger{background:#b3261e;color:#fff;border-color:#111}.btn[disabled]{opacity:.4}body.noscroll{overflow:hidden}
 /* finestre e area riservata sempre chiare, anche col telefono in modalità scura */
 .askbox,.admin .adms{color-scheme:light}
 .askbox .btn:not(.pri):not(.danger),.admin .btn:not(.pri):not(.danger){background:#fff!important;color:#111!important;border-color:#111!important}
@@ -753,10 +753,12 @@ const seasonKey=d=>{const y=+String(d).slice(0,4),mo=+String(d).slice(5,7);retur
 const lastThu=(y,m)=>{const d=new Date(y,m+1,0);while(d.getDay()!==4)d.setDate(d.getDate()-1);return ymd(d)};
 const firstThu=(y,m)=>{const d=new Date(y,m,1);while(d.getDay()!==4)d.setDate(d.getDate()+1);return ymd(d)};
 const midThu=(y,m)=>{const d=new Date(y,m,12);while(d.getDay()!==4)d.setDate(d.getDate()+1);return ymd(d)};
-const seasonFrom=k=>lastThu(k,8),seasonTo=k=>midThu(k+1,6);
+/* date dei campionati scelte dall'amministratore (config.seasons[anno]); se mancano, quelle automatiche */
+const SO=k=>(C&&C.seasons&&C.seasons[k])||{};
+const seasonFrom=k=>lastThu(k,8),seasonTo=k=>SO(k).to||midThu(k+1,6);
 const inSeason=d=>{const k=seasonKey(d);return d>=seasonFrom(k)&&d<=seasonTo(k)};
 /* campionato: dalla data impostata (solo la stagione del primo, il Mini campionato) o dall'ultimo giovedì di settembre, fino a metà luglio. Fuori = precampionato */
-const champFrom=k=>k===seasonKey(C.officialFrom)?C.officialFrom:seasonFrom(k);
+const champFrom=k=>SO(k).from||(k===seasonKey(C.officialFrom)?C.officialFrom:seasonFrom(k));
 const isChamp=d=>{const k=seasonKey(d);return d>=champFrom(k)&&d<=seasonTo(k)};
 const yy=k=>String(k).slice(2)+'/'+String(k+1).slice(2);
 const champName=k=>k===seasonKey(C.officialFrom)?'Mini campionato':'Campionato '+yy(k);
@@ -2447,7 +2449,7 @@ $('#pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pin-ok').clic
 $('#p-list').addEventListener('input',()=>{const v=$('#p-list').value;if(!v.trim()){$('#p-count').textContent='';return}const r=parseList(v);$('#p-count').textContent=`${fmtD(listDate(v)).replace(/^./,c=>c.toUpperCase())} alle ${listOra(v)}, ${listCampo(v)} · ${r.found.size+r.unk.length} presenti: ${r.found.size} riconosciuti`+(r.unk.length?`, ${r.unk.length} nuovi (${r.unk.join(', ')})`:'')+(r.forse.length?` · forse: ${r.forse.join(', ')}`:'')});
 
 /* ================= sezione amministratore (ingranaggio in Info, 5 tocchi + PIN amministratore) ================= */
-let APIN=null,AD=null,gearN=0,gearT=0,admSel=null,admMatch=null;
+let APIN=null,AD=null,gearN=0,gearT=0,admSel=null,admMatch=null,admDates=false;
 async function aq(fn,args){const {data,error}=await sb.rpc(fn,{p_apin:APIN,...(args||{})});if(error){toast(/non valido/i.test(error.message)?'PIN amministratore non valido':'Operazione non riuscita');throw error}return data}
 function gearTap(){const n=Date.now();if(n-gearT>4000)gearN=0;gearT=n;gearN++;const g=$('#gear');if(g){g.classList.remove('spin');void g.offsetWidth;g.classList.add('spin')}if(gearN>=5){gearN=0;admPin()}}
 function admPin(){if(!sb){toast('Database non collegato');return}
@@ -2496,8 +2498,16 @@ function admRender(){const a=$('#admpg');if(!a||!AD)return;
   <details class="adms" open><summary>1. Copia di sicurezza</summary><p class="small">Scarica un file con tutti i dati: giocatori, partite, impostazioni, valori Elo e cellulari. Conservalo in un posto sicuro.</p><button class="btn pri" data-a="dump">💾 Scarica copia</button></details>
   <details class="adms"${admSel?' open':''}><summary>2. Giocatori</summary><label>Giocatore<select id="a-psel"><option value="">— scegli —</option>${ps.map(x=>opt(x.id,admSel)).join('')}</select></label>${plr}</details>
   <details class="adms"${admMatch?' open':''}><summary>3. Partite giocate</summary>${ms.length?`<label>Partita<select id="a-msel"><option value="">— scegli —</option>${ms.map(r=>`<option value="${esc(r.id)}"${r.id===admMatch?' selected':''}>${esc(fmtS(r.data.date))} · ${r.data.scoreA??'?'}–${r.data.scoreB??'?'}</option>`).join('')}</select></label>${mbox}`:'<p class="small mut">Nessuna partita giocata salvata.</p>'}</details>
-  <details class="adms"><summary>4. Regole e parametri</summary><div class="admbox">
-   ${f('officialFrom','Inizio del Mini campionato','date')}
+  <details class="adms"${admDates?' open':''}><summary>4. Date dei campionati</summary>
+   <p class="small mut">La stagione va dal 1° settembre al 31 luglio. Prima dell'inizio del campionato è pre-campionato, dopo la fine è post-campionato: quelle partite contano per presenze e statistiche, non per classifica e marcatori. Se non cambi niente, l'app usa le date automatiche.</p>
+   ${[0,1,2,3].map(i=>{const k=seasonKey(ymd(new Date()))+i,so=SO(k),fr=champFrom(k),to=seasonTo(k);
+     const prev=x=>{const d=dObj(x);d.setDate(d.getDate()-1);return ymd(d)},next=x=>{const d=dObj(x);d.setDate(d.getDate()+1);return ymd(d)};
+     return `<div class="admbox seas"><h4>Stagione ${seasonLbl(k)} · ${esc(champName(k))}</h4>
+     <div class="row2"><label>Inizio campionato<input type="date" data-sf="${k}" value="${esc(fr)}" min="${k}-08-01" max="${k+1}-07-31"></label><label>Fine campionato<input type="date" data-st="${k}" value="${esc(to)}" min="${k}-08-01" max="${k+1}-07-31"></label></div>
+     <p class="small mut">🏋️ Pre-campionato: 1 set ${k} → ${esc(fmtS(prev(fr)))}<br>🏆 Campionato: ${esc(fmtS(fr))} → ${esc(fmtS(to))}<br>🏖️ Post-campionato: ${esc(fmtS(next(to)))} → 31 lug ${k+1}${so.from||so.to?'<br><b>Date scelte a mano</b>':'<br>Date automatiche'}</p>
+     <div class="row"><button class="btn pri" data-a="dsave" data-k="${k}">Salva date</button>${so.from||so.to?`<button class="btn" data-a="dreset" data-k="${k}">Torna alle automatiche</button>`:''}</div></div>`}).join('')}
+  </details>
+  <details class="adms"><summary>5. Regole e parametri</summary><div class="admbox">
    ${f('minPct','Presenze per diventare fisso (%)','number',' min="0" max="100"')}
    ${f('statsMin','Statistiche dalla partita n°','number',' min="1" placeholder="7"')}
    ${f('gameMin','Durata della partita per il cronometro di Baffo (minuti)','number',' min="10" placeholder="60"')}
@@ -2506,7 +2516,7 @@ function admRender(){const a=$('#admpg');if(!a||!AD)return;
    ${f('k','Forza dell\'Elo (quanto si muove dopo ogni partita)','number',' min="4" max="64"')}
    ${f('histN','Partite giocate prima dell\'app (per contare le presenze)','number',' min="0"')}
    <button class="btn pri" data-a="csave">Salva regole</button></div></details>
-  <details class="adms"><summary>5. Sicurezza</summary><div class="admbox">
+  <details class="adms"><summary>6. Sicurezza</summary><div class="admbox">
    <h4>PIN dei senatori</h4><label>Nuovo PIN<input type="password" inputmode="numeric" id="a-sp1" autocomplete="off"></label><label>Ripeti<input type="password" inputmode="numeric" id="a-sp2" autocomplete="off"></label><button class="btn" data-a="spin">Cambia PIN senatori</button>
    <h4>PIN amministratore</h4><label>Nuovo PIN<input type="password" inputmode="numeric" id="a-ap1" autocomplete="off"></label><label>Ripeti<input type="password" inputmode="numeric" id="a-ap2" autocomplete="off"></label><button class="btn" data-a="apin">Cambia PIN amministratore</button></div></details>
   </div>`}
@@ -2550,9 +2560,19 @@ async function admClick(e){const b=e.target.closest('[data-a]');if(!b)return;con
   if(a==='mdel'){const m=admRaw('matches',admMatch);if(!m)return;
     if(!await askConfirm(`<p>Elimino la partita del <b>${esc(fmtS(m.date))}</b> (${m.scoreA}–${m.scoreB})?</p><p class="small">Spariscono anche gol, presenze ed Elo di quella partita. Non si può annullare.</p>`,'Elimina','Annulla'))return;
     await aq('admin_delete',{p_table:'matches',p_id:admMatch});admMatch=null;toast('Partita eliminata');await admReload();return}
+  if(a==='dsave'||a==='dreset'){const k=+b.dataset.k,c=admRaw('config','main')||{};const ss=Object.assign({},c.seasons||{});const mini=seasonKey(c.officialFrom||C.officialFrom)===k;
+    if(a==='dreset'){if(!await askConfirm(`<p>Torno alle date automatiche per la stagione ${seasonLbl(k)}?</p>`,'Sì','Annulla'))return;delete ss[k]}
+    else{const fr=($(`#admpg [data-sf="${k}"]`)||{}).value,to=($(`#admpg [data-st="${k}"]`)||{}).value;
+      if(!fr||!to)return toast('Metti tutte e due le date');if(fr>=to)return toast('La fine deve venire dopo l\'inizio');
+      if(fr<k+'-08-01'||to>(k+1)+'-07-31')return toast('Le date devono stare dentro la stagione '+seasonLbl(k));
+      const played=(AD.matches||[]).filter(r=>r.data&&r.data.status==='played'&&seasonKey(r.data.date)===k);
+      const moved=played.filter(r=>(r.data.date>=champFrom(k)&&r.data.date<=seasonTo(k))!==(r.data.date>=fr&&r.data.date<=to)).length;
+      if(!await askConfirm(`<p>Stagione ${seasonLbl(k)}: campionato dal <b>${esc(fmtS(fr))}</b> al <b>${esc(fmtS(to))}</b>.</p>${moved?`<p class="small">${moved} ${moved===1?'partita già giocata cambia':'partite già giocate cambiano'} fase (entra o esce dal campionato): classifica e marcatori si ricalcolano.</p>`:''}`,'Salva','Annulla'))return;
+      ss[k]={from:fr,to:to};if(mini)c.officialFrom=fr}
+    c.seasons=ss;admDates=true;await aq('admin_save',{p_table:'config',p_id:'main',p_data:c});toast('Date salvate');await admReload();return}
   if(a==='csave'){const c=admRaw('config','main')||{};const num=['minPct','statsMin','gameMin','k','histN'];
-    ['officialFrom','minPct','statsMin','gameMin','ora','campo','k','histN'].forEach(k=>{const x=v('a-c-'+k);if(x==='')delete c[k];else c[k]=num.includes(k)?+x:x});
-    if(!await askConfirm(`<p>Salvo le nuove regole?</p><p class="small">Inizio Mini campionato ${esc(c.officialFrom||'')} · fissi ${c.minPct??30}% · statistiche dalla ${c.statsMin||7}ª · partita ${c.gameMin||60} min · Elo ${c.k||32}</p>`,'Salva','Annulla'))return;
+    ['minPct','statsMin','gameMin','ora','campo','k','histN'].forEach(k=>{const x=v('a-c-'+k);if(x==='')delete c[k];else c[k]=num.includes(k)?+x:x});
+    if(!await askConfirm(`<p>Salvo le nuove regole?</p><p class="small">Fissi ${c.minPct??30}% · statistiche dalla ${c.statsMin||7}ª · partita ${c.gameMin||60} min · Elo ${c.k||32}</p>`,'Salva','Annulla'))return;
     await aq('admin_save',{p_table:'config',p_id:'main',p_data:c});toast('Regole salvate');await admReload();return}
   if(a==='spin'||a==='apin'){const p1=v(a==='spin'?'a-sp1':'a-ap1'),p2=v(a==='spin'?'a-sp2':'a-ap2');if(p1.length<4)return toast('Il PIN deve avere almeno 4 cifre');if(p1!==p2)return toast('I due PIN non coincidono');
     if(!await askConfirm(`<p>Cambio il PIN ${a==='spin'?'dei senatori':'amministratore'}?</p>${a==='spin'?'<p class="small">Tutti i senatori dovranno rientrare con il nuovo PIN.</p>':''}`,'Cambia','Annulla'))return;
