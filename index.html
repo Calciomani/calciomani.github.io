@@ -2465,6 +2465,8 @@ $('#pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pin-ok').clic
 $('#p-list').addEventListener('input',()=>{const v=$('#p-list').value;if(!v.trim()){$('#p-count').textContent='';return}const r=parseList(v);$('#p-count').textContent=`${fmtD(listDate(v)).replace(/^./,c=>c.toUpperCase())} alle ${listOra(v)}, ${listCampo(v)} · ${r.found.size+r.unk.length} presenti: ${r.found.size} riconosciuti`+(r.unk.length?`, ${r.unk.length} nuovi (${r.unk.join(', ')})`:'')+(r.forse.length?` · forse: ${r.forse.join(', ')}`:'')});
 
 /* ================= sezione amministratore (ingranaggio in Info, 5 tocchi + PIN amministratore) ================= */
+/* nell'area riservata si usa sempre il nome vero, non il soprannome */
+const nmA=p=>(p&&p.name)||nm(p);
 let APIN=null,AD=null,gearN=0,gearT=0,admSel=null,admMatch=null,admDates=false,admOpenG=-1;
 /* gruppi di regole dell'area riservata: top=valore in config, altrimenti in config.rules */
 const ADM_GROUPS=[
@@ -2513,13 +2515,13 @@ function admPin(){if(!sb){toast('Database non collegato');return}
 const admRaw=(t,id)=>{const r=(AD&&AD[t]||[]).find(x=>x.id===id);return r?JSON.parse(JSON.stringify(r.data||r)):null};
 const admRating=id=>{const r=(AD&&AD.ratings||[]).find(x=>x.id===id);return r?r.level:null};
 const admPhone=id=>{const r=(AD&&AD.contacts||[]).find(x=>x.id===id);return r?r.phone:''};
-const admName=id=>{const p=byId(id);return p?nm(p):id};
+const admName=id=>{const p=byId(id);return p?nmA(p):id};
 const admUses=id=>(AD.matches||[]).filter(r=>JSON.stringify(r.data).includes(`"${id}"`));
 async function admReload(){await load();AD=await aq('admin_dump');admRender()}
 async function admOpen(){AD=await aq('admin_dump');let a=$('#admpg');if(!a){a=document.createElement('div');a.id='admpg';a.className='admpg';document.body.appendChild(a);a.addEventListener('click',admClick);a.addEventListener('change',admChange)}a.hidden=false;document.body.classList.add('noscroll');admRender()}
 function admClose(){const a=$('#admpg');if(a)a.hidden=true;document.body.classList.remove('noscroll');APIN=null;AD=null;admSel=null;admMatch=null}
 function admRender(){const a=$('#admpg');if(!a||!AD)return;
-  const ps=[...P].sort((x,y)=>nm(x).localeCompare(nm(y)));
+  const ps=[...P].sort((x,y)=>nmA(x).localeCompare(nmA(y)));
   const p=admSel&&byId(admSel);
   const opt=(id,cur)=>`<option value="${esc(id)}"${id===cur?' selected':''}>${esc(admName(id))}${isArch(byId(id)||{})?' (archivio)':''}</option>`;
   const plr=p?(()=>{const raw=admRaw('players',p.id)||{};const n=admUses(p.id).length;const elo=admRating(p.id);
@@ -2527,13 +2529,13 @@ function admRender(){const a=$('#admpg');if(!a||!AD)return;
     <label>Presenze iniziali (prima dell'app)<input type="number" min="0" id="a-pres0" value="${esc(raw.pres0??'')}"></label>
     <label>Elo attuale (valore nascosto, di solito 1000)<input type="number" id="a-elo" value="${elo??''}" placeholder="non impostato"></label>
     <div class="row"><button class="btn pri" data-a="psave">Salva valori</button>${isArch(p)?'<button class="btn" data-a="punarch">Togli dall\'archivio</button>':''}</div>
-    <h4>Nomi con cui l'app lo riconosce</h4><p class="small mut">Quando nella lista WhatsApp compare uno di questi nomi, l'app lo assegna a ${esc(nm(p))}.</p>
+    <h4>Nomi con cui l'app lo riconosce</h4><p class="small mut">Quando nella lista WhatsApp compare uno di questi nomi, l'app lo assegna a ${esc(nmA(p))}.</p>
     <div class="alist"><span class="achip fix">${esc(p.name||'')}</span>${p.nick?`<span class="achip fix">${esc(p.nick)}</span>`:''}${(raw.aliases||[]).map((a,i)=>`<span class="achip">${esc(a)}<button type="button" data-a="aldel" data-i="${i}" aria-label="Togli ${esc(a)}">×</button></span>`).join('')}</div>
     <div class="row"><input id="a-alias" placeholder="Altro nome, es. Ricky" autocomplete="off" style="flex:1 1 160px"><button class="btn" data-a="aladd">Aggiungi</button></div>
-    <h4>Unisci con un altro profilo</h4><p class="small mut">Tutto quello che ha l'altro profilo (partite, gol, presenze, cellulare) passa a <b>${esc(nm(p))}</b>, poi l'altro profilo viene cancellato. Il suo nome resta tra i nomi riconosciuti, così la volta dopo l'app non crea un doppione.</p>
+    <h4>Unisci con un altro profilo</h4><p class="small mut">Tutto quello che ha l'altro profilo (partite, gol, presenze, cellulare) passa a <b>${esc(nmA(p))}</b>, poi l'altro profilo viene cancellato. Il suo nome resta tra i nomi riconosciuti, così la volta dopo l'app non crea un doppione.</p>
     <div class="row"><select id="a-mrg"><option value="">— scegli il profilo da assorbire —</option>${ps.filter(x=>x.id!==p.id).map(x=>opt(x.id)).join('')}</select><button class="btn" data-a="pmerge">Unisci</button></div>
     <h4>Elimina profilo</h4><p class="small mut">${n?`Ha giocato ${n} ${n===1?'partita':'partite'}: per non rovinare le partite, invece di cancellarlo uniscilo a un altro profilo.`:'Non ha mai giocato con l\'app: si può cancellare.'}</p>
-    <button class="btn danger" data-a="pdel"${n?' disabled':''}>Elimina ${esc(nm(p))}</button></div>`})():'';
+    <button class="btn danger" data-a="pdel"${n?' disabled':''}>Elimina ${esc(nmA(p))}</button></div>`})():'';
   const ms=(AD.matches||[]).filter(r=>r.data&&r.data.status==='played').sort((x,y)=>(y.data.date||'').localeCompare(x.data.date||''));
   const mr=admMatch&&admRaw('matches',admMatch);
   const mbox=mr?(()=>{const g=mr.goals||{};const gi=id=>`<label class="gl">${esc(admName(id))}<input type="number" min="0" data-g="${esc(id)}" value="${g[id]||''}"></label>`;
@@ -2568,17 +2570,17 @@ async function admClick(e){const b=e.target.closest('[data-a]');if(!b)return;con
   if(a==='close'){admClose();return}
   if(a==='dump'){const d=await aq('admin_dump');const bl=new Blob([JSON.stringify(d,null,1)],{type:'application/json'});const u=URL.createObjectURL(bl);const l=document.createElement('a');l.href=u;l.download=`calciomani-copia-${ymd(new Date())}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Copia scaricata');return}
   if(a==='psave'){const p=byId(admSel);if(!p)return;const raw=admRaw('players',p.id)||{};const pr=v('a-pres0'),el=v('a-elo');
-    if(!await askConfirm(`<p>Salvo i valori di <b>${esc(nm(p))}</b>?<br>Presenze iniziali: ${pr||'0'} · Elo: ${el||'non impostato'}</p>`,'Salva','Annulla'))return;
+    if(!await askConfirm(`<p>Salvo i valori di <b>${esc(nmA(p))}</b>?<br>Presenze iniziali: ${pr||'0'} · Elo: ${el||'non impostato'}</p>`,'Salva','Annulla'))return;
     raw.pres0=pr===''?0:+pr;await aq('admin_save',{p_table:'players',p_id:p.id,p_data:raw});if(el!=='')await aq('admin_save',{p_table:'ratings',p_id:p.id,p_data:{level:+el}});toast('Salvato');await admReload();return}
   if(a==='aladd'||a==='aldel'){const p=byId(admSel);if(!p)return;const raw=admRaw('players',p.id)||{};const al=Array.isArray(raw.aliases)?raw.aliases:[];
-    if(a==='aldel'){const x=al[+b.dataset.i];if(!await askConfirm(`<p>Tolgo <b>${esc(x)}</b> dai nomi di ${esc(nm(p))}?</p>`,'Togli','Annulla'))return;al.splice(+b.dataset.i,1)}
+    if(a==='aldel'){const x=al[+b.dataset.i];if(!await askConfirm(`<p>Tolgo <b>${esc(x)}</b> dai nomi di ${esc(nmA(p))}?</p>`,'Togli','Annulla'))return;al.splice(+b.dataset.i,1)}
     else{const x=v('a-alias').replace(/\s+/g,' ');if(!x)return toast('Scrivi un nome');const n=norm(x);
       if([p.name,p.nick,...al].some(y=>y&&norm(y)===n))return toast('Questo nome c\'è già');
       const other=P.find(q=>q.id!==p.id&&[q.name,q.nick,...(q.aliases||[])].some(y=>y&&norm(y)===n));
-      if(other)return toast(`"${x}" è già usato da ${nm(other)}`);
-      if(!await askConfirm(`<p>D'ora in poi, se nella lista c'è scritto <b>${esc(x)}</b>, l'app lo assegna a <b>${esc(nm(p))}</b>. Va bene?</p>`,'Aggiungi','Annulla'))return;al.push(x)}
+      if(other)return toast(`"${x}" è già usato da ${nmA(other)}`);
+      if(!await askConfirm(`<p>D'ora in poi, se nella lista c'è scritto <b>${esc(x)}</b>, l'app lo assegna a <b>${esc(nmA(p))}</b>. Va bene?</p>`,'Aggiungi','Annulla'))return;al.push(x)}
     raw.aliases=al;await aq('admin_save',{p_table:'players',p_id:p.id,p_data:raw});toast('Nomi aggiornati');await admReload();return}
-  if(a==='punarch'){const p=byId(admSel);const raw=admRaw('players',p.id)||{};raw.restored=ymd(new Date());await aq('admin_save',{p_table:'players',p_id:p.id,p_data:raw});toast(nm(p)+' tolto dall\'archivio');await admReload();return}
+  if(a==='punarch'){const p=byId(admSel);const raw=admRaw('players',p.id)||{};raw.restored=ymd(new Date());await aq('admin_save',{p_table:'players',p_id:p.id,p_data:raw});toast(nmA(p)+' tolto dall\'archivio');await admReload();return}
   if(a==='pmerge'){const k=admSel,d=v('a-mrg');if(!k||!d)return toast('Scegli il profilo da assorbire');const uses=admUses(d);
     if(!await askConfirm(`<p>Unisco <b>${esc(admName(d))}</b> dentro <b>${esc(admName(k))}</b>.</p><p class="small">${uses.length} ${uses.length===1?'partita passa':'partite passano'} a ${esc(admName(k))}, insieme a gol e presenze. Poi il profilo ${esc(admName(d))} viene cancellato. Non si può annullare.</p>`,'Unisci','Annulla'))return;
     for(const r of uses){const m=JSON.parse(JSON.stringify(r.data));const g=m.goals||{};if(g[d]){g[k]=(+g[k]||0)+(+g[d]);delete g[d]}m.goals=g;
@@ -2592,7 +2594,7 @@ async function admClick(e){const b=e.target.closest('[data-a]');if(!b)return;con
     await aq('admin_delete',{p_table:'players',p_id:d});await aq('admin_delete',{p_table:'ratings',p_id:d});await aq('admin_delete',{p_table:'contacts',p_id:d});
     toast('Profili uniti');await admReload();return}
   if(a==='pdel'){const p=byId(admSel);if(!p||admUses(p.id).length)return;
-    if(!await askConfirm(`<p>Elimino il profilo di <b>${esc(nm(p))}</b>?</p><p class="small">Si cancellano anche Elo e cellulare. Non si può annullare.</p>`,'Elimina','Annulla'))return;
+    if(!await askConfirm(`<p>Elimino il profilo di <b>${esc(nmA(p))}</b>?</p><p class="small">Si cancellano anche Elo e cellulare. Non si può annullare.</p>`,'Elimina','Annulla'))return;
     await aq('admin_delete',{p_table:'players',p_id:p.id});await aq('admin_delete',{p_table:'ratings',p_id:p.id});await aq('admin_delete',{p_table:'contacts',p_id:p.id});admSel=null;toast('Profilo eliminato');await admReload();return}
   if(a==='msave'){const m=admRaw('matches',admMatch);if(!m)return;const g={};document.querySelectorAll('#admpg [data-g]').forEach(i=>{const n=+i.value;if(n>0)g[i.dataset.g]=n});
     const sa=v('a-msa'),sb2=v('a-msb'),dt=v('a-mdate');const tg=Object.entries(g).reduce((s,[i,n])=>{(m.teamA||[]).includes(i)?s[0]+=n:s[1]+=n;return s},[0,0]);
