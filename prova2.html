@@ -269,6 +269,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .askbox input,.askbox select,.admin input,.admin select{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border-color:#111!important;caret-color:#111}
 .admin .adms .mut,.admin .adms .small{color:#555}
 .askbox input::placeholder,.admin input::placeholder{color:#999!important;-webkit-text-fill-color:#999!important}
+  .cropbox{max-width:360px}.cropwrap{position:relative;width:100%;aspect-ratio:1;border:3px solid #111;border-radius:14px;overflow:hidden;touch-action:none;background:#fff}.cropwrap canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.cropmask{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at center,transparent 0 48%,rgba(0,0,0,.45) 48.5%)}.cropmask::after{content:'';position:absolute;inset:2%;border:3px dashed #fff;border-radius:50%}
+  .phact{display:flex;gap:6px;margin-top:6px}.phact .mbtn{flex:1;padding-left:4px;padding-right:4px}
   .nline{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nline h3{margin:0}.pc .nick{margin:1px 0 2px;line-height:1.2}
 #chiesa{position:absolute;left:50%;top:0;width:18%;height:13%;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}#chiesa .bub2{bottom:auto;top:85%}
     .bird{position:absolute;width:5.5%;min-width:18px;aspect-ratio:6/5;background:none;border:0;padding:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}.bird svg{width:100%;height:auto;display:block}.bird .bub2{bottom:auto;top:100%}
@@ -701,7 +703,7 @@ const recTot=()=>(stats?stats.RT:0)+(young()?(+C.histN||0):0);
 const recPres=p=>((stats&&stats.RC[p.id])||0)+(young()?(+p.pres0||0):0);
 const fixMin=()=>Math.ceil(recTot()*(+C.minPct||0)/100);
 const isFixed=p=>{const r=recPres(p);return r>0&&r>=fixMin()};
-const isArch=p=>{if(p.restored&&p.restored>daysAgo(182))return false;const ld=stats&&stats.LD[p.id];if(!ld)return !young()&&(+p.pres0||0)>0;return ld<daysAgo(365)||(!isFixed(p)&&ld<daysAgo(182))};
+const isArch=p=>{if(p.restored&&p.restored>daysAgo(RU('archOcc')))return false;const ld=stats&&stats.LD[p.id];if(!ld)return !young()&&(+p.pres0||0)>0;return ld<daysAgo(RU('archFix'))||(!isFixed(p)&&ld<daysAgo(RU('archOcc')))};
 /* fase della partita (precampionato / campionato) e suo numero nella stagione */
 const fmtY=d=>dObj(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const isPre=m=>!isChamp(m.date);
@@ -712,21 +714,25 @@ const phaseLbl=m=>(PHN[phaseOf(m)]||champName(seasonKey(m.date)))+' · partita n
 const histIdx=m=>M.filter(x=>x.status==='played'&&x.id!==m.id&&(x.teamA||[]).length&&byDate(x,m)<=0).length+1;
 const statsBlock=m=>histIdx(m)<statsMin()?`Statistiche e Migliore in campo sono disponibili dalla ${statsMin()}ª partita giocata in poi!`:'';
 const seasonIdx=m=>M.filter(x=>x.status==='played'&&x.id!==m.id&&(x.teamA||[]).length&&seasonKey(x.date)===seasonKey(m.date)&&byDate(x,m)<=0).length+1;
-const GOALW={Portiere:3,Difensore:2,Centrocampista:1.1,Jolly:1.1,Ala:1.1,Attaccante:1};
+/* regole regolabili dall'area riservata (config.rules); se mancano valgono questi valori */
+const RDEF={goalPts:3,wDif:2,wCen:1.1,wJol:1.1,wAla:1.1,wAtt:1,wPor:3,wNone:1,bandPts:1,bestiaPts:2.5,bestiaN:3,bestiaL:2,bestiaPct:60,stopPts:2,stopN:3,seriePts:1.2,serieN:4,debutPts:1.5,underPts:1.5,underPct:45,lowMax:1.5,lowDiv:100,eloDiv:40,ment:3,statsCov:70,curN:5,archOcc:182,archFix:365};
+const durTxt=d=>d%365===0?(d/365===1?'12 mesi':(d/365*12)+' mesi'):d%30<=2||d%30>=28?Math.round(d/30.4)+' mesi':d+' giorni';
+const RU=k=>{const v=C&&C.rules?C.rules[k]:null;return v!=null&&v!==''&&isFinite(+v)?+v:RDEF[k]};
+const goalW=rl=>({Portiere:RU('wPor'),Difensore:RU('wDif'),Centrocampista:RU('wCen'),Jolly:RU('wJol'),Ala:RU('wAla'),Attaccante:RU('wAtt')})[rl]??RU('wNone');
 const num=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)&&n>0?n:null};
 let GOALS={},STATS_AFTER=false;
-const MVP_RULES=`<p><b>👑 Migliore in campo.</b> Si sceglie solo tra i giocatori della squadra che ha vinto (in caso di pareggio, tra tutti). Ogni giocatore raccoglie punti:</p><ul class="rules">
-<li><b>Gol:</b> 3 punti per gol, moltiplicati per il ruolo: difensore ×2 (e portiere ×3, se un giorno ci sarà un portiere fisso); centrocampista, ala e jolly ×1,1; attaccante ×1. Da noi in attacco ci vanno quasi tutti a turno, quindi tra loro la differenza è piccola; il gol di un difensore vero vale invece molto di più.</li>
-<li><b>Bestia nera battuta:</b> +2,5 se ha vinto contro un avversario con cui aveva perso spesso (almeno 2 volte e il 60% delle sfide, su almeno 3).</li>
-<li><b>Fine del digiuno:</b> +2 se vince dopo 3 o più sconfitte di fila.</li>
-<li><b>Debutto vincente:</b> +1,5 alla prima partita, se vinta.</li>
-<li><b>Contro pronostico:</b> +1,5 se la sua squadra era sfavorita (45% o meno).</li>
-<li><b>Imbattibile:</b> +1,2 se arriva a 4 o più vittorie di fila.</li>
-<li><b>Sulla carta meno quotato:</b> fino a +1,5 se il suo indice era sotto la media della partita.</li>
-<li><b>Indice guadagnato:</b> +1 ogni 40 punti di indice bilanciamento presi in questa partita.</li></ul>
+const MVP_RULES=()=>`<p><b>👑 Migliore in campo.</b> Si sceglie solo tra i giocatori della squadra che ha vinto (in caso di pareggio, tra tutti). Ogni giocatore raccoglie punti:</p><ul class="rules">
+<li><b>Gol:</b> ${String(RU('goalPts')).replace('.',',')} punti per gol, moltiplicati per il ruolo: difensore ×${String(RU('wDif')).replace('.',',')}, portiere ×${String(RU('wPor')).replace('.',',')}, centrocampista ×${String(RU('wCen')).replace('.',',')}, jolly ×${String(RU('wJol')).replace('.',',')}, ala ×${String(RU('wAla')).replace('.',',')}, attaccante ×${String(RU('wAtt')).replace('.',',')}, senza ruolo ×${String(RU('wNone')).replace('.',',')}. Da noi in attacco ci vanno quasi tutti a turno, quindi tra loro la differenza è piccola; il gol di un difensore vero vale invece molto di più.</li>
+<li><b>Bestia nera battuta:</b> +${String(RU('bestiaPts')).replace('.',',')} se ha vinto contro un avversario con cui aveva perso spesso (almeno ${String(RU('bestiaL')).replace('.',',')} volte e il ${String(RU('bestiaPct')).replace('.',',')}% delle sfide, su almeno ${String(RU('bestiaN')).replace('.',',')}).</li>
+<li><b>Fine del digiuno:</b> +${String(RU('stopPts')).replace('.',',')} se vince dopo ${String(RU('stopN')).replace('.',',')} o più sconfitte di fila.</li>
+<li><b>Debutto vincente:</b> +${String(RU('debutPts')).replace('.',',')} alla prima partita, se vinta.</li>
+<li><b>Contro pronostico:</b> +${String(RU('underPts')).replace('.',',')} se la sua squadra era sfavorita (${String(RU('underPct')).replace('.',',')}% o meno).</li>
+<li><b>Imbattibile:</b> +${String(RU('seriePts')).replace('.',',')} se arriva a ${String(RU('serieN')).replace('.',',')} o più vittorie di fila.</li>
+<li><b>Sulla carta meno quotato:</b> fino a +${String(RU('lowMax')).replace('.',',')} se il suo indice era sotto la media della partita.</li>
+<li><b>Indice guadagnato:</b> +1 ogni ${String(RU('eloDiv')).replace('.',',')} punti di indice bilanciamento presi in questa partita.</li></ul>
 <p><b>Senza marcatori</b> (risultato salvato ma gol non assegnati) il Migliore in campo non viene assegnato, perché senza i gol la scelta non sarebbe giusta; le altre statistiche restano.</p>
 <p>Vince chi ha più punti, ma serve almeno un'impresa vera (un gol, la bestia nera, la fine del digiuno, il debutto o la serie): se nessuno l'ha fatta, il Migliore in campo non viene assegnato.</p>
-<p><b>Menzioni speciali.</b> Al massimo 3 giocatori di tutte e due le squadre, con gli stessi punti; per chi perde conta anche il <b>gol della bandiera</b> (+1). Compaiono solo se c'è qualcosa di speciale da raccontare.</p>`;
+<p><b>Menzioni speciali.</b> Al massimo ${String(RU('ment')).replace('.',',')} giocatori di tutte e due le squadre, con gli stessi punti; per chi perde conta anche il <b>gol della bandiera</b> (+${String(RU('bandPts')).replace('.',',')}). Compaiono solo se c'è qualcosa di speciale da raccontare.</p>`;
 function showInfo(html){const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox infobox">${html}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-a="1">Ho capito</button></div></div>`;
   d.addEventListener('click',e=>{if(e.target.closest('[data-a]')||e.target===d)d.remove()});document.body.appendChild(d)}
 const gSum=(ids,g)=>(ids||[]).reduce((s,i)=>s+(+g[i]||0),0);
@@ -1004,7 +1010,7 @@ function renderPlayers(){
   document.querySelectorAll('[data-psort]').forEach(b=>b.classList.toggle('on',b.dataset.psort===PSORT));
   $('#plist').innerHTML=list.length?grp(list):'<p class="mut">Nessun giocatore ancora.</p>';
   $('#psub').innerHTML=(rest.length?`<h3 class="sub">Occasionali</h3><p class="small mut">Giocatori che in questa stagione non hanno ancora il ${+C.minPct||30}% delle presenze. Chi viene con costanza diventa automaticamente titolare.</p><div class="pgrid">${grp(rest,1)}</div>`:'')
-    +(arch.length?`<details class="archive"><summary>🗄️ Archivio (${arch.length})</summary><p class="small mut">Occasionali che non giocano da più di 6 mesi e fissi che non giocano da più di 12. Se tornano a giocare, rientrano da soli con il loro indice.</p><div class="pgrid">${grp(arch,1)}</div></details>`:'');
+    +(arch.length?`<details class="archive"><summary>🗄️ Archivio (${arch.length})</summary><p class="small mut">Occasionali che non giocano da più di ${durTxt(RU('archOcc'))} e fissi che non giocano da più di ${durTxt(RU('archFix'))}. Se tornano a giocare, rientrano da soli con il loro indice.</p><div class="pgrid">${grp(arch,1)}</div></details>`:'');
   sheetSync();
 }
 function renderGlist(){renderPlayers()}
@@ -1158,9 +1164,9 @@ function renderSettings(){
   ${S('1. Organizzazione della partita')}<p>La partita si gioca normalmente il giovedì sera. I dati di ogni partita (giorno, ora, campo e giocatori) vengono presi dalla "Lista presenze" pubblicata nel gruppo WhatsApp: un senatore la incolla nella sezione Home e l'app li ricava automaticamente. Se la lista non indica il giorno, viene considerato il giovedì successivo.</p><p>Le previsioni meteo vengono mostrate solo quando la lista è stata caricata e si riferiscono al giorno, all'ora e al campo della partita. Al salvataggio del risultato i dati meteo vengono registrati automaticamente; l'unico dato che si può correggere a mano è se ha piovuto o meno.</p></div>
   ${S('2. Presenze')}<p>Le presenze vengono conteggiate da settembre 2026. Le prime ${hist} partite sono state ricostruite dalle liste WhatsApp; le successive si aggiungono automaticamente a ogni risultato salvato. Ad oggi le partite registrate sono ${tot}.</p><p>Chi compare in formazione ottiene la presenza anche se si infortuna o esce prima della fine.</p><p>Nella sezione Giocatori sono elencati con scheda completa i giocatori che hanno almeno il ${pc}% delle presenze. Gli altri compaiono tra gli esterni e occasionali, con una scheda ridotta (nome, ruolo e foto).</p></div>
   ${S('3. Punteggio')}<p>Per ogni partita giocata ogni giocatore riceve:</p><p><b>Vittoria 3 punti · Pareggio 2 punti · Sconfitta 1 punto · Assenza 0 punti</b></p><p>Il punto assegnato per la sconfitta premia la partecipazione: poiché le squadre cambiano ogni settimana, sul lungo periodo ottiene più punti chi gioca con maggiore continuità e contribuisce più spesso alla vittoria della propria squadra.</p></div>
-  ${S('4. Classifica e stagioni')}<p>La classifica è ordinata per punti totali. In caso di parità prevale chi ha giocato più partite e, successivamente, chi ha l'indice bilanciamento (Elo) più alto.</p><p>Fino al ${esc(from)} si gioca il pre-campionato. Da quella data parte il <b>Mini campionato 2027</b>, il primo, in forma ridotta (fino a metà luglio).</p><p>Dalla stagione successiva il campionato prende il nome dalle sue date (per esempio Campionato 27/28) e va dall'ultimo giovedì di settembre al giovedì di metà luglio (tra il 12 e il 18) e il cambio di stagione avviene automaticamente. Le partite giocate prima dell'inizio sono di <b>pre-campionato</b>, quelle dopo la fine (seconda metà di luglio) di <b>post-campionato</b>: non contano per la classifica né per i marcatori del campionato, ma contano per presenze, statistiche e indice bilanciamento (Elo). La <b>stagione</b> va dal 1° settembre al 31 luglio. A ogni nuovo campionato classifica a punti e marcatori ripartono da zero e l'indice bilanciamento (Elo) viene mantenuto. Le <b>presenze</b> si ricontano da zero ogni 1° settembre: è fisso chi ha almeno il ${pc}% delle presenze della stagione, gli altri sono occasionali. Gli occasionali che non si vedono da 6 mesi e i fissi che non si vedono da 12 vanno in archivio; se tornano, rientrano da soli.</p><p>Per entrare nella classifica principale occorre aver giocato almeno il ${pc}% delle partite ufficiali della stagione; gli altri giocatori compaiono nella sezione "Occasionali".</p></div>
+  ${S('4. Classifica e stagioni')}<p>La classifica è ordinata per punti totali. In caso di parità prevale chi ha giocato più partite e, successivamente, chi ha l'indice bilanciamento (Elo) più alto.</p><p>Fino al ${esc(from)} si gioca il pre-campionato. Da quella data parte il <b>Mini campionato 2027</b>, il primo, in forma ridotta (fino a metà luglio).</p><p>Dalla stagione successiva il campionato prende il nome dalle sue date (per esempio Campionato 27/28) e va dall'ultimo giovedì di settembre al giovedì di metà luglio (tra il 12 e il 18) e il cambio di stagione avviene automaticamente. Le partite giocate prima dell'inizio sono di <b>pre-campionato</b>, quelle dopo la fine (seconda metà di luglio) di <b>post-campionato</b>: non contano per la classifica né per i marcatori del campionato, ma contano per presenze, statistiche e indice bilanciamento (Elo). La <b>stagione</b> va dal 1° settembre al 31 luglio. A ogni nuovo campionato classifica a punti e marcatori ripartono da zero e l'indice bilanciamento (Elo) viene mantenuto. Le <b>presenze</b> si ricontano da zero ogni 1° settembre: è fisso chi ha almeno il ${pc}% delle presenze della stagione, gli altri sono occasionali. Gli occasionali che non si vedono da ${durTxt(RU('archOcc'))} e i fissi che non si vedono da ${durTxt(RU('archFix'))} vanno in archivio; se tornano, rientrano da soli.</p><p>Per entrare nella classifica principale occorre aver giocato almeno il ${pc}% delle partite ufficiali della stagione; gli altri giocatori compaiono nella sezione "Occasionali".</p></div>
   ${S('5. Indice bilanciamento (Elo)')}<p>L'indice bilanciamento è il valore Elo di ogni giocatore, un indice di forza individuale. Il sistema è stato ideato negli anni '60 dal fisico Arpad Elo per gli scacchi ed è tuttora utilizzato per la classifica mondiale della FIDE e in molti altri sport.</p><p><b>Principio.</b> Prima di ogni partita il confronto tra i valori indica quale squadra è favorita. Dopo la partita il risultato viene confrontato con questa previsione: chi ottiene più del previsto guadagna punti Elo, chi ottiene meno ne perde. Battere un avversario più forte fa guadagnare molto; battere un avversario più debole fa guadagnare poco.</p><p><b>Applicazione alle partite a squadre.</b> Per ogni squadra si calcola la media dei valori dei suoi giocatori. Dopo la partita ogni giocatore riceve la stessa variazione della propria squadra, con queste regole:</p><ul style="margin:6px 0 8px;padding-left:18px;line-height:1.5"><li>la variazione massima per partita è di 32 punti, raddoppiata nelle prime 5 partite di ciascun giocatore per calibrare rapidamente i nuovi;</li><li>vittorie con 2-3 gol di scarto valgono 1,25 volte, con 4 o più gol di scarto 1,5 volte;</li><li>in caso di inferiorità numerica (squadre dispari in formazione, oppure un infortunio segnalato a fine partita), la squadra con meno giocatori non perde valore e chi la batte guadagna la metà.</li></ul><p><b>Valori di partenza.</b> I valori iniziali sono stati stimati prima dell'avvio del sistema sulla base dello storico delle partite del gruppo, su una scala da 800 a 1200 punti (1000 è il valore medio). Da quel momento vengono aggiornati esclusivamente in base ai risultati: dopo una decina di partite dipendono quasi interamente dalle partite giocate.</p><p><b>Utilizzo.</b> Il valore Elo serve a proporre squadre equilibrate e come ultimo criterio di spareggio in classifica. Non modifica i punti della classifica.</p></div>
-  ${S('6. Marcatori e statistiche')}<p>Dopo il risultato, il pulsante <b>⚽ Marcatori</b> apre la finestra in cui assegnare i gol con + e −. È facoltativo, ma se si compila il totale deve tornare con il risultato. I marcatori si segnano al momento del salvataggio.</p><p>Dopo il salvataggio, durante la festa, compare il pulsante <b>👑 Guarda il Migliore in campo e le statistiche</b>; poi le <b>statistiche</b> di ogni partita restano sul pulsante 📊 in Classifica. Compaiono dalla ${statsMin()}ª partita giocata con l'app, per avere abbastanza dati: le prime partite servono a raccogliere i numeri e lì il Migliore in campo non viene assegnato. Dopo, valgono per tutte le partite, di campionato, pre e post-campionato, anche nelle stagioni seguenti.</p>${MVP_RULES}</div>
+  ${S('6. Marcatori e statistiche')}<p>Dopo il risultato, il pulsante <b>⚽ Marcatori</b> apre la finestra in cui assegnare i gol con + e −. È facoltativo, ma se si compila il totale deve tornare con il risultato. I marcatori si segnano al momento del salvataggio.</p><p>Dopo il salvataggio, durante la festa, compare il pulsante <b>👑 Guarda il Migliore in campo e le statistiche</b>; poi le <b>statistiche</b> di ogni partita restano sul pulsante 📊 in Classifica. Compaiono dalla ${statsMin()}ª partita giocata con l'app, per avere abbastanza dati: le prime partite servono a raccogliere i numeri e lì il Migliore in campo non viene assegnato. Dopo, valgono per tutte le partite, di campionato, pre e post-campionato, anche nelle stagioni seguenti.</p>${MVP_RULES()}</div>
   ${S('7. Campi e stagioni')}<p>La grafica del campo cambia automaticamente in base al campo indicato nella lista (il campo G. Mora ha una grafica dedicata) e in base al periodo dell'anno.</p></div>
   ${S('8. Ruoli e accessi')}<p>Chiunque apra l'app vede data, campo, meteo e formazione della prossima partita. I senatori, tramite PIN, possono caricare la lista, comporre le squadre, salvare i risultati e completare le schede dei giocatori. Il risultato si salva solo dopo una conferma. Da quel momento la formazione è definitiva; il punteggio si può ancora correggere per 24 ore dall'inizio della partita, poi diventa definitivo anche quello. Eventuali errori successivi vengono corretti solo dall'amministratore. Modifiche alle regole, alle date della stagione e la cancellazione di giocatori vengono effettuate solo dall'amministratore.</p></div>
   ${S('9. Privacy')}<p>Calciomani è un'app amatoriale e senza scopo di lucro, creata per organizzare le partite del gruppo di calcetto del giovedì. Il gestore dell'app è l'amministratore del gruppo, contattabile all'indirizzo indicato nella sezione Contatti.</p><p><b>Dati trattati.</b> Nome o soprannome, ruolo, eventuali dati facoltativi della scheda (età, altezza, peso, mestiere), avatar disegnato o foto, presenze, risultati, classifica e indice bilanciamento. Il numero di cellulare, se inserito, è visibile solo ai senatori e serve unicamente per contattarsi su WhatsApp.</p><p><b>Finalità.</b> Organizzare le partite, comporre squadre equilibrate e tenere la classifica del gruppo. I dati non vengono venduti, ceduti o usati per pubblicità.</p><p><b>Foto.</b> La foto è facoltativa e viene pubblicata solo se la carica l'interessato o con il suo consenso; in alternativa si usa l'avatar disegnato.</p><p><b>Cookie e memoria del dispositivo.</b> L'app non usa cookie né strumenti di statistica, pubblicità o profilazione. Sul dispositivo dei senatori viene memorizzato solo il PIN, per evitare di reinserirlo a ogni accesso: si tratta di uno strumento tecnico necessario al funzionamento e si cancella toccando il pulsante "Senatore ✓". I caratteri grafici e le librerie sono ospitati sul sito stesso.</p><p><b>Dove sono i dati.</b> Il sito è pubblicato su GitHub Pages; i dati sono conservati su Supabase. Le previsioni meteo sono richieste a Open-Meteo indicando solo la posizione del campo.</p><p><b>I tuoi diritti.</b> Puoi chiedere in qualsiasi momento di vedere, correggere o cancellare i tuoi dati (ad esempio togliere la foto o il nome) scrivendo a <a href="mailto:calciomanigenova@gmail.com">calciomanigenova@gmail.com</a>. Resta salvo il diritto di reclamo al Garante per la protezione dei dati personali.</p></div>
@@ -1247,7 +1253,7 @@ function matchStats(m){
   const sideOf=i=>A.includes(i)?'A':'B',won=i=>res!=='X'&&sideOf(i)===res;
   const N=i=>esc(nm(byId(i)||{name:i}));
   /* misure fisiche: solo se le hanno messe almeno 7 su 10 per squadra */
-  const metric=(t,f)=>{const v=t.map(i=>f==='age'?ageOf(byId(i),m.date):num((byId(i)||{})[f])).filter(x=>x!=null);return{avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,ok:t.length&&v.length/t.length>=.7}};
+  const metric=(t,f)=>{const v=t.map(i=>f==='age'?ageOf(byId(i),m.date):num((byId(i)||{})[f])).filter(x=>x!=null);return{avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,ok:t.length&&v.length/t.length>=RU('statsCov')/100}};
   const tape=[['Indice bilanciamento',{avg:ra,ok:true},{avg:rb,ok:true},'']];
   [['Età media','age',' anni'],['Altezza media','height',' cm'],['Peso medio','weight',' kg']].forEach(([l,f,u])=>{const a=metric(A,f),b=metric(B,f);if(a.ok&&b.ok)tape.push([l,a,b,u])});
   /* partite giocate prima di questa */
@@ -1257,7 +1263,7 @@ function matchStats(m){
   const bestia=i=>{const opp=sideOf(i)==='A'?B:A;let best=null;
     opp.forEach(q=>{let n=0,l=0;prev.forEach(x=>{const ia=(x.teamA||[]).includes(i),ib=(x.teamB||[]).includes(i),qa=(x.teamA||[]).includes(q),qb=(x.teamB||[]).includes(q);
       if(!((ia&&qb)||(ib&&qa)))return;n++;const xa=+x.scoreA||0,xb=+x.scoreB||0;if((ia&&xa<xb)||(ib&&xb<xa))l++});
-      if(n>=3&&l>=2&&l/n>=.6&&(!best||l>best.l||(l===best.l&&n<best.n)))best={q,n,l}});return best};
+      if(n>=RU('bestiaN')&&l>=RU('bestiaL')&&l/n>=RU('bestiaPct')/100&&(!best||l>best.l||(l===best.l&&n<best.n)))best={q,n,l}});return best};
   const streakBefore=i=>{const F=prev.filter(x=>(x.teamA||[]).includes(i)||(x.teamB||[]).includes(i)).map(x=>{const a=(x.teamA||[]).includes(i),xa=+x.scoreA||0,xb=+x.scoreB||0;return xa===xb?.5:((xa>xb)===a?1:0)});
     const last=F[F.length-1];if(last===.5||last==null)return 0;let n=0;for(let k=F.length-1;k>=0&&F[k]===last;k--)n++;return last===1?n:-n};
   const avgAll=(ra*A.length+rb*B.length)/((A.length+B.length)||1);
@@ -1267,17 +1273,17 @@ function matchStats(m){
   const TB=k=>k==='A'?'i Bianchi':'gli Scuri',TBc=k=>k==='A'?'I Bianchi':'Gli Scuri';
   /* imprese di ogni giocatore: servono per migliore in campo e menzioni */
   const NAMES={2:'Doppietta',3:'Tripletta',4:'Poker',5:'Manita'};
-  const feats=i=>{const f=[];const g=+goals[i]||0,rl=role(i),w=GOALW[rl]||1,W=won(i),L=res!=='X'&&!W;
+  const feats=i=>{const f=[];const g=+goals[i]||0,rl=role(i),w=goalW(rl),W=won(i),L=res!=='X'&&!W;
     if(g){const t=g>=2?(NAMES[g]||g+' gol'):(w>=2?'Gol da '+rl.toLowerCase():'In gol');
-      f.push({k:'gol',sc:3*g*w,t:w>=2&&g>=2?`${t} da ${rl.toLowerCase()}`:t,d:(g===1?'1 gol':g+' gol')+(w>1?' da '+rl.toLowerCase():''),g});
-      if(L)f.push({k:'band',sc:1,t:g>=2?'Bomber sfortunato':'Gol della bandiera',d:'ha segnato anche se ha perso'})}
-    const bn=W?bestia(i):null;if(bn)f.push({k:'bestia',sc:2.5,t:'Bestia nera battuta',d:`ha battuto ${N(bn.q)}, contro cui aveva perso ${bn.l} volte su ${bn.n}`,q:bn.q});
-    const st=streakBefore(i);if(W&&st<=-3)f.push({k:'stop',sc:2,t:'Fine del digiuno',d:`ha interrotto ${-st} sconfitte di fila`,n:-st});
-    if(W&&st>=3)f.push({k:'serie',sc:1.2,t:'Imbattibile',d:`${st+1} vittorie di fila`,n:st+1});
-    const np=prev.filter(x=>(x.teamA||[]).includes(i)||(x.teamB||[]).includes(i)).length;if(W&&np===0)f.push({k:'debut',sc:1.5,t:'Debutto vincente',d:'prima partita e subito una vittoria'});
-    const tE=sideOf(i)==='A'?E:1-E;if(W&&tE<=.45)f.push({k:'under',sc:1.5,t:'Contro pronostico',d:`ha vinto da sfavorito (${Math.round(tE*100)}%)`});
+      f.push({k:'gol',sc:RU('goalPts')*g*w,t:w>=2&&g>=2?`${t} da ${rl.toLowerCase()}`:t,d:(g===1?'1 gol':g+' gol')+(w>1?' da '+rl.toLowerCase():''),g});
+      if(L)f.push({k:'band',sc:RU('bandPts'),t:g>=2?'Bomber sfortunato':'Gol della bandiera',d:'ha segnato anche se ha perso'})}
+    const bn=W?bestia(i):null;if(bn)f.push({k:'bestia',sc:RU('bestiaPts'),t:'Bestia nera battuta',d:`ha battuto ${N(bn.q)}, contro cui aveva perso ${bn.l} volte su ${bn.n}`,q:bn.q});
+    const st=streakBefore(i);if(W&&st<=-RU('stopN'))f.push({k:'stop',sc:RU('stopPts'),t:'Fine del digiuno',d:`ha interrotto ${-st} sconfitte di fila`,n:-st});
+    if(W&&st>=RU('serieN')-1)f.push({k:'serie',sc:RU('seriePts'),t:'Imbattibile',d:`${st+1} vittorie di fila`,n:st+1});
+    const np=prev.filter(x=>(x.teamA||[]).includes(i)||(x.teamB||[]).includes(i)).length;if(W&&np===0)f.push({k:'debut',sc:RU('debutPts'),t:'Debutto vincente',d:'prima partita e subito una vittoria'});
+    const tE=sideOf(i)==='A'?E:1-E;if(W&&tE<=RU('underPct')/100)f.push({k:'under',sc:RU('underPts'),t:'Contro pronostico',d:`ha vinto da sfavorito (${Math.round(tE*100)}%)`});
     return f};
-  const extra=i=>{const r0=rp[i]!=null?rp[i]:rating(i);return Math.max(-1,Math.min(1.5,(avgAll-r0)/100))+(dl[i]||0)/40};
+  const extra=i=>{const r0=rp[i]!=null?rp[i]:rating(i);return Math.max(-1,Math.min(RU('lowMax'),(avgAll-r0)/RU('lowDiv')))+(dl[i]||0)/RU('eloDiv')};
   const score=i=>{const f=feats(i);return{i,f,sc:f.reduce((s,x)=>s+x.sc,0)+extra(i),key:f.some(x=>x.k!=='under')}};
   /* migliore in campo: solo dalla squadra che ha vinto (col pareggio da tutte e due) */
   const pool=res==='X'?[...A,...B]:(res==='A'?A:B);
@@ -1288,8 +1294,8 @@ function matchStats(m){
   /* menzioni speciali: massimo 3, da tutte e due le squadre, solo con imprese vere */
   const ment=(()=>{const all=[...A,...B].filter(i=>!mvp||i!==mvp.i).map(score).filter(c=>c.f.some(x=>x.k!=='under')).sort((x,y)=>y.sc-x.sc)
     .map(c=>{const top=c.f.find(x=>x.k==='band')||c.f.filter(x=>x.k!=='under').sort((x,y)=>y.sc-x.sc)[0];return{i:c.i,t:top.t,d:c.f.map(x=>x.d).join(' · '),f:c.f}});
-    const out=[],seen=new Set();all.forEach(x=>{if(out.length<3&&!seen.has(x.t)){out.push(x);seen.add(x.t)}});
-    all.forEach(x=>{if(out.length<3&&!out.includes(x))out.push(x)});return out})();
+    const out=[],seen=new Set();all.forEach(x=>{if(out.length<RU('ment')&&!seen.has(x.t)){out.push(x);seen.add(x.t)}});
+    all.forEach(x=>{if(out.length<RU('ment')&&!out.includes(x))out.push(x)});return out})();
   /* frasi da vanto in base all'impresa */
   const boast=(i,f)=>{const s=[];f.forEach(x=>{
     if(x.k==='gol')s.push(...(x.g>=3?[`${x.g} gol, chiamatemi bomber!`,`${NAMES[x.g]||x.g+' gol'}, roba da Champions!`,'Il pallone mi cerca, che ci posso fare?']:x.g===2?['Doppietta, e domani pure!','Due gol, e non mi sono neanche scaldato','Ho fatto il doppio dei gol di tutti voi']:['Gol da campione!','Avete visto che gol?','Un gol è un gol, segnatevelo!']));
@@ -1329,9 +1335,9 @@ function matchStats(m){
   if(cold(m))bestIn(cold,['🥶 Col freddo va forte §:','🥶 Il gelo non ferma §:','🥶 Sotto gli 8 gradi il migliore è §:']);
   if(hot(m))bestIn(hot,['🥵 Col caldo va forte §:','🥵 Il caldo non lo ferma, §:']);
   {let n=0,v=0;upto.forEach(x=>{const h=t=>{const a=(t||[]).map(i=>num((byId(i)||{}).height)).filter(Boolean);return a.length>=Math.max(1,(t||[]).length*.7)?a.reduce((p,q)=>p+q,0)/a.length:null};const ha=h(x.teamA),hb=h(x.teamB),xa=+x.scoreA||0,xb=+x.scoreB||0;if(ha==null||hb==null||Math.abs(ha-hb)<1||xa===xb)return;n++;if((ha>hb)===(xa>xb))v++});
-    if(n>=5)cur.push(`📏 La squadra più alta ha vinto ${v} ${v===1?'volta':'volte'} su ${n}${v/n>=.6?V([': i centimetri contano!',': chi è alto vince!']):v/n<=.4?V([': meglio bassi e veloci!',': l\'altezza non serve!']):'.'}`)}
+    if(n>=RU('curN'))cur.push(`📏 La squadra più alta ha vinto ${v} ${v===1?'volta':'volte'} su ${n}${v/n>=.6?V([': i centimetri contano!',': chi è alto vince!']):v/n<=.4?V([': meglio bassi e veloci!',': l\'altezza non serve!']):'.'}`)}
   {let n=0,v=0;upto.forEach(x=>{const w=t=>{const a=(t||[]).map(i=>num((byId(i)||{}).weight)).filter(Boolean);return a.length>=Math.max(1,(t||[]).length*.7)?a.reduce((p,q)=>p+q,0)/a.length:null};const wa=w(x.teamA),wb=w(x.teamB),xa=+x.scoreA||0,xb=+x.scoreB||0;if(wa==null||wb==null||Math.abs(wa-wb)<1||xa===xb)return;n++;if((wa>wb)===(xa>xb))v++});
-    if(n>=5&&(v/n>=.65||v/n<=.35))cur.push(`⚖️ La squadra più pesante ha vinto ${v} ${v===1?'volta':'volte'} su ${n}${v/n>=.65?V([': peso massimo!',': la stazza conta!']):V([': leggeri e veloci vincono!',': meno chili, più vittorie!'])}`)}
+    if(n>=RU('curN')&&(v/n>=.65||v/n<=.35))cur.push(`⚖️ La squadra più pesante ha vinto ${v} ${v===1?'volta':'volte'} su ${n}${v/n>=.65?V([': peso massimo!',': la stazza conta!']):V([': leggeri e veloci vincono!',': meno chili, più vittorie!'])}`)}
   if(m.short||A.length!==B.length){const s=m.short||(A.length<B.length?'A':'B');cur.push(V([`⚖️ ${TBc(s)} hanno giocato con uno in meno.`,`⚖️ ${TBc(s)} erano in inferiorità numerica.`]))}
   return{A,B,sa,sb,res,tape,goals,mvp,ment,cur,boast,noSc};
 }
@@ -1647,16 +1653,17 @@ document.addEventListener('click',e=>{const p=$('#party');if(p.hidden||!e.target
 /* ---------- Baffo ---------- */
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
 const CHANGELOG=[
- {v:'1.9',d:'23/12/2026',c:['Mini campionato dal 4 marzo 2027: classifica e marcatori solo del campionato; le partite di pre e post-campionato contano per presenze e statistiche','Dalla stagione 2027/28 i campionati prendono il nome dalle date (Campionato 27/28)','Fissi e occasionali: almeno il 30% delle presenze della stagione (1° settembre - 31 luglio); archivio dopo 6 o 12 mesi di assenza','Data di nascita al posto dell\'età; statistiche dalla 7ª partita giocata','Schede giocatore: presenze "8 partite su 10 (80%)", soprannome sotto il nome, pallini della forma che mostrano data e risultato','Promemoria per i senatori delle schede senza ruolo e avviso quando si cambia il nome','Baffo: nuove frasi prima della partita, saltello quando parla, casetta con la luce accesa a fine partita','Campo G. Mora: tetto dello spogliatoio rifatto, 4 bandierine del corner, palloni che escono dallo spogliatoio in tutte le direzioni','Nuovi pesi dei ruoli per il Migliore in campo (difensore ×2)']},
- {v:'1.8',d:'22/12/2026',c:['Marcatori: si scelgono dalle due squadre, con avviso se mancano','Festa a fine partita con coriandoli e Migliore in campo','Classifica marcatori e domanda sulla pioggia','Cronometro della partita con Baffo che guarda l\'orologio','Statistiche della partita da condividere su WhatsApp con un\'unica immagine','Schede giocatore più ordinate, con pallini della forma ed Elo']},
- {v:'1.7',d:'20/12/2026',c:['Chiesa parrocchiale, alberi e bottiglie d\'acqua sul campo G. Mora','Le macchine si scontrano o saltano alla Supercar; la chiesa suona e predica','Pulizia automatica dei nomi dalla lista WhatsApp; ospiti scritti come Nome (Amico)','Conferma prima di salvare il risultato; punteggio correggibile per 24 ore, poi definitivo','Palloni a scudetti; scelta tra fotocamera e galleria; Salva in alto funzionante','Sezione Privacy nelle Info, visibile a tutti; caratteri e librerie ospitati sul sito']},
- {v:'1.6',d:'16/12/2026',c:['Avatar più simpatici, in stile cartone animato','Nuovi oggetti per l\'avatar: capelli da punk, casco da moto, caschetto da lavoro, cartelletta, nuovi occhiali (tondini, mezzaluna, aviatore) e colori di capelli pazzi','La scheda del giocatore si apre a schermo intero con Indietro e Salva sempre in alto','Caricando una foto la scheda si salva da sola']},
- {v:'1.5',d:'16/12/2026',c:['Avatar molto più vari: pelle, capelli, barba e baffi, cappelli, vestiti, occhiali, accessori (birra, sigaro, zappa, rastrello…)','Nella scheda: riquadro avatar e riquadro foto affiancati, editor dell\'avatar con pulsante "a caso"','Si può scegliere se usare nell\'app l\'avatar o la foto','Nuova icona dell\'app']},
- {v:'1.4',d:'16/12/2026',c:['Ogni giocatore ha un avatar diverso (provvisorio, poi personalizzato in base a foto e mestiere)','Scheda giocatore: campo "Soprannome / mestiere", cellulare con pulsante WhatsApp (visibile solo ai senatori)','Tolta la scelta fisso/ospite: la decide l\'app in base alle presenze']},
- {v:'1.3',d:'16/12/2026',c:['Hall of Fame spostata in una scheda dedicata (HOF) nel menu in basso, visibile a tutti','In campo ogni giocatore compare con il suo avatar disegnato','Immagine per WhatsApp: sotto il campo, l\'elenco dei Bianchi e degli Scuri con il modulo']},
- {v:'1.2',d:'16/12/2026',c:['Logo e animazione del gol cambiano con le stagioni (neve e cappello a Natale, berretto d\'inverno, fiori in primavera, sole e occhiali d\'estate, foglie d\'autunno)']},
- {v:'1.1',d:'16/12/2026',c:['Toccando il numero di versione si apre questo registro delle novità','Easter egg del logo: a volte compare un portiere e il tiro fa esplodere la porta','Hall of Fame in fondo alla Classifica: podio con le coppe di ogni campionato e premio presenza','Avatar disegnati per ogni giocatore']},
- {v:'1.0',d:'16/12/2026',c:['Lista presenze incollata da WhatsApp: giorno, ora, campo e giocatori letti in automatico','Formazione trascinando i nomi, modulo diverso per ogni squadra, "Proponi squadre" con valore Elo','Tabellone a numeri che girano con cheerleader e targhetta "Ora del Baffo"','Classifica a punti, stagioni da settembre a luglio, amichevoli, storico partite','Meteo automatico, tre campi con grafiche diverse e stagioni (Natale, inverno, primavera, estate, autunno)','Immagine della formazione da condividere su WhatsApp','Pagina Info con regole, valore Elo e contatti','Logo con pallone e porta, contatore delle persone online']}];
+ {v:'2.0',d:'24/12/2026',c:['Area riservata amministratore','Copie di sicurezza automatiche','Unione profili e nomi alternativi','Correzione partite giocate','Date dei campionati regolabili','Regole regolabili con ripristino','Foto: ritaglio ed eliminazione','Finestre leggibili in modalità scura']},
+ {v:'1.9',d:'23/12/2026',c:['Mini campionato dal 4 marzo 2027','Pre e post-campionato','Fissi, occasionali e archivio','Data di nascita al posto dell\'età','Schede giocatore più complete','Promemoria schede senza ruolo','Novità su Baffo e sul campo','Nuovi pesi dei ruoli']},
+ {v:'1.8',d:'22/12/2026',c:['Marcatori','Festa e Migliore in campo','Classifica marcatori','Domanda sulla pioggia','Cronometro di Baffo','Statistiche su WhatsApp']},
+ {v:'1.7',d:'20/12/2026',c:['Nuovi dettagli sul campo G. Mora','Lettura della lista migliorata','Conferma prima di salvare il risultato','Sezione Privacy']},
+ {v:'1.6',d:'16/12/2026',c:['Avatar in stile cartone','Nuovi oggetti per l\'avatar','Scheda giocatore a schermo intero']},
+ {v:'1.5',d:'16/12/2026',c:['Avatar personalizzabili','Scelta tra avatar e foto','Nuova icona']},
+ {v:'1.4',d:'16/12/2026',c:['Avatar per ogni giocatore','Soprannome e cellulare nella scheda']},
+ {v:'1.3',d:'16/12/2026',c:['Hall of Fame','Avatar in campo','Formazione su WhatsApp più completa']},
+ {v:'1.2',d:'16/12/2026',c:['Logo e gol a tema con le stagioni']},
+ {v:'1.1',d:'16/12/2026',c:['Elenco delle novità','Sorpresa nel logo','Hall of Fame']},
+ {v:'1.0',d:'16/12/2026',c:['Prima versione: lista presenze, squadre, risultati, classifica, meteo e Info']}];
 const APP_VER=CHANGELOG[0].v,APP_DATE=CHANGELOG[0].d;
 document.getElementById('ver').textContent='v'+APP_VER;
 document.getElementById('ver').addEventListener('click',()=>{$('#loglist').innerHTML=CHANGELOG.map(r=>`<div><h4>v${r.v} · ${r.d}</h4><ul>${r.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');$('#logdlg').hidden=false});
@@ -2098,7 +2105,7 @@ function mediaRow(p,ed){const ok=PHRE.test(p.photo||'');const id=esc(p.id);
   const cur=SHOWTMP[p.id]||(ok&&p.show!=='avatar'?'foto':'avatar');
   if(!ed)return ok?`<div class="mrow"><div class="${cur==='avatar'?'inuso':''}">${av}</div><div class="${cur==='foto'?'inuso':''}"><div class="mbox ph">${ph}</div></div></div>`:`<div class="mrow"><div>${av}</div><div></div></div>`;
   return `<div class="mrow"><div>${av}<button class="btn mbtn" data-avopen="${id}">✏️ ${AVOPEN[p.id]?'Chiudi avatar':'Modifica avatar'}</button></div>
-  <div><button class="mbox ph${ok?'':' empty'}" data-phpick="${id}">${ph}</button><button class="btn mbtn" data-phpick="${id}">📷 ${ok?'Cambia foto':'Carica foto'}</button></div></div>
+  <div><button class="mbox ph${ok?'':' empty'}" data-phpick="${id}">${ph}</button><button class="btn mbtn" data-phpick="${id}">📷 ${ok?'Cambia foto':'Carica foto'}</button>${ok?`<div class="phact"><button class="btn mbtn" data-phcrop="${id}">✂️ Ritaglia</button><button class="btn mbtn" data-phdel="${id}">🗑️ Elimina</button></div>`:''}</div></div>
   <div class="phpick" data-phbox="${id}" hidden><b>Da dove prendo la foto?</b><label class="btn">📸 Scatta con la fotocamera<input type="file" accept="image/*" capture="user" data-photo="${id}" hidden></label><label class="btn">🖼️ Scegli dalla galleria<input type="file" accept="image/*" data-photo="${id}" hidden></label><button class="btn" data-phpick="${id}">Annulla</button></div>
   <div class="showrow"><span>Nell'app usa:</span><button class="btn${cur==='avatar'?' pri':''}" data-pshow="avatar" data-id="${id}">🎨 Avatar</button><button class="btn${cur==='foto'?' pri':''}" data-pshow="foto" data-id="${id}">📷 Foto</button></div>
   ${AVOPEN[p.id]?avPanel(p.id):''}`}
@@ -2370,7 +2377,7 @@ document.addEventListener('click',async e=>{
   if(d.sh&&t.closest('#stsheet')){shareStat(openStats.m,d.sh);return}
   if('stclose' in d){closeStats();return}
   if(t.classList.contains('sface')){sayFace(t);return}
-  if('how' in d){showInfo('<h3 style="margin-top:0">Come si sceglie</h3>'+MVP_RULES);return}
+  if('how' in d){showInfo('<h3 style="margin-top:0">Come si sceglie</h3>'+MVP_RULES());return}
   if('why' in d){const l=t.closest('.mvpbox').querySelector('.whylist');l.hidden=!l.hidden;t.classList.toggle('open',!l.hidden);return}
   if(d.psort){PSORT=d.psort;renderPlayers();return}
   if(d.pshow){const p=byId(d.id);if(d.pshow==='foto'&&!PHRE.test(p&&p.photo||'')){toast('Prima carica una foto');return}SHOWTMP[d.id]=d.pshow;t.closest('.showrow').querySelectorAll('[data-pshow]').forEach(b=>b.classList.toggle('pri',b.dataset.pshow===d.pshow));return}
@@ -2388,7 +2395,7 @@ document.addEventListener('change',async e=>{
   const el=e.target;if(!el.dataset||!el.dataset.photo||!el.files||!el.files[0])return;
   const p=byId(el.dataset.photo);toast('Carico la foto…');
   try{
-    const url=await shrink(el.files[0]);
+    const url=await cropPhoto(el.files[0]);el.value='';if(!url){toast('Foto non cambiata');return}
     const pc=el.closest('.pc');let o=await cardData(pc&&pc.querySelector('.gedit'),p);if(!o)o={...p};
     o.photo=url;o.show='foto';
     if(await put('players/'+p.id,o)){delete AVTMP[p.id];delete SHOWTMP[p.id];toast('Foto e scheda salvate');renderPlayers()}
@@ -2399,6 +2406,42 @@ async function cardData(card,p){if(!card)return {...p};const g=f=>{const el=card
   const o={...p,name:g('name').trim(),nick:g('nick').trim(),role:g('role'),birth:g('birth'),age:g('birth')?'':(p.age||''),height:g('height'),weight:g('weight'),guest:!!g('guest')};if(AVTMP[p.id])o.av=AVTMP[p.id];if(SHOWTMP[p.id])o.show=SHOWTMP[p.id];
   const phEl=card.querySelector('[data-f="phone"]');if(phEl){const ph=phEl.value.replace(/[^\d+]/g,'');if(ph!==(PH[p.id]||'')){try{const {error}=await sb.rpc('save_contact',{p_pin:pin,p_id:p.id,p_phone:ph});if(!error){if(ph)PH[p.id]=ph;else delete PH[p.id]}}catch(_){}}}
   return o}
+/* ritaglio della foto: si sposta col dito e si ingrandisce con la barra; esce un quadrato 320×320 */
+function cropPhoto(src){return new Promise(res=>{
+  const img=new Image();const url=typeof src==='string'?src:URL.createObjectURL(src);
+  img.onerror=()=>{if(typeof src!=='string')URL.revokeObjectURL(url);toast('Foto non leggibile');res(null)};
+  img.onload=()=>{
+    const d=document.createElement('div');d.className='askov';
+    d.innerHTML=`<div class="askbox cropbox"><h3 style="margin:0 0 4px">✂️ Ritaglia la foto</h3><p class="small mut" style="margin:0 0 8px">Sposta la foto col dito e ingrandisci con la barra: dentro il cerchio deve esserci la faccia.</p>
+    <div class="cropwrap"><canvas width="600" height="600"></canvas><div class="cropmask"></div></div>
+    <label class="small" style="display:flex;align-items:center;gap:8px;margin-top:8px">🔍<input type="range" min="1" max="4" step="0.01" value="1" style="flex:1"></label>
+    <div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn" data-a="0">Annulla</button><button class="btn pri" data-a="1">Usa questa</button></div></div>`;
+    document.body.appendChild(d);
+    const cv=d.querySelector('canvas'),ctx=cv.getContext('2d'),rg=d.querySelector('input[type=range]'),S=600;
+    const base=S/Math.min(img.width,img.height);let z=1,cx=img.width/2,cy=img.height/2;
+    const clamp=()=>{const sc=base*z,hw=S/2/sc;cx=Math.min(Math.max(cx,hw),img.width-hw);cy=Math.min(Math.max(cy,hw),img.height-hw)};
+    const draw=()=>{clamp();const sc=base*z;ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);ctx.drawImage(img,S/2-cx*sc,S/2-cy*sc,img.width*sc,img.height*sc)};draw();
+    rg.addEventListener('input',()=>{z=+rg.value;draw()});
+    const pts=new Map();let last=null,pinch=null;
+    cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z}}});
+    cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const k=S/cv.getBoundingClientRect().width;
+      if(pts.size===2&&pinch){const [a,b]=[...pts.values()];z=Math.min(4,Math.max(1,pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));rg.value=z;draw();return}
+      if(last){const sc=base*z;cx-=(e.clientX-last[0])*k/sc;cy-=(e.clientY-last[1])*k/sc;last=[e.clientX,e.clientY];draw()}});
+    const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;last=pts.size?[...pts.values()][0]:null};
+    cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+      let out=null;if(b.dataset.a==='1'){const o=document.createElement('canvas');o.width=o.height=320;const sc=base*z,hw=S/2/sc;o.getContext('2d').drawImage(img,cx-hw,cy-hw,2*hw,2*hw,0,0,320,320);out=o.toDataURL('image/jpeg',.82)}
+      if(typeof src!=='string')URL.revokeObjectURL(url);d.remove();res(out)});
+  };img.src=url})}
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('[data-phcrop],[data-phdel]');if(!c)return;e.preventDefault();e.stopPropagation();
+  const p=byId(c.dataset.phcrop||c.dataset.phdel);if(!p)return;const pc=c.closest('.pc');
+  if(c.dataset.phdel){if(!await askConfirm(`<p>Elimino la foto di <b>${esc(nm(p))}</b>?</p><p class="small">Al suo posto si userà l'avatar.</p>`,'Elimina','Annulla'))return;
+    let o=await cardData(pc&&pc.querySelector('.gedit'),p);if(!o)o={...p};delete o.photo;o.show='avatar';
+    if(await put('players/'+p.id,o)){delete SHOWTMP[p.id];toast('Foto eliminata');renderPlayers()}return}
+  const url=await cropPhoto(p.photo);if(!url)return;let o=await cardData(pc&&pc.querySelector('.gedit'),p);if(!o)o={...p};o.photo=url;o.show='foto';
+  if(await put('players/'+p.id,o)){delete SHOWTMP[p.id];toast('Foto ritagliata');renderPlayers()}
+},true);
 function shrink(file){
   return new Promise((res,rej)=>{
     const img=new Image(),url=URL.createObjectURL(file);
@@ -2449,7 +2492,41 @@ $('#pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pin-ok').clic
 $('#p-list').addEventListener('input',()=>{const v=$('#p-list').value;if(!v.trim()){$('#p-count').textContent='';return}const r=parseList(v);$('#p-count').textContent=`${fmtD(listDate(v)).replace(/^./,c=>c.toUpperCase())} alle ${listOra(v)}, ${listCampo(v)} · ${r.found.size+r.unk.length} presenti: ${r.found.size} riconosciuti`+(r.unk.length?`, ${r.unk.length} nuovi (${r.unk.join(', ')})`:'')+(r.forse.length?` · forse: ${r.forse.join(', ')}`:'')});
 
 /* ================= sezione amministratore (ingranaggio in Info, 5 tocchi + PIN amministratore) ================= */
-let APIN=null,AD=null,gearN=0,gearT=0,admSel=null,admMatch=null,admDates=false;
+let APIN=null,AD=null,gearN=0,gearT=0,admSel=null,admMatch=null,admDates=false,admOpenG=-1;
+/* gruppi di regole dell'area riservata: top=valore in config, altrimenti in config.rules */
+const ADM_GROUPS=[
+ {t:'Partita e campo',f:[
+  {k:'ora',top:1,t:'time',l:'Ora della partita',h:'Ora proposta quando si prepara una nuova partita.',d:'21:30'},
+  {k:'campo',top:1,t:'text',l:'Campo',h:'Campo proposto per le nuove partite.',d:'Campo G. Mora, Via Stefano Prasca 64'},
+  {k:'gameMin',top:1,t:'number',l:'Durata della partita (minuti)',h:'Per il cronometro di Baffo: alla fine compare il tabellone del risultato.',d:60}]},
+ {t:'Presenze, fissi e archivio',f:[
+  {k:'minPct',top:1,t:'number',l:'Presenze per diventare fisso (%)',h:'Percentuale delle partite della stagione (1° settembre - 31 luglio).',d:30},
+  {k:'histN',top:1,t:'number',l:'Partite giocate prima dell\'app',h:'Servono a contare le presenze della prima stagione, insieme alle presenze iniziali di ogni giocatore.',d:13},
+  {k:'archOcc',t:'number',l:'Archivio per gli occasionali (giorni)',h:'Un occasionale che non gioca da tanti giorni va in archivio.',d:182},
+  {k:'archFix',t:'number',l:'Archivio per i fissi (giorni)',h:'Anche un fisso va in archivio se non gioca da tanti giorni.',d:365}]},
+ {t:'Squadre ed Elo',f:[
+  {k:'k',top:1,t:'number',l:'Forza dell\'Elo',h:'Quanto cambia il valore di un giocatore dopo ogni partita. Più alto = cambia più in fretta.',d:32}]},
+ {t:'Migliore in campo: gol e ruoli',f:[
+  {k:'goalPts',t:'number',l:'Punti per gol',h:'Ogni gol vale questi punti, moltiplicati per il ruolo.',d:3},
+  {k:'wDif',t:'number',l:'Moltiplicatore difensore',d:2},{k:'wPor',t:'number',l:'Moltiplicatore portiere',d:3},{k:'wCen',t:'number',l:'Moltiplicatore centrocampista',d:1.1},
+  {k:'wJol',t:'number',l:'Moltiplicatore jolly',d:1.1},{k:'wAla',t:'number',l:'Moltiplicatore ala',d:1.1},{k:'wAtt',t:'number',l:'Moltiplicatore attaccante',d:1},{k:'wNone',t:'number',l:'Moltiplicatore senza ruolo',d:1}]},
+ {t:'Migliore in campo: imprese e menzioni',f:[
+  {k:'bestiaPts',t:'number',l:'Bestia nera battuta: punti',d:2.5},{k:'bestiaN',t:'number',l:'Bestia nera: sfide minime',d:3},{k:'bestiaL',t:'number',l:'Bestia nera: sconfitte minime',d:2},{k:'bestiaPct',t:'number',l:'Bestia nera: % di sconfitte',d:60},
+  {k:'stopPts',t:'number',l:'Fine del digiuno: punti',d:2},{k:'stopN',t:'number',l:'Fine del digiuno: sconfitte di fila',d:3},
+  {k:'seriePts',t:'number',l:'Imbattibile: punti',d:1.2},{k:'serieN',t:'number',l:'Imbattibile: vittorie di fila',d:4},
+  {k:'debutPts',t:'number',l:'Debutto vincente: punti',d:1.5},
+  {k:'underPts',t:'number',l:'Contro pronostico: punti',d:1.5},{k:'underPct',t:'number',l:'Contro pronostico: probabilità massima (%)',h:'Vale se la sua squadra aveva al massimo questa probabilità di vincere.',d:45},
+  {k:'lowMax',t:'number',l:'Meno quotato: punti massimi',d:1.5},{k:'lowDiv',t:'number',l:'Meno quotato: punti Elo per 1 punto',d:100},
+  {k:'eloDiv',t:'number',l:'Indice guadagnato: punti Elo per 1 punto',d:40},
+  {k:'bandPts',t:'number',l:'Gol della bandiera: punti (menzioni)',d:1},{k:'ment',t:'number',l:'Menzioni speciali: quante al massimo',d:3}]},
+ {t:'Statistiche e curiosità',f:[
+  {k:'statsMin',top:1,t:'number',l:'Statistiche dalla partita n°',h:'Prima di questa partita giocata con l\'app, statistiche e Migliore in campo non compaiono.',d:7},
+  {k:'statsCov',t:'number',l:'Dati compilati per squadra (%)',h:'Età, altezza e peso medi compaiono solo se li ha almeno questa parte dei giocatori di ogni squadra.',d:70},
+  {k:'curN',t:'number',l:'Partite minime per le curiosità su altezza e peso',d:5}]}];
+function admGroup(g,n,c){const gi=n-5;const r=c.rules||{};
+  return `<details class="adms"${admOpenG===gi?' open':''}><summary>${n}. ${esc(g.t)}</summary><div class="admbox">${g.f.map(fd=>{const cur=fd.top?c[fd.k]:r[fd.k];
+    return `<label>${esc(fd.l)}${fd.h?`<span class="small mut">${esc(fd.h)}</span>`:''}<input type="${fd.t==='number'?'text':fd.t}"${fd.t==='number'?' inputmode="decimal"':''} id="a-r-${fd.k}" value="${esc(cur??'')}" placeholder="${esc(String(fd.d).replace('.',','))} (valore iniziale)"></label>`}).join('')}
+   <div class="row"><button class="btn pri" data-a="gsave" data-g="${gi}">Salva</button><button class="btn" data-a="greset" data-g="${gi}">↺ Ripristina valori iniziali</button></div><p class="small mut" style="margin:6px 0 0">Rimette i valori iniziali solo in questa sezione; le altre restano come sono.</p><div></div></div></details>`}
 async function aq(fn,args){const {data,error}=await sb.rpc(fn,{p_apin:APIN,...(args||{})});if(error){toast(/non valido/i.test(error.message)?'PIN amministratore non valido':'Operazione non riuscita');throw error}return data}
 function gearTap(){const n=Date.now();if(n-gearT>4000)gearN=0;gearT=n;gearN++;const g=$('#gear');if(g){g.classList.remove('spin');void g.offsetWidth;g.classList.add('spin')}if(gearN>=5){gearN=0;admPin()}}
 function admPin(){if(!sb){toast('Database non collegato');return}
@@ -2505,18 +2582,10 @@ function admRender(){const a=$('#admpg');if(!a||!AD)return;
      return `<div class="admbox seas"><h4>Stagione ${seasonLbl(k)} · ${esc(champName(k))}</h4>
      <div class="row2"><label>Inizio campionato<input type="date" data-sf="${k}" value="${esc(fr)}" min="${k}-08-01" max="${k+1}-07-31"></label><label>Fine campionato<input type="date" data-st="${k}" value="${esc(to)}" min="${k}-08-01" max="${k+1}-07-31"></label></div>
      <p class="small mut">🏋️ Pre-campionato: 1 set ${k} → ${esc(fmtS(prev(fr)))}<br>🏆 Campionato: ${esc(fmtS(fr))} → ${esc(fmtS(to))}<br>🏖️ Post-campionato: ${esc(fmtS(next(to)))} → 31 lug ${k+1}${so.from||so.to?'<br><b>Date scelte a mano</b>':'<br>Date automatiche'}</p>
-     <div class="row"><button class="btn pri" data-a="dsave" data-k="${k}">Salva date</button>${so.from||so.to?`<button class="btn" data-a="dreset" data-k="${k}">Torna alle automatiche</button>`:''}</div></div>`}).join('')}
+     <div class="row"><button class="btn pri" data-a="dsave" data-k="${k}">Salva date</button>${so.from||so.to?`<button class="btn" data-a="dreset" data-k="${k}">↺ Ripristina date automatiche</button>`:''}</div></div>`}).join('')}
   </details>
-  <details class="adms"><summary>5. Regole e parametri</summary><div class="admbox">
-   ${f('minPct','Presenze per diventare fisso (%)','number',' min="0" max="100"')}
-   ${f('statsMin','Statistiche dalla partita n°','number',' min="1" placeholder="7"')}
-   ${f('gameMin','Durata della partita per il cronometro di Baffo (minuti)','number',' min="10" placeholder="60"')}
-   ${f('ora','Ora predefinita','time')}
-   ${f('campo','Campo predefinito','text')}
-   ${f('k','Forza dell\'Elo (quanto si muove dopo ogni partita)','number',' min="4" max="64"')}
-   ${f('histN','Partite giocate prima dell\'app (per contare le presenze)','number',' min="0"')}
-   <button class="btn pri" data-a="csave">Salva regole</button></div></details>
-  <details class="adms"><summary>6. Sicurezza</summary><div class="admbox">
+  ${ADM_GROUPS.map((g,n)=>admGroup(g,n+5,c)).join('')}
+  <details class="adms"><summary>${5+ADM_GROUPS.length}. Sicurezza</summary><div class="admbox">
    <h4>PIN dei senatori</h4><label>Nuovo PIN<input type="password" inputmode="numeric" id="a-sp1" autocomplete="off"></label><label>Ripeti<input type="password" inputmode="numeric" id="a-sp2" autocomplete="off"></label><button class="btn" data-a="spin">Cambia PIN senatori</button>
    <h4>PIN amministratore</h4><label>Nuovo PIN<input type="password" inputmode="numeric" id="a-ap1" autocomplete="off"></label><label>Ripeti<input type="password" inputmode="numeric" id="a-ap2" autocomplete="off"></label><button class="btn" data-a="apin">Cambia PIN amministratore</button></div></details>
   </div>`}
@@ -2570,10 +2639,15 @@ async function admClick(e){const b=e.target.closest('[data-a]');if(!b)return;con
       if(!await askConfirm(`<p>Stagione ${seasonLbl(k)}: campionato dal <b>${esc(fmtS(fr))}</b> al <b>${esc(fmtS(to))}</b>.</p>${moved?`<p class="small">${moved} ${moved===1?'partita già giocata cambia':'partite già giocate cambiano'} fase (entra o esce dal campionato): classifica e marcatori si ricalcolano.</p>`:''}`,'Salva','Annulla'))return;
       ss[k]={from:fr,to:to};if(mini)c.officialFrom=fr}
     c.seasons=ss;admDates=true;await aq('admin_save',{p_table:'config',p_id:'main',p_data:c});toast('Date salvate');await admReload();return}
-  if(a==='csave'){const c=admRaw('config','main')||{};const num=['minPct','statsMin','gameMin','k','histN'];
-    ['minPct','statsMin','gameMin','ora','campo','k','histN'].forEach(k=>{const x=v('a-c-'+k);if(x==='')delete c[k];else c[k]=num.includes(k)?+x:x});
-    if(!await askConfirm(`<p>Salvo le nuove regole?</p><p class="small">Fissi ${c.minPct??30}% · statistiche dalla ${c.statsMin||7}ª · partita ${c.gameMin||60} min · Elo ${c.k||32}</p>`,'Salva','Annulla'))return;
-    await aq('admin_save',{p_table:'config',p_id:'main',p_data:c});toast('Regole salvate');await admReload();return}
+  if(a==='gsave'||a==='greset'){const g=ADM_GROUPS[+b.dataset.g];const c=admRaw('config','main')||{};const r=Object.assign({},c.rules||{});const ch=[];
+    for(const fd of g.f){const id='a-r-'+fd.k;const x=a==='greset'?(fd.top?String(fd.d):''):v(id);const old=fd.top?(c[fd.k]??C[fd.k]):r[fd.k];
+      if(x!==''&&fd.t==='number'&&!isFinite(+x.replace(',','.')))return toast('Valore non valido: '+fd.l);
+      const val=x===''?undefined:(fd.t==='number'?+x.replace(',','.'):x);
+      if(String(old??'')!==String(val??''))ch.push(`${fd.l}: <b>${val??'valore di partenza'}</b>`);
+      if(fd.top){if(val===undefined)delete c[fd.k];else c[fd.k]=val}else{if(val===undefined)delete r[fd.k];else r[fd.k]=val}}
+    if(!ch.length)return toast(a==='greset'?'Questa sezione ha già i valori iniziali':'Nessuna modifica');
+    if(!await askConfirm(`<p>${a==='greset'?'Ripristino i valori iniziali':'Salvo le modifiche'} in <b>${esc(g.t)}</b>?</p><p class="small">${ch.join('<br>')}</p>`,'Salva','Annulla'))return;
+    c.rules=r;admOpenG=+b.dataset.g;await aq('admin_save',{p_table:'config',p_id:'main',p_data:c});toast('Salvato');await admReload();return}
   if(a==='spin'||a==='apin'){const p1=v(a==='spin'?'a-sp1':'a-ap1'),p2=v(a==='spin'?'a-sp2':'a-ap2');if(p1.length<4)return toast('Il PIN deve avere almeno 4 cifre');if(p1!==p2)return toast('I due PIN non coincidono');
     if(!await askConfirm(`<p>Cambio il PIN ${a==='spin'?'dei senatori':'amministratore'}?</p>${a==='spin'?'<p class="small">Tutti i senatori dovranno rientrare con il nuovo PIN.</p>':''}`,'Cambia','Annulla'))return;
     await aq('admin_set_pin',{p_which:a==='spin'?'senatori':'admin',p_new:p1});if(a==='apin')APIN=p1;toast('PIN cambiato');admRender();return}
