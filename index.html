@@ -389,7 +389,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 #l-reset[hidden]{display:none!important}
 .party .msg{position:absolute;top:14%;left:0;right:0;text-align:center;color:#fff;font:700 40px/1.05 "Barlow Condensed",sans-serif;text-shadow:0 2px 6px #000;padding:0 12px}
 .party .cheers{display:flex;gap:4vw;align-items:flex-end}
-.party .cheers{gap:1vw}.party .cheers svg{width:18vw;max-width:110px;height:auto;animation:jump .6s ease-in-out infinite alternate}
+.party .cheers{gap:1vw}.party .cheers .chp svg,.party .cheers svg{width:18vw;max-width:110px;height:auto;animation:jump .6s ease-in-out infinite alternate}
 .party .cheers svg:nth-child(2n){animation-delay:.3s}.party .cheers svg:nth-child(3n){animation-delay:.15s}
 @keyframes jump{from{transform:translateY(0)}to{transform:translateY(-26px)}}
 .party .pp{transform-box:fill-box;transform-origin:center;animation:shake .3s ease-in-out infinite alternate}
@@ -402,7 +402,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   <p class="small mut" id="r-when"></p>
   <div id="r-clock" hidden></div>
   <div class="boardw"><div class="chs"><button class="chl" aria-label="Cheerleader"></button><button class="chl" aria-label="Cheerleader"></button></div>
-  <div class="bcol"><div class="sponsor"><svg class="bclk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fdf6e3" stroke="#c9a54b" stroke-width="3"/><g stroke="#14213d" stroke-width="1.6"><path d="M20 4v3M20 33v3M4 20h3M33 20h3"/></g><g class="bhands" style="transform-origin:20px 20px"><path d="M20 21 q-4 -1 -7 -5 q1 4 7 7 q6 -3 7 -7 q-3 4 -7 5z" fill="#5a5a5a"/></g><circle cx="20" cy="21" r="1.8" fill="#14213d"/></svg><span class="sname">Ora del Baffo</span></div>
+  <div class="bcol"><div class="sponsor"><svg class="bclk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fdf6e3" stroke="#c9a54b" stroke-width="3"/><g stroke="#14213d" stroke-width="1.6"><path d="M20 4v3M20 33v3M4 20h3M33 20h3"/></g><g class="bh-h" style="transform-origin:20px 20px"><path d="M19 21 Q17.6 17 19 12.6 Q19.8 10.6 22.2 10 Q20.8 12 21.2 14.4 Q21.8 18 21 21Z" fill="#4a4a4a"/></g><g class="bh-m" style="transform-origin:20px 20px"><path d="M19.2 21 Q17.8 15 19.2 8.6 Q20 5.8 22.6 5 Q21 7.8 21.4 10.8 Q21.9 16 20.8 21Z" fill="#6a6a6a"/></g><circle cx="20" cy="21" r="1.8" fill="#14213d"/></svg><span class="sname">Ora del Baffo</span></div>
   <div class="board">
     <div class="bt"><span class="tn a">BIANCHI</span><div class="flip" id="fa">0</div><div class="pm"><button data-sc="a" data-dv="-1" aria-label="Meno gol Bianchi">−</button><button data-sc="a" data-dv="1" aria-label="Più gol Bianchi">+</button></div></div>
     <div class="sep">–</div>
@@ -416,7 +416,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   <div class="rainq" id="r-rain"><span class="small mut" id="r-rainq" style="flex-basis:100%">☔ Le previsioni davano possibile pioggia. Ha piovuto?</span><button data-rain="1">Sì</button><button data-rain="0">No</button><span class="small mut" id="r-wxinfo" style="flex-basis:100%"></span></div>
   <div class="row savrow"><button class="btn pri" id="r-save">Salva risultato</button><button type="button" class="bhouse" data-bwsay="fine" aria-label="Baffo alla porta di casa" id="r-house"></button></div>
 </div>
-<div class="party" id="party" hidden><button class="pclose" data-pclose aria-label="Chiudi">✕</button><div class="msg" id="party-msg"></div><div class="pmid"><div class="pmvp" id="p-mvp" hidden></div><span class="mstw pstw"><button class="btn pri pbig" id="p-stats">👑 Guarda il Migliore in campo e le statistiche</button></span></div><div class="pfoot"><div class="cheers" id="cheers"></div></div></div>
+<div class="party" id="party" hidden><button class="pclose" data-pclose aria-label="Chiudi">✕</button><div class="msg" id="party-msg"></div><div class="pmid"><div class="pmvp" id="p-mvp" hidden></div><span class="mstw pstw"><button class="btn pri pbig" id="p-stats">👑 Guarda il Migliore in campo e le statistiche</button></span><button class="btn pnext">Avanti ›</button></div><div class="pfoot"><div class="cheers" id="cheers"></div></div></div>
 
 <style>
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
@@ -474,7 +474,22 @@ body.lock{overflow:hidden}
 .pmface{position:relative;animation:sbob 1.6s ease-in-out infinite}.pmface .av2{width:72px;height:72px;box-shadow:0 0 0 3px #f2c230;border-radius:50%}.pmface .crown{position:absolute;top:-16px;left:50%;margin-left:-12px;font-size:24px;z-index:2;animation:crown 1.6s ease-in-out infinite}
 .pmbub{position:absolute;bottom:calc(100% + 14px);left:-6px;background:#fff;color:#111;border:2px solid #111;border-radius:12px;box-shadow:2px 2px 0 #111;padding:4px 10px;font:700 15px "Barlow Condensed",sans-serif;white-space:nowrap;opacity:0}.pmbub.pop{animation:pmpop 2.8s ease forwards}
 @keyframes pmpop{0%{opacity:0;transform:translateY(6px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
-.pmname{display:flex;flex-direction:column}.pmname span{font:600 13px Fredoka,sans-serif;color:#6b4e00}.pmname b{font:400 28px/1 Bangers,sans-serif;letter-spacing:1px}
+.pmname{display:flex;flex-direction:column}
+.pmvp:not([hidden])~.pstw{margin-top:34px}
+.party,.party *,.chl,.chl *,.chs,.bhouse,.bhouse *,.sface,.fbaffo,#baffo,#casetta,.dot{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chp{position:relative;display:inline-block;cursor:pointer}.chp .bub2{bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:5}
+.pnext{background:#fff!important;color:#111!important;border:3px solid #111;box-shadow:3px 3px 0 #111;font-size:16px;padding:8px 22px}
+.pmvp{width:auto;justify-content:center;gap:12px;padding:10px 18px 10px 10px;max-width:96vw}
+.pmface{margin:0 44px 0 46px}
+.pmface .kh{position:absolute;bottom:-8px;width:56px;height:69px;z-index:3}
+.pmface .kh svg{width:100%;height:100%;display:block}
+.pmface .kh.l{left:-50px;animation:kissl 1.4s ease-in-out infinite}.pmface .kh.r{right:-50px;animation:kissr 1.4s ease-in-out infinite .7s}
+@keyframes kissl{0%,100%{transform:translateX(0) rotate(-4deg)}50%{transform:translateX(8px) rotate(7deg)}}
+@keyframes kissr{0%,100%{transform:translateX(0) rotate(4deg)}50%{transform:translateX(-8px) rotate(-7deg)}}
+.pmface .kiss{position:absolute;top:30%;font-size:14px;font-style:normal;opacity:0}.pmface .kh.l .kiss{right:2px;animation:kissp 1.4s ease-in-out infinite}.pmface .kh.r .kiss{left:2px;animation:kissp 1.4s ease-in-out infinite .7s}
+@keyframes kissp{0%,40%{opacity:0;transform:translateY(4px) scale(.6)}55%{opacity:1;transform:translateY(-4px) scale(1.1)}80%,100%{opacity:0;transform:translateY(-14px) scale(.8)}}
+.khb{position:absolute;top:calc(100% + 8px);background:#ff7eb6;color:#111;border:2px solid #111;border-radius:12px;box-shadow:2px 2px 0 #111;padding:3px 9px;font:700 14px "Barlow Condensed",sans-serif;white-space:nowrap;opacity:0;z-index:4}
+.khb{top:calc(100% + 10px);bottom:auto}.khb.l{right:60%}.khb.r{left:60%}.khb.pop{animation:pmpop 2.8s ease forwards}.pmname span{font:600 13px Fredoka,sans-serif;color:#6b4e00}.pmname b{font:400 28px/1 Bangers,sans-serif;letter-spacing:1px}
 .party .pclose{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:42px;height:42px;border-radius:50%;border:3px solid #111;background:#fff;color:#111;font:700 20px/1 Fredoka,sans-serif;z-index:2}
 .phase{display:inline-block;background:#e6ff3a;color:#111;border:2px solid #111;border-radius:10px;padding:2px 10px;font:400 15px Bangers,sans-serif;letter-spacing:.5px;margin-bottom:6px}.phase.pre{background:#fff}
 .dates{display:block;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 8px;font-size:14px;color:var(--ink)}
@@ -1096,7 +1111,7 @@ ${BAFFO_FULL.replace('<svg viewBox','<svg x="18" y="32" width="84" height="128" 
 const kickOf=m=>{const [h,mi]=String(m.ora||'21:30').split(/[:.]/).map(Number);const d=dObj(m.date);d.setHours(h||21,mi||0,0,0);return d};
 function paintClock(m){
   const c=$('#r-clock'),res=$('#res');if(!c||!m)return;
-  const k=kickOf(m),end=new Date(k.getTime()+gameMin()*60000),now=new Date();
+  const k=kickOf(m),end=new Date(k.getTime()+gameMin()*60000),now=new Date();BAFFO_END=end;setBaffoHands();
   const wait=now<end&&!RES_FORCE[m.id];res.classList.toggle('waiting',wait);c.hidden=!wait;if(!wait)return;
   const hm=d=>d.toTimeString().slice(0,5),left=Math.ceil((end-now)/60000);
   const skip=`<button class="linkbtn" data-rforce="${esc(m.id)}">Finita prima? Inserisci il risultato</button>`;
@@ -1153,8 +1168,8 @@ function render(){
 }
 
 /* ---------- routing ---------- */
-function route(){
-  const v=(location.hash||'').slice(1)||'home';
+function route(force){
+  const v=(typeof force==='string'?force:(location.hash||'').slice(1))||'home';
   const ok=(document.body.classList.contains('guest')?['home','classifica','hof','gestione']:['home','classifica','hof','giocatori','gestione']).includes(v)?v:'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
@@ -1162,6 +1177,9 @@ function route(){
   if(route.last!==ok){if(route.last!==undefined)window.scrollTo(0,0);route.last=ok}
 }
 addEventListener('hashchange',route);route();
+/* menu in basso: cambio pagina gestito anche via script (alcune anteprime non seguono i link #) */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('nav.tabs a[data-v]');if(!a)return;e.preventDefault();const h=a.getAttribute('href')||'#';
+  try{if(location.hash!==h&&!(h==='#'&&!location.hash))location.hash=h}catch(_){}const v=a.dataset.v;setTimeout(()=>route(v),0)});
 
 /* ---------- scritture ---------- */
 async function put(path,data,quiet){
@@ -1343,6 +1361,9 @@ function statsHtml(m){
 function openStats(m){openStats.m=m;let o=document.getElementById('stsheet');if(!o){o=document.createElement('div');o.id='stsheet';document.body.appendChild(o)}
   o.innerHTML=`<div class="stpage">${statsHtml(m)}</div>`;o.hidden=false;o.scrollTop=0;document.body.classList.add('lock');
   setTimeout(()=>{const mv=o.querySelector('.sface.big.mvp');if(mv)sayFace(mv)},700);setTimeout(()=>prepStatCards(m),900)}
+/* dopo la festa: partita di campionato -> classifica, pre/post-campionato -> elenco partite pre/post */
+function goAfterMatch(m){const tab=m&&phaseOf(m)==='camp'?'cls':'pre';try{if(location.hash!=='#classifica')location.hash='#classifica'}catch(_){}route('classifica');
+  setTimeout(()=>{const b=document.querySelector(`.ctabs [data-ctab="${tab}"]`);if(b)b.click();window.scrollTo(0,0)},60)}
 function closeStats(){const o=document.getElementById('stsheet');if(o){o.hidden=true;o.innerHTML=''}if(!document.querySelector('#psheet:not([hidden])'))document.body.classList.remove('lock')}
 function sayFace(b){b.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=pick((b.dataset.say||'Ciao!').split('|'));b.appendChild(t);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');setTimeout(()=>t.remove(),1800)}
 
@@ -1563,6 +1584,13 @@ const CHEERS=[
  {top:'#d5392c',sh:'#fff',pp:'#fff',hair:'bun',hc:'#e8c35a',sk:'#f2c9a0'},
  {top:'#fff',sh:'#1c7a3a',pp:'#1c7a3a',hair:'braids',hc:'#b4452a',sk:'#f5d2b0',wink:1},
  {top:'#ff7eb6',sh:'#111',pp:'#ff7eb6',hair:'bob',hc:'#2b1a10',sk:'#d9a27a'}];
+/* testa di cheerleader che dà un bacio (per la festa del Migliore in campo) */
+function cheerHead(o,flip){let h=cheerSvg(o).replace('<svg viewBox="0 0 80 130">','').replace(/<\/svg>\s*$/,'');
+  /* niente pon pon: mani sui fianchi */
+  h=h.replace(/<g class="pp">[\s\S]*?<\/g>/g,'').replace(/<path d="M17 22 L30 47 M63 22 L50 47"[^>]*\/>/,`<path d="M31 47 L21 55 L30 62 M49 47 L59 55 L50 62" stroke="#111" stroke-width="7.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 47 L21 55 L30 62 M49 47 L59 55 L50 62" stroke="${o.sk}" stroke-width="5.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  h=h.replace('<path d="M36.5 36.2 q3.5 3.6 7 0 q-3.5 1.2 -7 0Z" fill="#e0245e" stroke="#a0153e" stroke-width=".6"/>','<ellipse cx="41.5" cy="36.4" rx="2.1" ry="1.7" fill="#e0245e" stroke="#a0153e" stroke-width=".6"/><ellipse cx="41.5" cy="36.4" rx=".8" ry=".6" fill="#a0153e"/>');
+  return `<svg viewBox="15 13 50 62" aria-hidden="true"${flip?' style="transform:scaleX(-1)"':''}>${h}</svg>`}
+const chlSay=who=>['Piantala!','Sono qui solo per il Baffo!','Alex, smettila!',who+', smettila!','Giù le mani!','Ehi, non si tocca!','Adesso chiamo il Baffo!','Pensa a giocare, tu!','Guarda che sei sposato!','Hai una moglie a casa!','Lo dico al Baffo!','Lo dico a tua moglie!','Forza Bianchi!','Vai Scuri!'];
 function cheerSvg(o){if(typeof o==='string')o={...CHEERS[0],top:o,pp:o};const {top,sh,pp,hair,hc,sk}=o;
   const H={pony:`<path d="M28 28 Q29 15 40 16 Q52 15 52 28 Q48 21 40 22 Q32 21 28 28Z" fill="${hc}"/><path d="M51 23 q13 2 8 18" stroke="${hc}" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="51" cy="22" r="2" fill="${pp}"/>`,
    curly:`<g fill="${hc}"><circle cx="30" cy="22" r="6"/><circle cx="36" cy="16" r="6"/><circle cx="44" cy="16" r="6"/><circle cx="50" cy="22" r="6"/><circle cx="27" cy="30" r="5"/><circle cx="53" cy="30" r="5"/></g>`,
@@ -1571,7 +1599,7 @@ function cheerSvg(o){if(typeof o==='string')o={...CHEERS[0],top:o,pp:o};const {t
    bob:`<path d="M27 34 Q25 15 40 15 Q55 15 53 34 L49 34 Q49 23 40 23 Q31 23 31 34Z" fill="${hc}"/>`}[hair]||'';
   const pom=(x)=>`<g class="pp"><circle cx="${x}" cy="14" r="11" fill="${pp}" stroke="#0003"/><path d="M${x-9} 10l18 8M${x-8} 19l17-9M${x} 3v22" stroke="#fff" stroke-width="1.4" opacity=".6"/></g>`;
   return `<svg viewBox="0 0 80 130">${pom(12)}${pom(68)}<path d="M17 22 L30 47 M63 22 L50 47" stroke="${sk}" stroke-width="5.5" stroke-linecap="round"/>
-<path d="M29 45 Q40 41 51 45 L50 59 Q40 61 30 59Z" fill="${top}" stroke="#111" stroke-width="1.6"/><path d="M33 51 H47" stroke="${pp===top?'#fff':pp}" stroke-width="3"/>
+<path d="M29 45 Q40 41 51 45 L50 59 Q40 61 30 59Z" fill="${top}" stroke="#111" stroke-width="1.6"/>${(()=>{const sc=pp===top?'#fff':pp,dk=['#fff','#ffffff','#e6ff3a'].includes(String(sc).toLowerCase());return `<rect x="31.6" y="49.3" width="16.8" height="3.6" rx=".6" fill="${sc}"/><text x="40" y="52.15" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="2.9" textLength="15.6" lengthAdjust="spacingAndGlyphs" fill="${dk?'#111':'#fff'}">CALCIOMANI</text>`})()}
 <path d="M31 59 Q40 61 49 59 L48 71 Q40 73 32 71Z" fill="${sk}" stroke="#0004" stroke-width=".8"/><circle cx="40" cy="66" r=".9" fill="#0005"/>
 <path d="M31 71 Q40 73 49 71 L52 88 L42 89 L40 82 L38 89 L28 88Z" fill="${sh}" stroke="#111" stroke-width="1.6"/>
 <path d="M33 88 V117 M47 88 V117" stroke="${sk}" stroke-width="6" stroke-linecap="round"/><path d="M28 120 h10 M42 120 h10" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 120 h10 M42 120 h10" stroke="#111" stroke-width="7.5" stroke-linecap="round" opacity=".25"/>
@@ -1587,9 +1615,9 @@ function confetti(dur=90000){
   const shoot=(left)=>{for(let i=0;i<(low?40:110);i++){const a=(left?-1:1)*(.18+Math.random()*.42)-Math.PI/2*(left?-1:1)*0,sp=11+Math.random()*9;
     const ang=left?(-Math.PI/2+.25+Math.random()*.55):(-Math.PI/2-.25-Math.random()*.55);mk(left?-5:W+5,H*.92,Math.cos(ang)*sp,Math.sin(ang)*sp)}};
   shoot(true);shoot(false);setTimeout(()=>{shoot(true);shoot(false)},450);
-  const t0=performance.now();clearTimeout(confetti.st);cancelAnimationFrame(confetti.raf);
+  const t0=performance.now();clearTimeout(confetti.st);cancelAnimationFrame(confetti.raf);confetti.halt=false;
   let last=t0;
-  const step=now=>{const dt=Math.min(2,(now-last)/16.7);last=now;const age=now-t0,ending=age>dur;
+  const step=now=>{const dt=Math.min(2,(now-last)/16.7);last=now;const age=now-t0,ending=age>dur||confetti.halt;
     if(!ending&&age>1500&&P.length<(low?40:140)&&Math.random()<(low?.3:.9))mk(Math.random()*W,-12,(Math.random()-.5)*1.5,1+Math.random()*1.5);
     x.clearRect(0,0,W,H);
     for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=.18*dt;p.vx*=Math.pow(.985,dt);p.vy=Math.min(p.vy,2.6+Math.sin(p.sw)*.6);p.sw+=.05*dt;
@@ -1604,14 +1632,17 @@ function confetti(dur=90000){
 function party(a,b,mid,mo){
   const p=$('#party');const win=a>b?'Vincono i Bianchi!':b>a?'Vincono gli Scuri!':'Pareggio!';
   $('#party-msg').textContent=`${win}\nBianchi ${a} – ${b} Scuri`;$('#party-msg').style.whiteSpace='pre-line';
-  $('#cheers').innerHTML=CHEERS.map(cheerSvg).join('');
+  $('#cheers').innerHTML=CHEERS.map(c=>`<span class="chp">${cheerSvg(c)}</span>`).join('');
   p.querySelectorAll('.conf').forEach(x=>x.remove());confetti();
-  p.dataset.mid=mid||'';$('#p-stats').parentNode.hidden=!mid;p.querySelectorAll('.mbub').forEach(x=>x.remove());
+  p.dataset.mid=mid||'';$('#p-stats').parentNode.hidden=!mid;{const nx=p.querySelector('.pnext');if(nx)nx.hidden=!mid}p.querySelectorAll('.mbub').forEach(x=>x.remove());
   /* faccia del migliore in campo, se le statistiche sono già disponibili */
-  const pm=$('#p-mvp');clearInterval(party.say);pm.hidden=true;pm.innerHTML='';
+  const pm=$('#p-mvp');clearInterval(party.say);clearInterval(party.say2);pm.hidden=true;pm.innerHTML='';
   if(mid&&mo&&!statsBlock(mo)){try{const st=matchStats(mo),mv=st.mvp;
     if(mv){const pl=byId(mv.i)||{id:mv.i,name:mv.i},say=st.boast(mv.i,mv.f);
-      pm.innerHTML=`<div class="pmface"><span class="crown">👑</span>${avatar(pl,'av2')}<span class="pmbub"></span></div><div class="pmname"><span>Migliore in campo</span><b>${esc(nm(pl))}</b></div>`;pm.hidden=false;
+      const cA=Math.floor(Math.random()*CHEERS.length);let cB=(cA+1+Math.floor(Math.random()*(CHEERS.length-1)))%CHEERS.length;
+      pm.innerHTML=`<div class="pmface"><span class="kh l">${cheerHead(CHEERS[cA],1)}<i class="kiss">💋</i></span><span class="crown">👑</span>${avatar(pl,'av2')}<span class="kh r">${cheerHead(CHEERS[cB],0)}<i class="kiss">💋</i></span><span class="pmbub"></span><span class="khb"></span></div><div class="pmname"><span>Migliore in campo</span><b>${esc(nm(pl))}</b></div>`;pm.hidden=false;
+      {const CH=['Lo sapevo!','Sei il migliore!','Che campione!','Mi fai un autografo?','Smack!','Il mio idolo!','Sei un mito!','Che gol!'];let j=0;const kb=pm.querySelector('.khb');
+       const cs=()=>{kb.textContent=CH[Math.floor(Math.random()*CH.length)];kb.className='khb '+(j++%2?'r':'l');void kb.offsetWidth;kb.classList.add('pop')};setTimeout(cs,2000);party.say2=setInterval(cs,2800)}
       let k=0;const b=pm.querySelector('.pmbub'),next=()=>{b.textContent=say[k++%say.length];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};setTimeout(next,600);party.say=setInterval(next,2800);
       $('#p-stats').textContent='📊 Guarda le statistiche'}
     else $('#p-stats').textContent='📊 Guarda le statistiche'}catch(_){}}
@@ -1619,13 +1650,22 @@ function party(a,b,mid,mo){
   p.hidden=false;clearTimeout(party.t);if(!mid)party.t=setTimeout(()=>p.hidden=true,4500);
 }
 document.addEventListener('click',e=>{const p=$('#party');if(p.hidden||!e.target.closest('#party'))return;
+  {const c=e.target.closest('.chp');if(c){c.querySelectorAll('.bub2').forEach(x=>x.remove());const mm=M.find(x=>x.id===p.dataset.mid),ids=mm?[...(mm.teamA||[]),...(mm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';
+    const b=document.createElement('span');b.className='bub2';b.textContent=pick(chlSay(who));c.appendChild(b);setTimeout(()=>b.remove(),1600);return}}
   if(e.target.closest('#p-stats')){const m=M.find(x=>x.id===p.dataset.mid);if(!m)return;
     if(statsBlock(m)){const w=$('#p-stats').parentNode;w.querySelectorAll('.mbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='mbub';b.textContent=statsBlock(m);w.appendChild(b);setTimeout(()=>b.remove(),3200);return}
-    p.hidden=true;clearInterval(party.say);openStats(m);return}
-  if(e.target.closest('[data-pclose]')||!e.target.closest('.pmid')){p.hidden=true;clearInterval(party.say)}});
+    p.hidden=true;confetti.halt=true;clearInterval(party.say);clearInterval(party.say2);openStats(m);openStats.fromParty=m;return}
+  if(e.target.closest('.pnext')){const m=M.find(x=>x.id===p.dataset.mid);p.hidden=true;confetti.halt=true;clearInterval(party.say);clearInterval(party.say2);goAfterMatch(m);return}
+  if(e.target.closest('[data-pclose]')||(!p.dataset.mid&&!e.target.closest('.pmid'))){p.hidden=true;confetti.halt=true;try{if(location.hash&&location.hash!=='#')location.hash='#'}catch(_){}route('home');clearInterval(party.say)}});
 /* ---------- Baffo ---------- */
-(function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const h=document.querySelector('.bhands');if(h)h.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()/2)+'deg)';setTimeout(tick,20000)})();
+/* i baffi dell'orologio "Ora del Baffo" segnano l'ora di fine partita (inizio + durata) */
+let BAFFO_END=null;
+function setBaffoHands(){let d=BAFFO_END;if(!d){const [h,mi]=String((C&&C.ora)||'21:30').split(/[:.]/).map(Number);d=new Date();d.setHours(h||21,mi||0,0,0);d=new Date(d.getTime()+gameMin()*60000)}
+  const H=d.getHours()%12,Mi=d.getMinutes(),a=document.querySelector('.bh-h'),b=document.querySelector('.bh-m');
+  if(a)a.style.transform='rotate('+(H*30+Mi/2)+'deg)';if(b)b.style.transform='rotate('+(Mi*6)+'deg)'}
+(function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setBaffoHands();setTimeout(tick,20000)})();
 const CHANGELOG=[
+ {v:'2.1',d:'25/12/2026',c:['Cheerleader che baciano il Migliore in campo','Pulsante Avanti dopo la festa','Orologio del Baffo con l\'ora di fine partita','Scritta Calciomani sulle cheerleader','Cheerleader che parlano anche nella festa','Nomi veri nell\'area riservata','Piccole correzioni']},
  {v:'2.0',d:'24/12/2026',c:['Area riservata amministratore','Copie di sicurezza automatiche','Unione profili e nomi alternativi','Correzione partite giocate','Date dei campionati regolabili','Regole regolabili con ripristino','Foto: ritaglio ed eliminazione','Finestre leggibili in modalità scura']},
  {v:'1.9',d:'23/12/2026',c:['Mini campionato dal 4 marzo 2027','Pre e post-campionato','Fissi, occasionali e archivio','Data di nascita al posto dell\'età','Schede giocatore più complete','Promemoria schede senza ruolo','Novità su Baffo e sul campo','Nuovi pesi dei ruoli']},
  {v:'1.8',d:'22/12/2026',c:['Marcatori','Festa e Migliore in campo','Classifica marcatori','Domanda sulla pioggia','Cronometro di Baffo','Statistiche su WhatsApp']},
@@ -2274,7 +2314,7 @@ document.addEventListener('click',async e=>{
   if('fdot' in d){dotTip(t);return}
   if(t.id==='h-copy'){const m=shown();const txt=waText(m);try{await navigator.clipboard.writeText(txt);toast('Copiato: incollalo nel gruppo')}catch(_){const b=$('#copybox');b.hidden=false;b.value=txt;b.select();toast('Seleziona e copia il testo')}return}
   if(t.closest&&t.closest('.chl')){const c=t.closest('.chl'),fx=pick(['jmp','spn','spl','toss']);['jmp','spn','spl','toss'].forEach(x=>c.classList.remove(x));void c.offsetWidth;c.classList.add(fx);
-    c.querySelectorAll('.bub2').forEach(x=>x.remove());{const pm=planned(),ids=pm?[...(pm.teamA||[]),...(pm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';const b=document.createElement('span');b.className='bub2';b.textContent=pick(['Piantala!','Sono qui solo per il Baffo!','Alex, smettila!',who+', smettila!','Giù le mani!','Ehi, non si tocca!','Adesso chiamo il Baffo!','Pensa a giocare, tu!','Guarda che sei sposato!','Hai una moglie a casa!','Lo dico al Baffo!','Lo dico a tua moglie!','Forza Bianchi!','Vai Scuri!']);c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
+    c.querySelectorAll('.bub2').forEach(x=>x.remove());{const pm=planned(),ids=pm?[...(pm.teamA||[]),...(pm.teamB||[])]:[],who=ids.length?nm(byId(pick(ids))):'Alex';const b=document.createElement('span');b.className='bub2';b.textContent=pick(chlSay(who));c.appendChild(b);setTimeout(()=>b.remove(),1500)}return}
   if(t.id==='baffo'){characterTap();return}
   if(t.id==='casetta'){houseTap();return}
   if(t.id==='h-img'){shareImg(shown());return}
@@ -2348,7 +2388,7 @@ document.addEventListener('click',async e=>{
     if(statsBlock(m)){const w=t.parentNode;w.querySelectorAll('.mbub').forEach(x=>x.remove());const b=document.createElement('span');b.className='mbub';b.textContent=statsBlock(m);w.appendChild(b);setTimeout(()=>b.remove(),3200);return}
     openStats(m);return}
   if(d.sh&&t.closest('#stsheet')){shareStat(openStats.m,d.sh);return}
-  if('stclose' in d){closeStats();return}
+  if('stclose' in d){const fp=openStats.fromParty;openStats.fromParty=null;closeStats();if(fp)goAfterMatch(fp);return}
   if(t.classList.contains('sface')){sayFace(t);return}
   if('how' in d){showInfo('<h3 style="margin-top:0">Come si sceglie</h3>'+MVP_RULES());return}
   if('why' in d){const l=t.closest('.mvpbox').querySelector('.whylist');l.hidden=!l.hidden;t.classList.toggle('open',!l.hidden);return}
