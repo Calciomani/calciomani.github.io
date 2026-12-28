@@ -560,7 +560,7 @@ body.lock{overflow:hidden}
 .inuso .mbox{border-color:#1c7a3a;box-shadow:3px 3px 0 #1c7a3a}.mbox.ph.empty{border-style:dashed;box-shadow:none;cursor:pointer}
 .mbox img{width:100%;height:100%;object-fit:cover;display:block}
 .mbtn{color:#111;width:100%;margin-top:8px;padding:6px 4px;font-size:14px;display:block;text-align:center;cursor:pointer}
-.avpanel{color:#111;display:grid;gap:6px;background:#f3f1ea;border:2px solid #111;border-radius:12px;padding:10px}
+.avpanel{color:#111;display:grid;gap:6px;background:#f3f1ea;border:2px solid #111;border-radius:12px;padding:10px}.avstick{position:sticky;top:6px;z-index:5;display:flex;align-items:center;gap:10px;background:#f3f1ea;border:2px solid #111;border-radius:12px;padding:6px 8px;box-shadow:0 4px 10px #0003}.avstick .avprev{width:76px;height:76px;flex:none}.avstick .avprev svg{width:100%;height:100%}.avstick .btn{flex:1}
 .avrow{display:grid;grid-template-columns:1fr auto minmax(92px,auto) auto;align-items:center;gap:6px;font-size:14px}
 .avrow b{text-align:center;font-size:14px;color:#111}.avrow span{color:#111}
 .avpanel .btn:not(.pri),.mbtn{background:#fff!important;color:#111!important;border-color:#111}
@@ -2145,10 +2145,10 @@ function mediaRow(p,ed){const ok=PHRE.test(p.photo||'');const id=esc(p.id);
   <div class="showrow"><span>Nell'app usa:</span><button class="btn${cur==='avatar'?' pri':''}" data-pshow="avatar" data-id="${id}">🎨 Avatar</button><button class="btn${cur==='foto'?' pri':''}" data-pshow="foto" data-id="${id}">📷 Foto</button></div>
   ${AVOPEN[p.id]?avPanel(p.id):''}`}
 function avPanel(id){const a={...avOf(byId(id)||{id}),...(AVTMP[id]||{})};
-  return `<div class="avpanel" data-avpanel="${esc(id)}"><button class="btn pri" data-avrand="${esc(id)}">🎲 Avatar a caso</button>
+  return `<div class="avpanel" data-avpanel="${esc(id)}"><div class="avstick"><div class="avprev">${avatarSvg({...a,shirt:'verde'},'av2')}</div><button class="btn pri" data-avrand="${esc(id)}">🎲 Avatar a caso</button></div>
   ${AVED.map(([k,l])=>{const v=a[k]??avOpts(k)[0];return `<div class="avrow"><span>${l}</span><button class="btn" data-avstep="${k}" data-d="-1" data-id="${esc(id)}">◀</button><b>${esc(avLab(k,v))}</b><button class="btn" data-avstep="${k}" data-d="1" data-id="${esc(id)}">▶</button></div>`}).join('')}
   <div class="small mut">Le modifiche restano solo premendo Salva.</div></div>`}
-function avRefresh(id){const box=document.querySelector(`[data-avfor="${CSS.escape(id)}"]`);if(box)box.innerHTML=avatarSvg(AVTMP[id],'av2');
+function avRefresh(id){const box=document.querySelector(`[data-avfor="${CSS.escape(id)}"]`);if(box)box.innerHTML=avatarSvg({...AVTMP[id],shirt:'verde'},'av2');
   const pn=document.querySelector(`[data-avpanel="${CSS.escape(id)}"]`);if(pn)pn.outerHTML=avPanel(id)}
 function avOf(p){return (p&&p.av)||genAv(p&&p.id||'x')}
 /* per mostrare: chi non ha mai sistemato l'avatar resta una sagoma anonima */
