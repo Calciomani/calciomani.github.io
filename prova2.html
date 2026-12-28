@@ -39,6 +39,8 @@ body.guest #pool,body.guest #swaphint,body.guest #h-actions,body.guest nav.tabs 
 body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 .nof{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;text-align:center;width:80%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rcm summary{cursor:pointer;line-height:1.35}.rcr{border-top:1px solid #e3e3e3;padding:9px 0;display:flex;flex-direction:column;gap:6px}.rcr.ok{opacity:.72}.rcr.new .rct{color:#a35a00;font-weight:700}.rct{font-weight:600}.btn.bsm{padding:5px 11px;font-size:13px;min-height:0}.rokk{color:#1b7a3a;font-weight:700;align-self:center}.rtodo{color:#b3261e}.rced{background:#f6f6f6;border-radius:10px;padding:8px}
+.lfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.lfoot:has(#l-reset[hidden]){justify-content:flex-end}.lfoot .btn{flex:0 0 auto;white-space:nowrap;min-height:38px!important;padding:0 14px!important;font-size:15px}.lfoot .btn.recob{color:#1f5a2c!important;background:#fff!important;border-color:#1f5a2c!important;-webkit-tap-highlight-color:transparent}.recob.warn{border-color:#e7a54a;background:#fff5e6;color:#7a4300}.recol{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:6px 12px;margin:4px 0 6px;color:#111}.recol>div{display:flex;gap:6px;align-items:baseline;padding:5px 0;border-bottom:1px solid #f0f0f0;font-size:14px}.recol>div.nw span.small{color:#a35a00;margin-left:auto}.recol>div.nw .rt{color:#a35a00}.recol .rcall{cursor:pointer}.recol .rcall span{margin-left:auto;color:#1f5a2c}.recoall{max-height:80vh;overflow:auto}.recoall .recol{border:0;padding:0}.recoall .rt{color:#666}.recol .ar{color:#999}.recol>div.nw b{color:#a35a00}.recol p{margin:6px 0 2px}
 </style>
 </head>
 <body><div id="provabar">🧪 <b>PAGINA DI PROVA</b> · dati inventati, niente viene salvato · <a href="javascript:location.reload()">ricomincia</a> · inizio stagione (3ª partita, precampionato), partita in corso: statistiche non ancora disponibili</div>
@@ -312,7 +314,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   @keyframes drop{40%{top:40%}55%{top:20%}70%{top:40%}80%{top:32%}90%,100%{top:40%}}
   .leaf{position:absolute;width:7px;height:5px;border-radius:50% 0;background:#3f9a4a;pointer-events:none;animation:fall 1.4s ease-in forwards}
   @keyframes fall{to{transform:translate(var(--dx),60px) rotate(300deg);opacity:0}}
-  .bub2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#111;font:700 13px "Barlow Condensed",sans-serif;padding:2px 7px;border-radius:8px;white-space:nowrap;animation:pop 1.4s ease forwards;pointer-events:none;z-index:9}
+  .bub2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#111;font:700 13px "Barlow Condensed",sans-serif;padding:2px 7px;border-radius:8px;white-space:nowrap;animation:popl 3.6s ease forwards;pointer-events:none;z-index:9}@keyframes popl{0%{scale:.3;opacity:0}6%{scale:1.1;opacity:1}10%{scale:1}88%{opacity:1}100%{opacity:0}}
   .strip button:has(.bub2){z-index:8}
   .ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);opacity:.92}
   .forms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;align-items:center}
@@ -327,7 +329,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
     <div class="top"><div><span class="phase" id="l-phase" hidden></span><h2>Chi c'è al campo?</h2><span class="small mut" id="l-sub"></span></div><div style="text-align:end"><span class="cnt" id="l-cnt">0/14</span><div class="small mut">presenti</div></div></div>
     <div id="l-rule"></div>
     <div class="pchips" id="l-chips"></div>
-    <button class="btn" id="l-reset" hidden style="margin-top:10px;min-height:38px;background:#fff;color:#d5392c;border-color:#d5392c">Annulla lista</button>
+    <div class="lfoot"><button class="btn" id="l-reset" hidden style="min-height:38px;background:#fff;color:#d5392c;border-color:#d5392c">Annulla lista</button><span id="l-recob"></span></div>
+    <div id="l-reco"></div>
   </div>
   <p class="hint" id="swaphint" hidden>Trascina i nomi dalla lista sul campo. Puoi spostarli tra i posti o rimetterli nella lista.</p>
   <div class="forms" id="forms"></div>
@@ -766,7 +769,8 @@ const byId=id=>P.find(p=>p.id===id);
 const nm=p=>p?(p.nick||p.name||'?'):'?';
 const initials=p=>{const s=nm(p).trim();const w=s.split(/\s+/);return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase()};
 const usePh=p=>!!p&&p.show!=='avatar'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo||'');
-const avatar=(p,cls='av')=>usePh(p)?`<img class="${cls}" src="${p.photo}" alt="">`:avatarSvg(avOf(p||{}),cls+' avs');
+/* chi non ha mai sistemato avatar o foto ha la sagoma anonima */
+const avatar=(p,cls='av')=>usePh(p)?`<img class="${cls}" src="${p.photo}" alt="">`:avatarSvg(avDisp(p),cls+' avs');
 const toast=t=>{$('#toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').textContent='',2600)};
 
 /* ---------- punteggi ---------- */
@@ -860,7 +864,7 @@ function slotPos(form,side){
   return out;
 }
 const slots=(m,side)=>{const a=(m&&(side==='A'?m.slotA:m.slotB))||[];const r=Array(7).fill(null);for(let i=0;i<7;i++)r[i]=a[i]||null;return r};
-const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr+` data-pid="${esc(id)}"`:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!usePh(p)?avatarSvg({...avOf(p),shirt:side==='A'?'bianca':'nera',vest:'maglietta',hand:'niente'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
+const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr+` data-pid="${esc(id)}"`:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!usePh(p)?avatarSvg({...avDisp(p),shirt:side==='A'?'bianca':'nera',vest:'maglietta',hand:'niente'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
 const shown=()=>planned();
 const planned=()=>M.filter(m=>m.status==='planned').sort(byDate)[0]||null;
 const SKY=c=>c===0?'Sole':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
@@ -962,7 +966,7 @@ function renderTable(){
   const ended=off&&ymd(new Date())>seasonTo(s.CUR);
   const occ=new Set(ids.filter(i=>tab[i].pg<min));
   const q=ended?ids.filter(i=>!occ.has(i)).sort(sorter):ids.slice().sort(sorter),o=[];
-  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th class="vnp">V</th><th class="vnp">N</th><th class="vnp">P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${(p&&!usePh(p)?avatarSvg(avOf(p),'av av2'):avatar(p))}<div><b>${esc(nm(p))}</b>${occ.has(i)&&!ended&&off?' <span class="tag occ">occasionale</span>':''}<span class="small mut">${role(i)?esc(role(i))+' · ':''}Indice bilanciamento (Elo) ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td class="vnp v">${r.v}</td><td class="vnp">${r.n}</td><td class="vnp p">${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
+  const tbl=list=>`<table class="tbl"><thead><tr><th>#</th><th>Giocatore</th><th>PG</th><th class="vnp">V</th><th class="vnp">N</th><th class="vnp">P</th><th>Punti</th></tr></thead><tbody>${list.map((i,k)=>{const r=tab[i],p=byId(i);return `<tr class="${k===0&&list===q?'top1':''}"><td>${k+1}</td><td><div class="who">${(p&&!usePh(p)?avatarSvg(avDisp(p),'av av2'):avatar(p))}<div><b>${esc(nm(p))}</b>${occ.has(i)&&!ended&&off?' <span class="tag occ">occasionale</span>':''}<span class="small mut">${role(i)?esc(role(i))+' · ':''}Indice bilanciamento (Elo) ${Math.round(rating(i))}</span></div></div></td><td>${r.pg}</td><td class="vnp v">${r.v}</td><td class="vnp">${r.n}</td><td class="vnp p">${r.s}</td><td class="pts">${r.pt}</td></tr>`}).join('')}</tbody></table>`;
   $('#c-table').innerHTML=q.length?tbl(q):'<p class="mut">Ancora nessuna partita: il pallone è fermo a centrocampo ⚽</p>';
   /* classifica marcatori: solo le partite del campionato (pre e post-campionato non contano) */
   {const inCur=m=>seasonKey(m.date)===s.CUR;const ms=M.filter(m=>m.status==='played'&&inCur(m)&&isChamp(m.date));
@@ -1151,7 +1155,7 @@ setInterval(()=>{const m=planned();if(admin&&m&&!$('#res').hidden){const was=$('
 function renderPrep(){
   $('#res').hidden=true;
   const m=planned();
-  $('#prep').hidden=!admin||!!(m&&(m.teamA||[]).length&&(m.teamB||[]).length);
+  $('#prep').hidden=!admin||!!(m&&(m.presenti||[]).length);
   if(!admin)return;
   document.querySelectorAll('.chl:empty').forEach((b,i)=>b.innerHTML=cheerSvg(CHEERS[i%CHEERS.length]));
   if(m&&m.teamA&&m.teamA.length){
@@ -1426,18 +1430,23 @@ function parseList(text){
   const g=t.search(/\*?Giocatori\*?/i);
   if(g>=0){t=t.slice(g).replace(/^[^\n]*\n/,'');const e=t.search(/\*?(Forse|Assenti)\*?/i);if(e>=0)t=t.slice(0,e);t=t.split(/\n/).filter(l=>/^\s*\d+\s*[.)]/.test(l)).join('\n')}
   const lines=t.split(/\n/).filter(l=>!/https?:|www\./i.test(l)).flatMap(cleanEntries).filter(l=>l&&l.length<48);
-  const found=new Set(),unk=[];
+  const found=new Set(),unk=[],log=[];
   const bare=s=>norm(s).replace(/["“”()]/g,'').replace(/ (amic[oaie]|ospite|cugin[oa]|fratello|sorella|collega)( (di|del|della|dello))? /g,' ').replace(/\s+/g,' ').trim();
-  for(const l of lines){
-    const n=bare(l);if(!n)continue;const guest=/[("]/.test(l),first=n.split(' ')[0];
-    const al=(x,v)=>(x.aliases||[]).some(a=>bare(a)===v);
-    let p=P.find(x=>bare(x.name)===n||(x.nick&&bare(x.nick)===n))||P.find(x=>al(x,n));
-    if(!p&&!guest)p=P.find(x=>bare(x.name)===first||bare(x.name).split(' ')[0]===first&&!/[("]/.test(x.name)||(x.nick&&bare(x.nick)===first))||(!guest&&P.find(x=>al(x,first)));
-    if(!p&&!guest)p=P.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first);
-    if(!p&&guest){const host=n.split(' ').slice(-1)[0];p=P.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first&&bare(x.name).endsWith(host))}
-    if(p)found.add(p.id);else if(!unk.includes(l))unk.push(l);
-  }
-  return{found,unk,forse:sect(text,'Forse'),assenti:sect(text,'Assenti')};
+  /* 1° giro: nomi esatti (nome, soprannome, nomi riconosciuti); 2° giro: somiglianze, senza riusare chi è già in lista */
+  const al=(x,v)=>(x.aliases||[]).some(a=>bare(a)===v);
+  const rows=lines.map(l=>{const n=bare(l);if(!n)return null;let p=P.find(x=>bare(x.name)===n||(x.nick&&bare(x.nick)===n)),how=p?(bare(p.name)===n?'nome':'sopr'):'';
+    if(!p){p=P.find(x=>al(x,n));if(p)how='alias'}if(p)found.add(p.id);return{l,n,p,how}}).filter(Boolean);
+  const ini=v=>{const w=bare(v).split(' ');return w[1]&&/^\p{L}\.?$/u.test(w[1])?w[1][0]:''};
+  for(const r of rows){if(r.p)continue;const {l,n}=r,guest=/[("]/.test(l),first=n.split(' ')[0],ie=ini(l);
+    const Q=P.filter(x=>!found.has(x.id)),okI=x=>ie?(ini(x.name)===ie||(!!x.nick&&ini(x.nick)===ie)):!ini(x.name);let p=null,how='';
+    /* iniziali diverse = persone diverse (es. "Matteo K." non è "Matteo L") */
+    /* l'iniziale deve combaciare: "Matteo" non va su "Matteo L", "Kevin M" non va su "Kevin"; se i candidati sono più d'uno l'app non tira a indovinare */
+    if(!guest){const c=Q.filter(x=>okI(x)&&(bare(x.name)===first||bare(x.name).split(' ')[0]===first&&!/[("]/.test(x.name)||(x.nick&&bare(x.nick)===first)));p=c.length===1?c[0]:(c.length?null:Q.find(x=>al(x,first)));if(p)how='iniz'}
+    if(!p&&!guest){p=Q.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first);if(p)how='iniz'}
+    if(!p&&guest){const host=n.split(' ').slice(-1)[0];p=Q.find(x=>/[("]/.test(x.name)&&bare(x.name).split(' ')[0]===first&&bare(x.name).endsWith(host));if(p)how='amico'}
+    r.p=p;r.how=how;if(p)found.add(p.id)}
+  for(const r of rows){if(!r.p&&!unk.includes(r.l))unk.push(r.l);if(!r.p&&log.some(y=>y.t===r.l))continue;log.push({t:r.l,id:r.p?r.p.id:null,how:r.p?r.how:'nuovo'})}
+  return{found,unk,log,forse:sect(text,'Forse'),assenti:sect(text,'Assenti')};
 }
 const WD=['domenica','lunedi','martedi','mercoledi','giovedi','venerdi','sabato'];
 function listDate(text){
@@ -1496,13 +1505,25 @@ function renderLista(){
   $('#l-sub').textContent=m?(n-[...ids].filter(i=>on.has(i)).length)+' da schierare':'La lista arriva dal gruppo WhatsApp';
   $('#l-cnt').textContent=n+'/'+LIST_N;
   const [cl,tx]=m?ruleFor(m.date,n):['',''];
-  $('#l-rule').innerHTML=tx?`<div class="rule ${cl}">${esc(tx)}</div>`:'';
+  $('#l-rule').innerHTML=''; /* frase "mancano N eroi" tolta: quando si incolla la lista è già definitiva */
+  {const rc=admin&&m&&Array.isArray(m.reco)?m.reco:[],el=$('#l-reco');
+   if(!rc.length){el.innerHTML='';$('#l-recob').innerHTML=''}else{const nwl=rc.filter(x=>x.how==='nuovo'),nr=rc.length-nwl.length,open=recoOpen===m.id;
+    $('#l-recob').innerHTML=`<button type="button" class="btn recob" data-recot="${esc(m.id)}">Giocatori riconosciuti ${open?'▲':'▼'}</button>`;
+    el.innerHTML=open?`<div class="recol"><div class="rcall" data-recoall="${esc(m.id)}"><b>${nr} ${nr===1?'giocatore riconosciuto':'giocatori riconosciuti'} dall'app</b><span class="small">vedi tutti ›</span></div>${nwl.map(x=>`<div class="nw"><b>${esc(nm(byId(x.id))||x.t)}</b><span class="small">giocatore nuovo</span></div>`).join('')}</div>`:''}}
   const free=ids.filter(i=>!on.has(i));
   $('#l-chips').innerHTML=free.map(i=>{const p=byId(i);return `<span class="pchip${p&&p.guest&&!isFixed(p)?' new':''}"${admin?` data-drag="pool:${esc(i)}"`:''}>${avatar(p)}${esc(nm(p))}</span>`}).join('')||(m&&n?'<span class="small mut">Tutti schierati in campo.</span>':'');
   const f=(m&&m.forse)||[],a=(m&&m.assenti)||[];
   $('#l-reset').hidden=!(admin&&m);
+  {const lr=$('#l-reset'),k=m?m.id:'';if(lr.dataset.mid!==k){lr.dataset.mid=k;lr.dataset.sure='';lr.textContent='Annulla lista'}}
 }
 function renderUnk(){}
+/* Baffo parla da solo ogni 2-3 secondi, anche senza toccarlo */
+(function baffoTalk(){setTimeout(()=>{try{const b=[...document.querySelectorAll('.bwbtn[data-bwsay]')].find(x=>x.offsetParent&&!x.querySelector('.bub2'));const ap=document.getElementById('admpg');if(b&&!document.hidden&&!(ap&&!ap.hidden))b.click()}catch(_){}baffoTalk()},3000+Math.random()*1000)})();
+let recoOpen=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-recoall]');if(!b)return;const m=M.find(x=>x.id===b.dataset.recoall);if(!m||!m.reco)return;
+  const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox recoall"><h3 style="margin:0 0 6px">Come l'app ha letto la lista</h3><div class="recol">${m.reco.map(x=>`<div class="${x.how==='nuovo'?'nw':''}"><span class="rt">${esc(x.t)}</span><span class="ar">→</span><b>${x.how==='nuovo'?'🆕 giocatore nuovo':esc(nm(byId(x.id))||'?')}</b></div>`).join('')}</div><p class="small mut" style="margin:8px 0 0;text-align:center">Tocca per chiudere</p></div>`;
+  document.body.appendChild(d);d.addEventListener('click',()=>d.remove())});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-recot]');if(!b)return;recoOpen=recoOpen===b.dataset.recot?null:b.dataset.recot;renderLista()});
 async function saveSlots(m,A,B,extra){
   const o={...m,slotA:A,slotB:B,teamA:A.filter(Boolean),teamB:B.filter(Boolean),updated:Date.now(),...(extra||{})};
   const i=M.findIndex(x=>x.id===m.id);if(i>=0)M[i]=o;render();
@@ -1692,6 +1713,7 @@ function setBaffoHands(){let d=BAFFO_END;if(!d){const [h,mi]=String((C&&C.ora)||
   if(a)a.style.transform='rotate('+(H*30+Mi/2)+'deg)';if(b)b.style.transform='rotate('+(Mi*6)+'deg)'}
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setBaffoHands();setTimeout(tick,20000)})();
 const CHANGELOG=[
+ {v:'2.2',d:'28/12/2026',c:['Pulsante Giocatori riconosciuti sotto la lista','Area riservata: riconoscimento nomi partita per partita','Nomi più precisi: iniziali diverse = persone diverse','Riquadro lista nascosto dopo l\'incolla','Baffo parla da solo, frasi più lunghe','Sagoma anonima per chi non crea l\'avatar','Maglia sempre del colore della squadra','Tolta la frase sugli eroi mancanti','Nuova icona dell\'app']},
  {v:'2.1',d:'25/12/2026',c:['Cheerleader che baciano il Migliore in campo','Pulsante Avanti dopo la festa','Orologio del Baffo con l\'ora di fine partita','Scritta Calciomani sulle cheerleader','Cheerleader che parlano anche nella festa','Nomi veri nell\'area riservata','Piccole correzioni']},
  {v:'2.0',d:'24/12/2026',c:['Area riservata amministratore','Copie di sicurezza automatiche','Unione profili e nomi alternativi','Correzione partite giocate','Date dei campionati regolabili','Regole regolabili con ripristino','Foto: ritaglio ed eliminazione','Finestre leggibili in modalità scura']},
  {v:'1.9',d:'23/12/2026',c:['Mini campionato dal 4 marzo 2027','Pre e post-campionato','Fissi, occasionali e archivio','Data di nascita al posto dell\'età','Schede giocatore più complete','Promemoria schede senza ruolo','Novità su Baffo e sul campo','Nuovi pesi dei ruoli']},
@@ -1754,7 +1776,7 @@ function formSvg(m,photos){
   const X=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const okPh=p=>photos&&usePh(p);
   let n=0;const tok=(id,side,x,y)=>{if(!id)return'';const p=byId(id),cx=x*4,cy=44+y*2.68,w=side==='A';const k='c'+(n++);
-    const face=(!okPh(p)&&p)?avatarSvg({...avOf(p),shirt:w?'bianca':'nera',vest:'maglietta',hand:'niente'},'',w?'#ffffff':'#2a2a2a').replace(/^<svg class="[^"]*"/,`<svg x="${cx-13}" y="${cy-13}" width="26" height="26"`):okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
+    const face=(!okPh(p)&&p)?avatarSvg({...avDisp(p),shirt:w?'bianca':'nera',vest:'maglietta',hand:'niente'},'',w?'#ffffff':'#2a2a2a').replace(/^<svg class="[^"]*"/,`<svg x="${cx-13}" y="${cy-13}" width="26" height="26"`):okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
     return `<circle cx="${cx}" cy="${cy}" r="14" fill="${w?'#fff':'#111'}" stroke="${w?'#cfd3d6':'#555'}" stroke-width="2"/>${face}<text x="${cx}" y="${cy+25}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${w?'#fff':'#111'}" stroke="${w?'#000':'#fff'}" stroke-width="2.2" paint-order="stroke">${X(nm(p))}</text>`};
   const field=fieldSvg(T,S).replace(/^<svg[^>]*>/,'<svg x="0" y="250" width="1080" height="864" viewBox="0 0 400 320" preserveAspectRatio="none" font-family="Arial,Helvetica,sans-serif">').replace(/<\/svg>$/,
     A.map((id,i)=>tok(id,'A',pa[i][0],pa[i][1])).join('')+B.map((id,i)=>tok(id,'B',pb[i][0],pb[i][1])).join('')
@@ -1809,7 +1831,7 @@ function statCard(m,key){
   const wrap=(t,n)=>{const w=plain(t).split(' '),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>n){if(l)out.push(l);l=x}else l=(l+' '+x).trim()});if(l)out.push(l);return out};
   const face=(id,x,y,r)=>{const p=byId(id)||{id,name:id};const ring=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="#fff" stroke="#111" stroke-width="6"/>`;
     if(usePh(p))return ring+`<clipPath id="fc${x}${y}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="${p.photo}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#fc${x}${y})"/>`;
-    return ring+avatarSvg(avOf(p),'').replace(/^<svg class="[^"]*"/,`<svg x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"`)};
+    return ring+avatarSvg(avDisp(p),'').replace(/^<svg class="[^"]*"/,`<svg x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"`)};
   const N=id=>nm(byId(id)||{name:id});
   const d=fmtD(m.date).replace(/^./,c=>c.toUpperCase());
   const res=s.res==='X'?'PAREGGIO':s.res==='A'?'VINCONO I BIANCHI':'VINCONO GLI SCURI';
@@ -2133,14 +2155,14 @@ const AVO={
   shirt:{verde:'#1c7a3a',nera:'#1b1b1b',bianca:'#f4f4f4',blu:'#1e88e5',rossa:'#d5392c',gialla:'#e6ff3a',arancio:'#ef7d22',viola:'#7b4bb7',azzurra:'#6ec6f0',granata:'#7a1f2b',grigia:'#8a8f96',rosa:'#ef8fb4',marrone:'#7a4a26',jeans:'#4a6fa5'},
   extra:['nessuno','cravatta','sciarpa','collana','stetoscopio','fischietto','matita','cuffie','grembiule']
 };
-const AVED=[['skin','Pelle'],['fw','Viso'],['hair','Capelli'],['hc','Colore capelli'],['beard','Barba e baffi'],['brows','Sopracciglia'],['eyes','Occhi'],['nose','Naso'],['mouth','Bocca'],['face','Segni'],['glasses','Occhiali'],['hat','Cappello'],['hatc','Colore cappello'],['smoke','In bocca'],['hand','In mano'],['vest','Vestito'],['shirt','Colore vestito'],['extra','Dettaglio']];
+const AVED=[['skin','Pelle'],['fw','Viso'],['hair','Capelli'],['hc','Colore capelli'],['beard','Barba e baffi'],['brows','Sopracciglia'],['eyes','Occhi'],['nose','Naso'],['mouth','Bocca'],['face','Segni'],['glasses','Occhiali'],['hat','Cappello'],['hatc','Colore cappello'],['smoke','In bocca'],['hand','In mano'],['vest','Vestito'],['extra','Dettaglio']];
 const FWN={12.3:'stretto',13:'normale',13.7:'largo'};
 const avOpts=k=>Array.isArray(AVO[k])?AVO[k]:Object.keys(AVO[k]);
 const avLab=(k,v)=>k==='fw'?(FWN[v]||'normale'):String(v);
 const AVTMP={},AVOPEN={},SHOWTMP={};
 const PHRE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 function mediaRow(p,ed){const ok=PHRE.test(p.photo||'');const id=esc(p.id);
-  const av=`<div class="mbox" data-avfor="${id}">${avatarSvg(AVTMP[p.id]||avOf(p),'av2')}</div>`;
+  const av=`<div class="mbox" data-avfor="${id}">${avatarSvg(AVTMP[p.id]||avDisp(p),'av2')}</div>`;
   const ph=ok?`<img src="${p.photo}" alt="Foto di ${esc(p.name||'')}">`:'<span>📷<br>Tocca per caricare la foto</span>';
   const cur=SHOWTMP[p.id]||(ok&&p.show!=='avatar'?'foto':'avatar');
   if(!ed)return ok?`<div class="mrow"><div class="${cur==='avatar'?'inuso':''}">${av}</div><div class="${cur==='foto'?'inuso':''}"><div class="mbox ph">${ph}</div></div></div>`:`<div class="mrow"><div>${av}</div><div></div></div>`;
@@ -2156,6 +2178,8 @@ function avPanel(id){const a={...avOf(byId(id)||{id}),...(AVTMP[id]||{})};
 function avRefresh(id){const box=document.querySelector(`[data-avfor="${CSS.escape(id)}"]`);if(box)box.innerHTML=avatarSvg(AVTMP[id],'av2');
   const pn=document.querySelector(`[data-avpanel="${CSS.escape(id)}"]`);if(pn)pn.outerHTML=avPanel(id)}
 function avOf(p){return (p&&p.av)||genAv(p&&p.id||'x')}
+/* per mostrare: chi non ha mai sistemato l'avatar resta una sagoma anonima */
+function avDisp(p){return p&&p.av?{...p.av,shirt:'verde'}:{anon:1}}
 function genAv(seed){let h=2166136261;for(const ch of String(seed)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
   const r=n=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h%n};
   for(let i=0;i<12;i++)r(2);const pick=a=>a[r(a.length)];const K=o=>Object.keys(o);
@@ -2178,6 +2202,7 @@ function genAv(seed){let h=2166136261;for(const ch of String(seed)){h^=ch.charCo
     extra:r(100)<85?'nessuno':pick(['cravatta','sciarpa','collana','fischietto','cuffie']),
     shirt:pick(K(AVO.shirt)),fw:pick([12.3,13,13,13.7])}}
 function avatarSvg(a,cls,bg){
+  if(a&&a.anon){const sc=AVO.shirt[a.shirt]||AVO.shirt.verde;return `<svg class="${cls||'av2'}" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="${bg||'#dfe3e7'}"/><path d="M8 58 Q10 39 30 38 Q50 39 52 58Z" fill="${sc}" stroke="#111" stroke-width="1"/><rect x="26" y="33" width="8" height="7" fill="#f2c2a6"/><circle cx="30" cy="24" r="11" fill="#f2c2a6" stroke="#111" stroke-width="1"/></svg>`}
   a=a||{};const sk=AVO.skin[a.skin]||AVO.skin.media,hc=AVO.hc[a.hc]||AVO.hc.castani,sh=AVO.shirt[a.shirt]||AVO.shirt.verde,hk=AVO.hatc[a.hatc]||'#d5392c';
   const hair=a.hair||'corti',beard=a.beard||'nessuna',hat=a.hat||'nessuno',ex=a.extra||'nessuno',gl=a.glasses||'no',vest=a.vest||'maglietta',sm=a.smoke||'nessuno',hd=a.hand||'niente';
   const F=(d,o)=>`<path d="${d}" fill="${hc}"${o?` opacity="${o}"`:' stroke="#111" stroke-width=".8" stroke-linejoin="round"'}/>`;
@@ -2322,7 +2347,7 @@ const cupSvg=(c,s)=>`<svg viewBox="0 0 40 48" width="${s}" height="${s*1.2}" ari
 function renderHof(){
   const el=$('#hof');if(!el)return;const st=seasonTables(),today=ymd(new Date());
   const keys=Object.keys(st).map(Number).sort((a,b)=>b-a);
-  const ph=(i)=>{const p=byId(i)||{};return usePh(p)?avatar(p):avatarSvg(avOf(p),'av2')};
+  const ph=(i)=>{const p=byId(i)||{};return usePh(p)?avatar(p):avatarSvg(avDisp(p),'av2')};
   const podium=t=>{const [a,b,c]=t.rank;const col=(i,pos,cl,h)=>i?`<div class="pod ${cl}"><div class="pcup">${cupSvg(['#f4c430','#c9ced6','#cd7f32'][pos-1],pos===1?34:26)}</div>${ph(i)}<b>${esc(nm(byId(i)))}</b><span class="small">${t.T[i].pt} pt</span><div class="step" style="height:${h}px">${pos}</div></div>`:'';
     return `<div class="podium">${col(b,2,'s',34)}${col(a,1,'g',50)}${col(c,3,'b',24)}</div>`};
   let html='';
@@ -2345,7 +2370,7 @@ document.addEventListener('click',async e=>{
   if(t.id==='baffo'){characterTap();return}
   if(t.id==='casetta'){houseTap();return}
   if(t.id==='h-img'){shareImg(shown());return}
-  if(t.id==='l-reset'){const m=planned();if(!m)return;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sicuro? Si cancellano lista e formazione';return}if(await del('matches/'+m.id))toast('Lista annullata');return}
+  if(t.id==='l-reset'){const m=planned();if(!m)return;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Sì, annulla';return}if(await del('matches/'+m.id))toast('Lista annullata');return}
   if(d.form){const m=planned();if(!m)return;const A=slots(m,'A').filter(Boolean),B=slots(m,'B').filter(Boolean);const nA=Array(7).fill(null),nB=Array(7).fill(null);A.forEach((x,k)=>nA[k]=x);B.forEach((x,k)=>nB[k]=x);await saveSlots(m,nA,nB,{form:d.form});return}
   if(t.id==='p-clear'){const m=planned();if(!m)return;if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Confermi?';return}await saveSlots(m,Array(7).fill(null),Array(7).fill(null));return}
   if(t.id==='p-make'){
@@ -2360,17 +2385,18 @@ document.addEventListener('click',async e=>{
     if(!r.found.size&&!r.unk.length){toast('Incolla prima la lista');return}
     const date=listDate($('#p-list').value);
     const ids=[...r.found];
-    for(const u of r.unk){const id=uid('p');const ok=await put('players/'+id,{id,name:u,nick:'',level:1000,guest:true,pres0:0},true);if(ok)ids.push(id)}
+    const nid={};for(const u of r.unk){const id=uid('p');const ok=await put('players/'+id,{id,name:u,nick:'',level:1000,guest:true,pres0:0},true);if(ok){ids.push(id);nid[u]=id}}
+    const reco=r.log.map(x=>({t:x.t,id:x.id||nid[x.t],how:x.how})).filter(x=>x.id);
     const old=M.find(m=>m.status==='planned'&&m.date===date)||planned();
     const id=old?old.id:'m'+date.replace(/-/g,'')+Math.random().toString(36).slice(2,5);
     const keepA=slots(old,'A').map(x=>x&&ids.includes(x)?x:null),keepB=slots(old,'B').map(x=>x&&ids.includes(x)?x:null);
-    const o={...(old||{}),id,date,campo:listCampo($('#p-list').value),ora:listOra($('#p-list').value),status:'planned',form:(old&&old.form)||DEF_FORM,presenti:ids,extra:[],forse:r.forse,assenti:r.assenti,slotA:keepA,slotB:keepB,teamA:keepA.filter(Boolean),teamB:keepB.filter(Boolean),updated:Date.now()};
+    const o={...(old||{}),id,date,campo:listCampo($('#p-list').value),ora:listOra($('#p-list').value),status:'planned',form:(old&&old.form)||DEF_FORM,presenti:ids,extra:[],forse:r.forse,assenti:r.assenti,slotA:keepA,slotB:keepB,teamA:keepA.filter(Boolean),teamB:keepB.filter(Boolean),reco,recoAt:Date.now(),updated:Date.now()};
     if(await put('matches/'+id,o)){$('#p-list').value='';$('#p-count').textContent='';toast(`Presenze salvate: ${ids.length}`+(r.unk.length?` (${r.unk.length} nuovi)`:''));location.hash='';window.scrollTo(0,0)}return;
   }
   if(d.inj){injSet.has(d.inj)?injSet.delete(d.inj):injSet.add(d.inj);renderPrep();return}
   if(d.sc){const el=d.sc==='a'?$('#fa'):$('#fb');let v=(d.sc==='a'?scA:scB)+(+d.dv);if(v<0)v=0;if(v>99)v=99;if(d.sc==='a')scA=v;else scB=v;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');setTimeout(()=>el.textContent=v,200);paintGoals();return}
   if(d.ctab){document.querySelectorAll('.ctabs [data-ctab]').forEach(b=>b.classList.toggle('on',b===t));['pre','cls','camp'].forEach(k=>$('#ct-'+k).hidden=k!==d.ctab);return}
-  if(d.bwsay){const pool=BAFFO_SAY[d.bwsay]||BAFFO_SAY.live;t.querySelectorAll('.bub2').forEach(x=>x.remove());const b=document.createElement('span');b.className='bub2';b.textContent=pick(pool);t.appendChild(b);t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop');setTimeout(()=>b.remove(),2200);return}
+  if(d.bwsay){const pool=BAFFO_SAY[d.bwsay]||BAFFO_SAY.live;t.querySelectorAll('.bub2').forEach(x=>x.remove());const b=document.createElement('span');b.className='bub2';b.textContent=pick(pool);t.appendChild(b);t.classList.remove('hop');void t.offsetWidth;t.classList.add('hop');setTimeout(()=>b.remove(),3800);return}
   if(d.rforce){RES_FORCE[d.rforce]=1;paintClock(planned());return}
   if(t.id==='r-gopen'){openGoals();return}
   if(t.id==='r-stats'){const m=planned();if(!m)return;
@@ -2421,7 +2447,7 @@ document.addEventListener('click',async e=>{
   if('why' in d){const l=t.closest('.mvpbox').querySelector('.whylist');l.hidden=!l.hidden;t.classList.toggle('open',!l.hidden);return}
   if(d.psort){PSORT=d.psort;renderPlayers();return}
   if(d.pshow){const p=byId(d.id);if(d.pshow==='foto'&&!PHRE.test(p&&p.photo||'')){toast('Prima carica una foto');return}SHOWTMP[d.id]=d.pshow;t.closest('.showrow').querySelectorAll('[data-pshow]').forEach(b=>b.classList.toggle('pri',b.dataset.pshow===d.pshow));return}
-  if(d.avopen){const id=d.avopen;AVOPEN[id]=!AVOPEN[id];const pc=t.closest('.pc');const old=pc.querySelector('.avpanel');if(old)old.remove();if(AVOPEN[id])pc.querySelector('.showrow').insertAdjacentHTML('afterend',avPanel(id));t.textContent='✏️ '+(AVOPEN[id]?'Chiudi avatar':'Modifica avatar');return}
+  if(d.avopen){const id=d.avopen;AVOPEN[id]=!AVOPEN[id];if(AVOPEN[id]&&!AVTMP[id]&&!(byId(id)||{}).av){AVTMP[id]=avOf(byId(id)||{id});const bx=document.querySelector(`[data-avfor="${CSS.escape(id)}"]`);if(bx)bx.innerHTML=avatarSvg(AVTMP[id],'av2')}const pc=t.closest('.pc');const old=pc.querySelector('.avpanel');if(old)old.remove();if(AVOPEN[id])pc.querySelector('.showrow').insertAdjacentHTML('afterend',avPanel(id));t.textContent='✏️ '+(AVOPEN[id]?'Chiudi avatar':'Modifica avatar');return}
   if(d.avrand){const id=d.avrand;AVTMP[id]=genAv(Math.random().toString(36)+Date.now());avRefresh(id);return}
   if(d.avstep){const id=d.id,k=d.avstep,o=avOpts(k);const cur={...avOf(byId(id)||{id}),...(AVTMP[id]||{})};let ix=o.findIndex(v=>String(v)===String(cur[k]));ix=((ix<0?0:ix)+(+d.d)+o.length)%o.length;cur[k]=o[ix];AVTMP[id]=cur;avRefresh(id);return}
   if(d.psave){
@@ -2534,7 +2560,9 @@ $('#p-list').addEventListener('input',()=>{const v=$('#p-list').value;if(!v.trim
 /* ================= sezione amministratore (ingranaggio in Info, 5 tocchi + PIN amministratore) ================= */
 /* nell'area riservata si usa sempre il nome vero, non il soprannome */
 const nmA=p=>(p&&p.name)||nm(p);
-let APIN=null,AD=null,gearN=0,gearT=0,admSel=null,admMatch=null,admDates=false,admOpenG=-1;
+let APIN=null,AD=null,gearN=0,gearT=0,admSel=null,admMatch=null,admDates=false,admOpenG=-1,admReco=null,admRecoM=null,admRecoEd=null;
+const RHOW={nome:'stesso nome',sopr:'soprannome',alias:'nome riconosciuto',iniz:'stesso nome di battesimo',amico:'stesso amico tra parentesi',nuovo:'nuovo profilo creato',mano:'corretto a mano'};
+const rbare=x=>norm(x).replace(/["“”()]/g,'').replace(/\s+/g,' ').trim();
 /* gruppi di regole dell'area riservata: top=valore in config, altrimenti in config.rules */
 const ADM_GROUPS=[
  {t:'Partita e campo',f:[
@@ -2565,7 +2593,7 @@ const ADM_GROUPS=[
   {k:'statsMin',top:1,t:'number',l:'Statistiche dalla partita n°',h:'Prima di questa partita giocata con l\'app, statistiche e Migliore in campo non compaiono.',d:7},
   {k:'statsCov',t:'number',l:'Dati compilati per squadra (%)',h:'Età, altezza e peso medi compaiono solo se li ha almeno questa parte dei giocatori di ogni squadra.',d:70},
   {k:'curN',t:'number',l:'Partite minime per le curiosità su altezza e peso',d:5}]}];
-function admGroup(g,n,c){const gi=n-5;const r=c.rules||{};
+function admGroup(g,n,c){const gi=n-6;const r=c.rules||{};
   return `<details class="adms"${admOpenG===gi?' open':''}><summary>${n}. ${esc(g.t)}</summary><div class="admbox">${g.f.map(fd=>{const cur=fd.top?c[fd.k]:r[fd.k];
     return `<label>${esc(fd.l)}${fd.h?`<span class="small mut">${esc(fd.h)}</span>`:''}<input type="${fd.t==='number'?'text':fd.t}"${fd.t==='number'?' inputmode="decimal"':''} id="a-r-${fd.k}" value="${esc(cur??'')}" placeholder="${esc(String(fd.d).replace('.',','))} (valore iniziale)"></label>`}).join('')}
    <div class="row"><button class="btn pri" data-a="gsave" data-g="${gi}">Salva</button><button class="btn" data-a="greset" data-g="${gi}">↺ Ripristina valori iniziali</button></div><p class="small mut" style="margin:6px 0 0">Rimette i valori iniziali solo in questa sezione; le altre restano come sono.</p><div></div></div></details>`}
@@ -2610,14 +2638,28 @@ function admRender(){const a=$('#admpg');if(!a||!AD)return;
     <div class="row2"><label>Bianchi<input type="number" min="0" id="a-msa" value="${mr.scoreA??''}"></label><label>Scuri<input type="number" min="0" id="a-msb" value="${mr.scoreB??''}"></label></div>
     <h4>Marcatori (gol)</h4><div class="gcols"><div><b>Bianchi</b>${(mr.teamA||[]).map(gi).join('')}</div><div><b>Scuri</b>${(mr.teamB||[]).map(gi).join('')}</div></div>
     <div class="row"><button class="btn pri" data-a="msave">Salva partita</button><button class="btn danger" data-a="mdel">Elimina partita</button></div></div>`})():'';
+  const rms=(AD.matches||[]).filter(r=>r.data&&Array.isArray(r.data.reco)&&r.data.reco.length).sort((x,y)=>(y.data.date||'').localeCompare(x.data.date||''));
+  const rTodo=rms.reduce((s,r)=>s+r.data.reco.filter(x=>!x.ok).length,0);
+  const recoHtml=rms.length?rms.map(r=>{const m=r.data,rc=m.reco,nw=rc.filter(x=>x.how==='nuovo').length,td=rc.filter(x=>!x.ok).length;
+    let lb;try{lb=phaseLbl(m)}catch(_){lb='Partita'}
+    return `<details class="admbox rcm"${admRecoM===r.id?' open':''}><summary data-a="rcopen" data-m="${esc(r.id)}"><b>${esc(lb)}</b> <span class="small mut">${esc(fmtS(m.date))}</span><br><span class="small">${rc.length} nomi: ${rc.length-nw} riconosciuti${nw?`, <b>${nw} ${nw===1?'nuovo':'nuovi'}</b>`:''} · ${td?`<b class="rtodo">${td} da controllare</b>`:'✓ controllata'}</span></summary>
+    ${rc.map((x,i)=>{const ed=admRecoEd===r.id+':'+i;
+      return `<div class="rcr${x.ok?' ok':''}${x.how==='nuovo'?' new':''}"><div><span class="rct">«${esc(x.t)}»</span> → <b>${esc(admName(x.id))}</b><br><span class="small mut">${x.how==='nuovo'?'🆕 ':''}${esc(RHOW[x.how]||'')}${x.prima?` (prima era ${esc(x.prima)})`:''}</span></div>
+      <div class="row">${x.ok?'<span class="small rokk">✓ giusto</span>':`<button class="btn bsm" data-a="rcok" data-m="${esc(r.id)}" data-i="${i}">✓ Giusto</button>`}<button class="btn bsm" data-a="rced" data-m="${esc(r.id)}" data-i="${i}">${ed?'Annulla':'✎ Cambia'}</button></div>
+      ${ed?`<div class="rced"><label>«${esc(x.t)}» in realtà è…<select id="a-rcto"><option value="">— scegli —</option><option value="__new">➕ Un giocatore nuovo (nuovo profilo)</option>${ps.filter(q=>q.id!==x.id).map(q=>opt(q.id)).join('')}</select></label>
+       <label>Nome del nuovo profilo <span class="small mut">(solo se scegli «giocatore nuovo»)</span><input id="a-rcnm" value="${esc(x.t)}" autocomplete="off"></label>
+       <button class="btn pri" data-a="rcmove" data-m="${esc(r.id)}" data-i="${i}">Sposta</button></div>`:''}</div>`}).join('')}
+    ${td?`<div class="row" style="margin-top:8px"><button class="btn" data-a="rcall" data-m="${esc(r.id)}">✓ Tutto giusto</button></div>`:''}</details>`}).join(''):'<p class="small mut">Ancora nessuna partita: si comincia dalla prossima lista incollata nell\'app.</p>';
   const c=Object.assign({},C,admRaw('config','main')||{});
   const f=(k,l,t,extra)=>`<label>${l}<input type="${t}" id="a-c-${k}" value="${esc(c[k]??'')}"${extra||''}></label>`;
   a.innerHTML=`<div class="admbar"><b>⚙️ Area riservata</b><button class="btn" data-a="close">Chiudi</button></div><div class="admin wrap">
   <p class="small mut">Qui si cambiano cose che dall'app normale non si possono toccare. Ogni modifica chiede conferma. Prima di unire o cancellare, scarica una copia di sicurezza.</p>
   <details class="adms" open><summary>1. Copia di sicurezza</summary><p class="small">Scarica un file con tutti i dati: giocatori, partite, impostazioni, valori Elo e cellulari. Conservalo in un posto sicuro.</p><button class="btn pri" data-a="dump">💾 Scarica copia</button></details>
   <details class="adms"${admSel?' open':''}><summary>2. Giocatori</summary><label>Giocatore<select id="a-psel"><option value="">— scegli —</option>${ps.map(x=>opt(x.id,admSel)).join('')}</select></label>${plr}</details>
-  <details class="adms"${admMatch?' open':''}><summary>3. Partite giocate</summary>${ms.length?`<label>Partita<select id="a-msel"><option value="">— scegli —</option>${ms.map(r=>`<option value="${esc(r.id)}"${r.id===admMatch?' selected':''}>${esc(fmtS(r.data.date))} · ${r.data.scoreA??'?'}–${r.data.scoreB??'?'}</option>`).join('')}</select></label>${mbox}`:'<p class="small mut">Nessuna partita giocata salvata.</p>'}</details>
-  <details class="adms"${admDates?' open':''}><summary>4. Date dei campionati</summary>
+  <details class="adms"${admReco?' open':''}><summary data-a="rcsec">3. Riconoscimento nomi${rTodo?` <span class="rtodo">(${rTodo} da controllare)</span>`:''}</summary>
+   <p class="small mut">Per ogni partita, come l'app ha letto i nomi della lista WhatsApp e a chi li ha assegnati. Se un nome è finito sul giocatore sbagliato premi «Cambia»: la partita viene corretta e l'app impara, così la volta dopo non sbaglia.</p>${recoHtml}</details>
+  <details class="adms"${admMatch?' open':''}><summary>4. Partite giocate</summary>${ms.length?`<label>Partita<select id="a-msel"><option value="">— scegli —</option>${ms.map(r=>`<option value="${esc(r.id)}"${r.id===admMatch?' selected':''}>${esc(fmtS(r.data.date))} · ${r.data.scoreA??'?'}–${r.data.scoreB??'?'}</option>`).join('')}</select></label>${mbox}`:'<p class="small mut">Nessuna partita giocata salvata.</p>'}</details>
+  <details class="adms"${admDates?' open':''}><summary>5. Date dei campionati</summary>
    <p class="small mut">La stagione va dal 1° settembre al 31 luglio. Prima dell'inizio del campionato è pre-campionato, dopo la fine è post-campionato: quelle partite contano per presenze e statistiche, non per classifica e marcatori. Se non cambi niente, l'app usa le date automatiche.</p>
    ${[0,1,2,3].map(i=>{const k=seasonKey(ymd(new Date()))+i,so=SO(k),fr=champFrom(k),to=seasonTo(k);
      const prev=x=>{const d=dObj(x);d.setDate(d.getDate()-1);return ymd(d)},next=x=>{const d=dObj(x);d.setDate(d.getDate()+1);return ymd(d)};
@@ -2626,8 +2668,8 @@ function admRender(){const a=$('#admpg');if(!a||!AD)return;
      <p class="small mut">🏋️ Pre-campionato: 1 set ${k} → ${esc(fmtS(prev(fr)))}<br>🏆 Campionato: ${esc(fmtS(fr))} → ${esc(fmtS(to))}<br>🏖️ Post-campionato: ${esc(fmtS(next(to)))} → 31 lug ${k+1}${so.from||so.to?'<br><b>Date scelte a mano</b>':'<br>Date automatiche'}</p>
      <div class="row"><button class="btn pri" data-a="dsave" data-k="${k}">Salva date</button>${so.from||so.to?`<button class="btn" data-a="dreset" data-k="${k}">↺ Ripristina date automatiche</button>`:''}</div></div>`}).join('')}
   </details>
-  ${ADM_GROUPS.map((g,n)=>admGroup(g,n+5,c)).join('')}
-  <details class="adms"><summary>${5+ADM_GROUPS.length}. Sicurezza</summary><div class="admbox">
+  ${ADM_GROUPS.map((g,n)=>admGroup(g,n+6,c)).join('')}
+  <details class="adms"><summary>${6+ADM_GROUPS.length}. Sicurezza</summary><div class="admbox">
    <h4>PIN dei senatori</h4><label>Nuovo PIN<input type="password" inputmode="numeric" id="a-sp1" autocomplete="off"></label><label>Ripeti<input type="password" inputmode="numeric" id="a-sp2" autocomplete="off"></label><button class="btn" data-a="spin">Cambia PIN senatori</button>
    <h4>PIN amministratore</h4><label>Nuovo PIN<input type="password" inputmode="numeric" id="a-ap1" autocomplete="off"></label><label>Ripeti<input type="password" inputmode="numeric" id="a-ap2" autocomplete="off"></label><button class="btn" data-a="apin">Cambia PIN amministratore</button></div></details>
   </div>`}
@@ -2635,6 +2677,36 @@ function admChange(e){const t=e.target;if(t.id==='a-psel'){admSel=t.value||null;
 async function admClick(e){const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const v=id=>{const x=$('#'+id);return x?x.value.trim():''};
  try{
   if(a==='close'){admClose();return}
+  if(a==='rcsec'){admReco=!e.target.closest('details').open;return}
+  if(a==='rcopen'){admReco=true;admRecoM=e.target.closest('details').open?null:b.dataset.m;return}
+  if(a==='rced'){const k=b.dataset.m+':'+b.dataset.i;admRecoEd=admRecoEd===k?null:k;admReco=true;admRecoM=b.dataset.m;admRender();return}
+  if(a==='rcok'||a==='rcall'){const m=admRaw('matches',b.dataset.m);if(!m)return;m.reco.forEach((x,i)=>{if(a==='rcall'||i===+b.dataset.i)x.ok=1});
+    await aq('admin_save',{p_table:'matches',p_id:b.dataset.m,p_data:m});admReco=true;admRecoM=b.dataset.m;toast('Segnato come giusto');await admReload();return}
+  if(a==='rcmove'){const mid=b.dataset.m,i=+b.dataset.i,m=admRaw('matches',mid);if(!m)return;const x=m.reco[i],A=x.id;let B=v('a-rcto');if(!B)return toast('Scegli a chi assegnarlo');
+    const isNew=B==='__new',nn=v('a-rcnm').replace(/\s+/g,' ');
+    if(isNew){if(!nn)return toast('Scrivi il nome del nuovo profilo');if(P.some(q=>norm(q.name)===norm(nn)))return toast('C\'è già un giocatore con questo nome: sceglilo dall\'elenco')}
+    const others=m.reco.some((y,j)=>j!==i&&y.id===A),dropA=x.how==='nuovo'&&!others&&!admUses(A).some(u=>u.id!==mid);
+    const pa=byId(A),bName=isNew?nn:admName(B),tb=rbare(x.t);
+    const stuck=pa&&(rbare(pa.name)===tb||(pa.nick&&rbare(pa.nick)===tb))&&!dropA;
+    let lb;try{lb=phaseLbl(m)}catch(_){lb='questa partita'}
+    if(!await askConfirm(`<p>«<b>${esc(x.t)}</b>» non è ${esc(admName(A))}, è <b>${esc(bName)}</b>${isNew?' (nuovo profilo)':''}.</p><ul class="small" style="text-align:left;padding-left:18px;margin:6px 0">
+      <li>In ${esc(lb)} prende il posto di ${esc(admName(A))}${others?'':' (squadra e gol compresi)'}.</li>
+      ${x.how==='alias'?`<li>«${esc(x.t)}» viene tolto dai nomi riconosciuti di ${esc(admName(A))}.</li>`:''}
+      ${stuck?'':`<li>D'ora in poi «${esc(x.t)}» viene riconosciuto come ${esc(bName)}.</li>`}
+      ${dropA?`<li>Il profilo «${esc(admName(A))}», creato per questo nome, non serve più e viene cancellato.</li>`:''}</ul>
+      ${stuck?`<p class="small" style="color:#b3261e">Attenzione: «${esc(x.t)}» è proprio il nome di ${esc(admName(A))}, quindi le prossime volte l'app sceglierà ancora lui. Conviene che nella lista si scriva in modo diverso (per esempio con l'iniziale del cognome).</p>`:''}`,'Sposta','Annulla'))return;
+    if(isNew){B=uid('p');await aq('admin_save',{p_table:'players',p_id:B,p_data:{id:B,name:nn,nick:'',level:1000,guest:true,pres0:0,aliases:rbare(nn)===tb||stuck?[]:[x.t]}})}
+    const rc=m.reco;delete m.reco;let o=m;
+    if(!others){const g=o.goals||{};if(g[A]){g[B]=(+g[B]||0)+(+g[A]);delete g[A]}o.goals=g;o=JSON.parse(JSON.stringify(o).split(`"${A}"`).join(`"${B}"`));
+      ['teamA','teamB','presenti'].forEach(t=>{if(Array.isArray(o[t]))o[t]=o[t].filter((y,j,arr)=>arr.indexOf(y)===j)});
+      const seen=new Set();['slotA','slotB'].forEach(t=>{if(Array.isArray(o[t]))o[t]=o[t].map(y=>y&&seen.has(y)?null:(y&&seen.add(y),y))})}
+    else if(!(o.presenti||[]).includes(B))o.presenti=[...(o.presenti||[]),B];
+    rc[i]={t:x.t,id:B,how:'mano',ok:1,prima:admName(A)};o.reco=rc;
+    await aq('admin_save',{p_table:'matches',p_id:mid,p_data:o});
+    if(!dropA&&x.how==='alias'){const ar=admRaw('players',A)||{};ar.aliases=(ar.aliases||[]).filter(y=>rbare(y)!==tb);await aq('admin_save',{p_table:'players',p_id:A,p_data:ar})}
+    if(!isNew&&!stuck){const br=admRaw('players',B)||{};const al=Array.isArray(br.aliases)?br.aliases:[];if(![br.name,br.nick,...al].some(y=>y&&rbare(y)===tb)){al.push(x.t);br.aliases=al;await aq('admin_save',{p_table:'players',p_id:B,p_data:br})}}
+    if(dropA){await aq('admin_delete',{p_table:'players',p_id:A});await aq('admin_delete',{p_table:'ratings',p_id:A});await aq('admin_delete',{p_table:'contacts',p_id:A})}
+    admReco=true;admRecoM=mid;admRecoEd=null;toast('Spostato: '+x.t+' → '+bName);await admReload();return}
   if(a==='dump'){const d=await aq('admin_dump');const bl=new Blob([JSON.stringify(d,null,1)],{type:'application/json'});const u=URL.createObjectURL(bl);const l=document.createElement('a');l.href=u;l.download=`calciomani-copia-${ymd(new Date())}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Copia scaricata');return}
   if(a==='psave'){const p=byId(admSel);if(!p)return;const raw=admRaw('players',p.id)||{};const pr=v('a-pres0'),el=v('a-elo');
     if(!await askConfirm(`<p>Salvo i valori di <b>${esc(nmA(p))}</b>?<br>Presenze iniziali: ${pr||'0'} · Elo: ${el||'non impostato'}</p>`,'Salva','Annulla'))return;
