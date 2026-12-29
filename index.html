@@ -192,6 +192,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .sl{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:1px;width:17%;touch-action:none;user-select:none;-webkit-user-select:none}
   .sl .av{width:min(8.5vw,36px);height:min(8.5vw,36px);font-size:12px;border-width:2px}
   .sl.A .av{background:#fff;color:#111;border-color:#cfd3d6}.sl.B .av{background:#111;color:#fff;border-color:#555}
+.sl svg.av{border:0;background:none}.sl.A img.av{border:3px solid #fff}.sl.B img.av{border:3px solid #111}
   .sl.A span.n{color:#fff;text-shadow:0 1px 2px #000}.sl.B span.n{color:#111;text-shadow:0 0 3px #fff,0 0 2px #fff}
   .sl span.n{font-size:10px;line-height:1.1;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sl .em{width:min(8.5vw,36px);height:min(8.5vw,36px);border-radius:50%;border:2px dashed rgba(255,255,255,.6)}
@@ -841,7 +842,7 @@ function slotPos(form,side){
   return out;
 }
 const slots=(m,side)=>{const a=(m&&(side==='A'?m.slotA:m.slotB))||[];const r=Array(7).fill(null);for(let i=0;i<7;i++)r[i]=a[i]||null;return r};
-const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr+` data-pid="${esc(id)}"`:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!usePh(p)?avatarSvg({...avDisp(p),shirt:side==='A'?'bianca':'nera',vest:'maglietta',hand:'niente'},'av',side==='A'?'#ffffff':'#2a2a2a'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
+const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr+` data-pid="${esc(id)}"`:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!usePh(p)?avatarSvg({...avDisp(p),shirt:side==='A'?'bianca':'nera',vest:'maglietta',hand:'niente'},'av'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
 const shown=()=>planned();
 const planned=()=>M.filter(m=>m.status==='planned').sort(byDate)[0]||null;
 const SKY=c=>c===0?'Sole':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
@@ -925,7 +926,7 @@ function renderHero(){
   $('#forms').innerHTML=admin&&m?'<button id="p-make">Proponi squadre</button><button id="p-clear">Svuota campo</button>':'';
   const has=m&&(A.some(Boolean)||B.some(Boolean));
   const txt=has?waText(m):'';
-  $('#h-actions').innerHTML=has?`<button class="btn acc" id="h-img">Condividi su WhatsApp</button>`:'';
+  $('#h-actions').innerHTML=has?`<button class="btn acc" id="h-img">Condividi la formazione su WhatsApp</button>`:'';
 }
 
 function renderTable(){
@@ -1692,7 +1693,7 @@ function setBaffoHands(){let d=BAFFO_END;if(!d){const [h,mi]=String((C&&C.ora)||
   if(a)a.style.transform='rotate('+(H*30+Mi/2)+'deg)';if(b)b.style.transform='rotate('+(Mi*6)+'deg)'}
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setBaffoHands();setTimeout(tick,20000)})();
 const CHANGELOG=[
- {v:'2.3',d:'29/12/2026',c:['Moduli da scegliere dentro al campo','Riquadro lista al posto di Chi c\'è al campo?','Esempio di lista WhatsApp','Scritte leggibili in modalità notte','Anteprima avatar sempre visibile','Corretta la data letta dalla lista']},
+ {v:'2.3',d:'29/12/2026',c:['Moduli da scegliere dentro al campo','Riquadro lista al posto di Chi c\'è al campo?','Esempio di lista WhatsApp','Scritte leggibili in modalità notte','Anteprima avatar sempre visibile','Corretta la data letta dalla lista','Nomi veri al posto dei soprannomi','Soprannome in classifica e nel Migliore in campo','Pulsante Condividi la formazione su WhatsApp','In campo maglia e nome col colore della squadra']},
  {v:'2.2',d:'28/12/2026',c:['Pulsante Giocatori riconosciuti sotto la lista','Area riservata: riconoscimento nomi partita per partita','Nomi più precisi: iniziali diverse = persone diverse','Riquadro lista nascosto dopo l\'incolla','Baffo parla da solo, frasi più lunghe','Sagoma anonima per chi non crea l\'avatar','Maglia sempre del colore della squadra','Tolta la frase sugli eroi mancanti','Nuova icona dell\'app']},
  {v:'2.1',d:'25/12/2026',c:['Cheerleader che baciano il Migliore in campo','Pulsante Avanti dopo la festa','Orologio del Baffo con l\'ora di fine partita','Scritta Calciomani sulle cheerleader','Cheerleader che parlano anche nella festa','Nomi veri nell\'area riservata','Piccole correzioni']},
  {v:'2.0',d:'24/12/2026',c:['Area riservata amministratore','Copie di sicurezza automatiche','Unione profili e nomi alternativi','Correzione partite giocate','Date dei campionati regolabili','Regole regolabili con ripristino','Foto: ritaglio ed eliminazione','Finestre leggibili in modalità scura']},
@@ -1756,7 +1757,7 @@ function formSvg(m,photos){
   const X=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const okPh=p=>photos&&usePh(p);
   let n=0;const tok=(id,side,x,y)=>{if(!id)return'';const p=byId(id),cx=x*4,cy=44+y*2.68,w=side==='A';const k='c'+(n++);
-    const face=(!okPh(p)&&p)?avatarSvg({...avDisp(p),shirt:w?'bianca':'nera',vest:'maglietta',hand:'niente'},'',w?'#ffffff':'#2a2a2a').replace(/^<svg class="[^"]*"/,`<svg x="${cx-13}" y="${cy-13}" width="26" height="26"`):okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
+    const face=(!okPh(p)&&p)?avatarSvg({...avDisp(p),shirt:w?'bianca':'nera',vest:'maglietta',hand:'niente'},'').replace(/^<svg class="[^"]*"/,`<svg x="${cx-13}" y="${cy-13}" width="26" height="26"`):okPh(p)?`<clipPath id="${k}"><circle cx="${cx}" cy="${cy}" r="13"/></clipPath><image href="${p.photo}" x="${cx-13}" y="${cy-13}" width="26" height="26" clip-path="url(#${k})" preserveAspectRatio="xMidYMid slice"/>`:`<text x="${cx}" y="${cy+4.2}" text-anchor="middle" font-size="12" font-weight="700" fill="${w?'#111':'#fff'}">${X(initials(p))}</text>`;
     return `<circle cx="${cx}" cy="${cy}" r="14" fill="${w?'#fff':'#111'}" stroke="${w?'#cfd3d6':'#555'}" stroke-width="2"/>${face}<text x="${cx}" y="${cy+25}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${w?'#fff':'#111'}" stroke="${w?'#000':'#fff'}" stroke-width="2.2" paint-order="stroke">${X(nm(p))}</text>`};
   const field=fieldSvg(T,S).replace(/^<svg[^>]*>/,'<svg x="0" y="250" width="1080" height="864" viewBox="0 0 400 320" preserveAspectRatio="none" font-family="Arial,Helvetica,sans-serif">').replace(/<\/svg>$/,
     A.map((id,i)=>tok(id,'A',pa[i][0],pa[i][1])).join('')+B.map((id,i)=>tok(id,'B',pb[i][0],pb[i][1])).join('')
