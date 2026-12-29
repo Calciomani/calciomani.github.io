@@ -335,7 +335,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 <div class="panel adm prepin" id="prep" hidden>
   <h3>Prepara la partita</h3>
   <p class="small mut">Incolla qui l'ultima lista presenze completa dal gruppo WhatsApp.</p>
-  <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="10" placeholder="Esempio:&#10;&#10;Lista presenze G.MORA&#10;*Giovedì 21:30 - 22:30*&#10;&#10;*Giocatori*&#10;1. Mario&#10;2. Luca B.&#10;3. Paolo&#10;4. Andrea&#10;5. Marco (Luca)&#10;6. Stefano&#10;7. Giorgio&#10;8. Davide&#10;9. Simone&#10;10. Fabio&#10;11. Matteo L.&#10;12. Alessio&#10;13. Roberto&#10;14. Nicola&#10;&#10;*Forse*&#10;1. Gianni&#10;&#10;*Assenti*&#10;1. Franco"></textarea></label>
+  <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="8" placeholder="Esempio:&#10;&#10;Lista presenze G.MORA&#10;*Giovedì 21:30 - 22:30*&#10;&#10;*Giocatori*&#10;1. Mario&#10;2. Luca B.&#10;3. Paolo&#10;4. Andrea&#10;5. Marco (Luca)&#10;6. Stefano&#10;7. Giorgio&#10;8. Davide&#10;9. Simone&#10;10. Fabio&#10;11. Matteo L.&#10;12. Alessio&#10;13. Roberto&#10;14. Nicola&#10;&#10;*Forse*&#10;1. Gianni&#10;&#10;*Assenti*&#10;1. Franco"></textarea></label>
   <p class="small" id="p-count" style="margin:8px 0"></p>
   <div class="row"><button class="btn pri" id="p-pres">Salva presenze</button></div>
 </div>
@@ -1972,7 +1972,12 @@ function laneB(cls,S,movers){
 
 /* ---------- Strada a una corsia: incontri tra le due macchine ---------- */
 const ROAD={anims:[],busy:false,n:0};
-function roadBubble(c,t){if(!c)return;c.querySelectorAll('.bub2').forEach(x=>x.remove());const b=document.createElement('span');b.className='bub2';b.textContent=t;c.appendChild(b);setTimeout(()=>b.remove(),1700)}
+function roadBubble(c,t,ms){if(!c)return;c.querySelectorAll('.bub2').forEach(x=>x.remove());const b=document.createElement('span');b.className='bub2';b.textContent=t;c.appendChild(b);setTimeout(()=>b.remove(),ms||1700);return b}
+/* due soste in punti diversi della strada, due frasi a sosta, nuvoletta sopra */
+async function roadStops(J,a0,a1,W,cw,lines,run,at){const pts=J===a0||a0<a1?[W*.28,W*.62]:[W*.62,W*.28],pool=lines.slice().sort(()=>Math.random()-.5);let x=a0,k=0;
+  for(const p of pts){const t=p-cw/2;await run(J,[{transform:`translateX(${x}px)`},{transform:`translateX(${t}px)`}],x===a0?2600:1700,x===a0?'ease-out':'ease-in-out');x=t;
+    for(let i=0;i<2;i++){const b=roadBubble(J,pool[k++%pool.length],2100);if(b){b.style.top='-24px';b.style.bottom='auto'}await at(2200)}}
+  await run(J,[{transform:`translateX(${x}px)`},{transform:`translateX(${a1}px)`}],2600,'ease-in')}
 function roadPause(ms){ROAD.anims.forEach(a=>{try{a.pause()}catch(_){}});clearTimeout(ROAD.pt);ROAD.pt=setTimeout(()=>ROAD.anims.forEach(a=>{try{a.play()}catch(_){}}),ms)}
 async function roadScene(){
   const road=document.querySelector('#road.one');
@@ -1984,35 +1989,25 @@ async function roadScene(){
   /* scene a caso, mai la stessa due volte di fila: incidente, Supercar (più rara), DeLorean */
   /* scena base: passa una macchina, una volta da una parte e una dall'altra; incidente, Supercar e DeLorean molto più rari */
   /* ciclo completo in meno di 2 minuti: ogni giro contiene tutte le scene speciali in ordine casuale, con due passaggi normali in mezzo */
-  if(!ROAD.q||!ROAD.q.length){const sp=['pol','amb','crash','kitt','dmc'].sort(()=>Math.random()-.5);ROAD.q=[];sp.forEach((k,i)=>{ROAD.q.push('pass');if(i===2)ROAD.q.push('pass');ROAD.q.push(k)})}
+  if(!ROAD.q||!ROAD.q.length){const sp=['pol','amb','crash','kitt','dmc'].sort(()=>Math.random()-.5);ROAD.q=[];sp.forEach((k,i)=>{ROAD.q.push('pass');ROAD.q.push(k)})}
   const kd=ROAD.q.shift();ROAD.n++;
   const side=Math.random()<.5?'R':'L',kind=kd==='pass'?'pass':kd==='pol'?'pol':kd==='amb'?'amb':kd==='crash'?'crash':kd==='kitt'?'jump'+side:'dmc'+side;
   try{
   if(kind==='amb'){
-    /* ambulanza: si ferma vicino al campo, "non si sa mai" */
-    const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR,mid=W/2-cw/2;J.classList.add('jumper');J.innerHTML=ambSvg;
-    let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}const n=fx.length?pick(fx):'Baffo';
-    await run(J,[{transform:`translateX(${a0}px)`},{transform:`translateX(${mid}px)`}],3000,'ease-out');
-    if(!road.isConnected)throw 0;
-    roadBubble(J,pick(['Sarà meglio fermarci un po\' qui…','Questi vecchietti si rompono sempre!','Prepariamo il ghiaccio, non si sa mai.','Riscaldamento? Nessuno, come sempre…','Stretching, ragazzi, stretching!',`${n}, occhio al ginocchio!`,`${n} e la sua caviglia di cristallo…`,`Abbiamo la barella pronta per ${n}.`]));
-    const bb=J.querySelector('.bub2');if(bb){bb.style.top='-24px';bb.style.bottom='auto'}
-    await at(2300);
-    await run(J,[{transform:`translateX(${mid}px)`},{transform:`translateX(${a1}px)`}],3000,'ease-in');
+    /* ambulanza: due soste davanti al campo, "non si sa mai" */
+    const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR;J.classList.add('jumper');J.innerHTML=ambSvg;
+    let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}const n=()=>fx.length?pick(fx):'Baffo';
+    await roadStops(J,a0,a1,W,cw,['Sarà meglio fermarci un po\' qui…','Questi vecchietti si rompono sempre!','Prepariamo il ghiaccio, non si sa mai.','Riscaldamento? Nessuno, come sempre…','Stretching, ragazzi, stretching!',`${n()}, occhio al ginocchio!`,`${n()} e la sua caviglia di cristallo…`,`Abbiamo la barella pronta per ${n()}.`],run,at);
     J.innerHTML=jOrig;J.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
   }else if(kind==='pol'){
-    /* pattuglia: rallenta davanti al campo, dice la sua e riparte */
-    const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR,mid=W/2-cw/2;J.classList.add('jumper');J.innerHTML=polSvg;
-    await run(J,[{transform:`translateX(${a0}px)`},{transform:`translateX(${mid}px)`}],3000,'ease-out');
-    if(!road.isConnected)throw 0;
-    let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}const sosp=fx.length?pick(fx):'Baffo';
-    roadBubble(J,pick([`Quel ${sosp} non me la conta giusta…`,`Quel ${sosp} non me la conta giusta…`,'Quel Baffo non me la conta giusta…','Questi qui li tengo d\'occhio!','Tutto regolare al campo?','Chi ha parcheggiato in doppia fila?','Occhio ai falli, eh!','Documenti, prego… ah no, è calcetto.','Stasera niente risse, intesi?']));
-    const bb=J.querySelector('.bub2');if(bb){bb.style.top='-24px';bb.style.bottom='auto'}
-    await at(2200);
-    await run(J,[{transform:`translateX(${mid}px)`},{transform:`translateX(${a1}px)`}],3000,'ease-in');
+    /* pattuglia: due soste davanti al campo, dice la sua e riparte */
+    const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR;J.classList.add('jumper');J.innerHTML=polSvg;
+    let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}const sosp=()=>fx.length?pick(fx):'Baffo';
+    await roadStops(J,a0,a1,W,cw,[`Quel ${sosp()} non me la conta giusta…`,`Quel ${sosp()} non me la conta giusta…`,'Quel Baffo non me la conta giusta…','Questi qui li tengo d\'occhio!','Tutto regolare al campo?','Chi ha parcheggiato in doppia fila?','Occhio ai falli, eh!','Documenti, prego… ah no, è calcetto.','Stasera niente risse, intesi?'],run,at);
     J.innerHTML=jOrig;J.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
   }else if(kind==='pass'){
     ROAD.ps=!ROAD.ps;const J=ROAD.ps?R:L;
-    await run(J,[{transform:`translateX(${J===R?startR:startL}px)`},{transform:`translateX(${J===R?startL:startR}px)`}],4200+Math.random()*1600);
+    await run(J,[{transform:`translateX(${J===R?startR:startL}px)`},{transform:`translateX(${J===R?startL:startR}px)`}],3800+Math.random()*1200);
     R.classList.remove('jumper');L.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
   }else if(kind==='crash'){
     const mR=W/2-cw,mL=W/2;
