@@ -67,6 +67,7 @@ body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 .wsn{position:absolute;height:6px;border-radius:50%;background:#fff;opacity:.9;pointer-events:none}
 .wbf{position:absolute;width:10px;height:8px;pointer-events:none;animation:wbf 3s ease-in-out infinite}.wbf::before,.wbf::after{content:"";position:absolute;top:0;width:5px;height:7px;border-radius:50%;background:#ffb21a;border:1px solid #7a4a10}.wbf::before{left:0;transform:rotate(-20deg)}.wbf::after{right:0;transform:rotate(20deg)}
 @keyframes wbf{0%,100%{transform:translate(0,0) scaleX(1)}25%{transform:translate(8px,-6px) scaleX(.4)}50%{transform:translate(14px,0) scaleX(1)}75%{transform:translate(6px,5px) scaleX(.4)}}
+#psortsel{min-height:34px;padding:0 10px;border-radius:16px;border:2px solid #111;background:#fff;color:#111;font:600 14px Fredoka,sans-serif;width:auto}
 </style>
 </head>
 <body><div id="provabar">🧪 <b>PAGINA DI PROVA</b> · dati inventati, niente viene salvato · <a href="javascript:location.reload()">ricomincia</a> · inizio stagione (3ª partita, precampionato), partita in corso: statistiche non ancora disponibili</div>
@@ -630,7 +631,7 @@ svg.avs{border-radius:50%;flex:none;display:inline-block;vertical-align:middle;p
 .rolehd{grid-column:1/-1;margin:12px 0 0;font:400 20px Bangers,sans-serif;letter-spacing:1px}
 </style>
 <div class="wrap">
-  <div class="row" style="justify-content:space-between;align-items:center;margin-top:20px"><h2>Giocatori</h2><div class="psort"><span class="small mut">Ordina per</span><button class="on" data-psort="pres">Presenze</button><button data-psort="ruolo">Ruolo</button></div></div>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-top:20px"><h2>Giocatori</h2><label class="psort"><span class="small mut">Ordina per</span><select id="psortsel"><option value="nome">Nome (A-Z)</option><option value="pres">Presenze</option><option value="ruolo">Ruolo</option><option value="gol">Gol segnati</option></select></label></div>
   <p class="small mut" id="pnote" style="margin:6px 0 0"></p>
   <div id="pmiss"></div>
   <div class="pgrid" id="plist"></div>
@@ -1042,11 +1043,12 @@ function card(p,s,lite){
       <div class="row" style="margin-top:10px"><button class="btn pri" data-psave="${esc(p.id)}">Salva</button><button class="btn" data-pcancel>Indietro</button></div></div>`:''}
   </div>`;
 }
-let PSORT='pres';
+let PSORT='nome';try{const v=localStorage.getItem('cm_psort');if(['nome','pres','ruolo','gol'].includes(v))PSORT=v}catch(_){}
 function renderPlayers(){
   const s=stats;
   const tot=recTot(),minP=fixMin();FIXMIN=minP;
-  const by=(a,b)=>recPres(b)-recPres(a)||nm(a).localeCompare(nm(b));
+  const az=(a,b)=>nm(a).localeCompare(nm(b),'it',{sensitivity:'base'}),gl=p=>(s&&s.G&&s.G[p.id])||0;
+  const by=PSORT==='pres'?(a,b)=>recPres(b)-recPres(a)||az(a,b):PSORT==='gol'?(a,b)=>gl(b)-gl(a)||az(a,b):az;
   const list=P.filter(p=>isFixed(p)&&!isArch(p)).sort(by);
   const rest=admin?P.filter(p=>!isFixed(p)&&!isArch(p)).sort(by):[];
   const arch=admin?P.filter(p=>isArch(p)).sort(by):[];
@@ -1057,7 +1059,7 @@ function renderPlayers(){
   const RPL={Portiere:'Portieri',Difensore:'Difensori',Ala:'Ali',Centrocampista:'Centrocampisti',Attaccante:'Attaccanti',Jolly:'Jolly'};
   const grp=(arr,lite)=>{if(PSORT!=='ruolo')return arr.map(p=>card(p,s,lite)).join('');
     const keys=[...ROLES,''];return keys.map(r=>{const g=arr.filter(p=>(ROLES.includes(p.role)?p.role:'')===r);return g.length?`<h3 class="rolehd">${r?RPL[r]||r:'Ruolo non indicato'} (${g.length})</h3>`+g.map(p=>card(p,s,lite)).join(''):''}).join('')};
-  document.querySelectorAll('[data-psort]').forEach(b=>b.classList.toggle('on',b.dataset.psort===PSORT));
+  {const sel=$('#psortsel');if(sel&&sel.value!==PSORT)sel.value=PSORT}
   $('#plist').innerHTML=list.length?grp(list):'<p class="mut">Nessun giocatore ancora.</p>';
   $('#psub').innerHTML=(rest.length?`<h3 class="sub">Occasionali</h3><p class="small mut">Giocatori che in questa stagione non hanno ancora il ${+C.minPct||30}% delle presenze. Chi viene con costanza diventa automaticamente titolare.</p><div class="pgrid">${grp(rest,1)}</div>`:'')
     +(arch.length?`<details class="archive"><summary>🗄️ Archivio (${arch.length})</summary><p class="small mut">Occasionali che non giocano da più di ${durTxt(RU('archOcc'))} e fissi che non giocano da più di ${durTxt(RU('archFix'))}. Se tornano a giocare, rientrano da soli con il loro indice.</p><div class="pgrid">${grp(arch,1)}</div></details>`:'');
@@ -1555,6 +1557,7 @@ let recoOpen=null;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-recoall]');if(!b)return;const m=M.find(x=>x.id===b.dataset.recoall);if(!m||!m.reco)return;
   const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox recoall"><h3 style="margin:0 0 6px">Come l'app ha letto la lista</h3><div class="recol">${m.reco.map(x=>`<div class="${x.how==='nuovo'?'nw':''}"><span class="rt">${esc(x.t)}</span><span class="ar">→</span><b>${x.how==='nuovo'?'🆕 giocatore nuovo':esc(nm(byId(x.id))||'?')}</b></div>`).join('')}</div><p class="small mut" style="margin:8px 0 0;text-align:center">Tocca per chiudere</p></div>`;
   document.body.appendChild(d);d.addEventListener('click',()=>d.remove())});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='psortsel'){PSORT=e.target.value;try{localStorage.setItem('cm_psort',PSORT)}catch(_){}renderPlayers()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-recot]');if(!b)return;recoOpen=recoOpen===b.dataset.recot?null:b.dataset.recot;renderLista()});
 async function saveSlots(m,A,B,extra){
   const o={...m,slotA:A,slotB:B,teamA:A.filter(Boolean),teamB:B.filter(Boolean),updated:Date.now(),...(extra||{})};
