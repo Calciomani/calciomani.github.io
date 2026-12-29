@@ -46,6 +46,27 @@ body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 .cnick{font-weight:500;color:var(--mut);font-size:.9em}
 .road .dmcfire{position:absolute;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff5a1a 25%,#ffb21a 70%,#fff6a0);box-shadow:0 0 6px #ff7a1a;pointer-events:none;animation:dmcf 4.5s ease-out forwards}.road .dmcfire.fl{background:linear-gradient(270deg,transparent,#ff5a1a 25%,#ffb21a 70%,#fff6a0)}@keyframes dmcf{0%{opacity:1;filter:brightness(1.4)}10%{opacity:.95}70%{opacity:.8}100%{opacity:0}}.road .dmcflash{position:absolute;font-size:26px;pointer-events:none;animation:dmcl .9s ease-out forwards}@keyframes dmcl{0%{transform:scale(.3);opacity:1}40%{transform:scale(1.4)}100%{transform:scale(2);opacity:0}}.road .flux{animation:flx .3s steps(2) infinite}@keyframes flx{50%{fill:#fff}}
 .road .sirB{animation:sirb .5s steps(1) infinite}.road .sirR{animation:sirb .5s steps(1) infinite .25s}@keyframes sirb{50%{opacity:.25}}
+.wood{position:relative;height:126px;background:#5f8a46;border-radius:0 0 10px 10px;margin:0 0 4px;overflow:visible;border-top:4px solid #6d8f4e}
+.wood.natale,.wood.inverno{background:#6a8f55}.wood.natale{box-shadow:inset 0 4px 0 #fff}.wood.autunno{background:#7a8a3e}.wood.estate{background:#6a9a3e}
+.wroad{position:absolute;pointer-events:none;border-style:solid;border-right:0;border-bottom:0;background:none}
+.wroad.L1{top:14px;left:calc(50% - 19px);right:-3px;bottom:-3px;border-width:38px 0 0 38px;border-color:#6d8f4e;border-top-left-radius:34px}
+.wroad.L2{top:17px;left:calc(50% - 16px);right:-3px;bottom:-3px;border-width:32px 0 0 32px;border-color:#8a6a43;border-top-left-radius:30px}
+.wroad.L3{top:32px;left:calc(50% - 1px);right:-3px;bottom:-3px;border-width:2px 0 0 2px;border-style:dashed;border-color:#6b5030;border-top-left-radius:15px;opacity:.8}
+.wood.natale .wroad.L1{border-color:#e9efe6}
+.wood>button,.wood .wc{position:absolute;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+.wood .wc{width:72px;z-index:1}.wood .wc button{background:none;border:0;padding:0;width:100%;position:relative;display:block}.wood .wc svg{width:100%;height:auto;display:block}
+.wood>button svg{width:100%;height:auto;display:block}
+.wood .wani{width:40px;z-index:2}.wood .wani.hop{animation:wahop .5s ease}@keyframes wahop{30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0)}80%{transform:translateY(-4px)}}
+.wood .wani .bub2,.wood .wc .bub2,.wood>button .bub2{bottom:100%;top:auto}
+.wgr{position:absolute;width:16px;height:14px;background:radial-gradient(ellipse at 50% 100%,transparent 0,transparent 0);pointer-events:none}
+.wgr::before{content:"";position:absolute;inset:0;background:linear-gradient(75deg,transparent 40%,#2f6b2a 41% 52%,transparent 53%),linear-gradient(105deg,transparent 46%,#3e7d33 47% 58%,transparent 59%),linear-gradient(90deg,transparent 42%,#356f2c 43% 55%,transparent 56%);clip-path:polygon(0 100%,20% 0,35% 100%,50% 10%,65% 100%,80% 0,100% 100%)}
+.wveh{position:absolute;left:0;top:0;width:44px;height:22px;z-index:3;pointer-events:none;visibility:hidden}.wveh .wvi{display:block;width:44px;height:22px}.wveh .wvi svg{width:100%;height:100%;display:block}
+.wveh .bub2{top:-26px;bottom:auto;left:50%}
+.wfl{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #0002,5px 3px 0 -1px var(--c),-4px 4px 0 -1px var(--c);pointer-events:none}
+.wlf{position:absolute;width:9px;height:6px;border-radius:0 80% 0 80%;background:var(--c);pointer-events:none;opacity:.9}
+.wsn{position:absolute;height:6px;border-radius:50%;background:#fff;opacity:.9;pointer-events:none}
+.wbf{position:absolute;width:10px;height:8px;pointer-events:none;animation:wbf 3s ease-in-out infinite}.wbf::before,.wbf::after{content:"";position:absolute;top:0;width:5px;height:7px;border-radius:50%;background:#ffb21a;border:1px solid #7a4a10}.wbf::before{left:0;transform:rotate(-20deg)}.wbf::after{right:0;transform:rotate(20deg)}
+@keyframes wbf{0%,100%{transform:translate(0,0) scaleX(1)}25%{transform:translate(8px,-6px) scaleX(.4)}50%{transform:translate(14px,0) scaleX(1)}75%{transform:translate(6px,5px) scaleX(.4)}}
 </style>
 </head>
 <body>
@@ -258,6 +279,8 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .road .car .hopper{animation:hp .45s ease-in-out infinite alternate}
   @keyframes hp{to{transform:scaleX(var(--sx,1)) translateY(-5px)}}
   .road .car .runner .lg1{animation:lg .3s linear infinite alternate;transform-origin:22px 14px}
+.runner.tv .rl1,.runner.tv .ra2{transform-box:view-box;transform-origin:19px 11px;animation:rtv .34s ease-in-out infinite alternate}.runner.tv .rl2,.runner.tv .ra1{transform-box:view-box;transform-origin:19px 11px;animation:rtv .34s ease-in-out infinite alternate-reverse}@keyframes rtv{0%{transform:scaleX(1)}100%{transform:scaleX(-.9)}}
+.road.track .car{width:62px}.road .car .runner.tv{overflow:visible}
   @keyframes lg{to{transform:scaleX(-1)}}
   #below{overflow:hidden;position:relative}@supports (overflow:clip){#below{overflow-x:clip;overflow-y:visible}}
   .road.one{height:40px;overflow:visible;border-bottom:2px solid #c9ccce}.road.one::before{display:none}
@@ -301,7 +324,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   @keyframes shot{from{transform:translate(-30px,-80px) scale(1.5) rotate(0)}to{transform:translate(0,0) scale(1) rotate(360deg)}}
   .park .pk .bub2{z-index:3}
   .strip.meadow{background:#6d8f4e}.strip.concrete{background:#8b9096}
-  .strip .tri{width:24%}.strip .tri svg{max-width:80px}
+  .strip .tri{width:23%}.strip .tri svg{max-width:80px}
   .strip .ola .hd{animation:olah .5s ease;transform-box:fill-box;transform-origin:center}
   @keyframes olah{50%{transform:translateY(-4px) scale(1.25)}}
   .strip .wave .fw{animation:fwv .35s ease-in-out 4 alternate;transform-box:fill-box;transform-origin:left center}
@@ -334,7 +357,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   <p class="hint" id="swaphint" hidden>Trascina i nomi dalla lista sul campo. Puoi spostarli tra i posti o rimetterli nella lista.</p>
 <div class="panel adm prepin" id="prep" hidden>
   <h3>Prepara la partita</h3>
-  <p class="small mut">Incolla qui l'ultima lista presenze completa dal gruppo WhatsApp.</p>
+  <p class="small mut">Quando è completa, incolla qui sotto la lista presenze dal gruppo WhatsApp Calciomani.</p>
   <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="8" placeholder="Esempio:&#10;&#10;Lista presenze G.MORA&#10;*Giovedì 21:30 - 22:30*&#10;&#10;*Giocatori*&#10;1. Mario&#10;2. Luca B.&#10;3. Paolo&#10;4. Andrea&#10;5. Marco (Luca)&#10;6. Stefano&#10;7. Giorgio&#10;8. Davide&#10;9. Simone&#10;10. Fabio&#10;11. Matteo L.&#10;12. Alessio&#10;13. Roberto&#10;14. Nicola&#10;&#10;*Forse*&#10;1. Gianni&#10;&#10;*Assenti*&#10;1. Franco"></textarea></label>
   <p class="small" id="p-count" style="margin:8px 0"></p>
   <div class="row"><button class="btn pri" id="p-pres">Salva presenze</button></div>
@@ -847,7 +870,7 @@ const slots=(m,side)=>{const a=(m&&(side==='A'?m.slotA:m.slotB))||[];const r=Arr
 const slotHtml=(id,side,i,x,y)=>{const p=id?byId(id):null;const dr=admin?` data-drag="slot:${side}:${i}"`:'';return `<div class="sl ${side}" data-drop="slot:${side}:${i}"${id?dr+` data-pid="${esc(id)}"`:''} style="left:${x}%;top:${(44+y*2.68)/3.2}%">${id?`${(p&&!usePh(p)?avatarSvg({...avDisp(p),shirt:side==='A'?'bianca':'nera',vest:'maglietta',hand:'niente'},'av'):avatar(p))}<span class="n">${esc(nm(p))}</span>`:(admin?'<div class="em"></div>':'')}</div>`};
 const shown=()=>planned();
 const planned=()=>M.filter(m=>m.status==='planned').sort(byDate)[0]||null;
-const SKY=c=>c===0?'Sole':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
+const SKY=c=>c===0?'Cielo sereno':c<=2?'Poco nuvoloso':c===3?'Nuvoloso':c<=48?'Nebbia':c<=67||(c>=80&&c<=82)?'Pioggia':c<=77||c===85||c===86?'Neve':'Temporale';
 getFc.k={};
 async function where(campo){
   if(!campo||/mora|prasca/i.test(campo)||campo===C.campo)return[LAT,LON];
@@ -1590,10 +1613,15 @@ document.addEventListener('click',e=>{
   const svg=b.querySelector('svg'),k=b.dataset.k||'';
   const say=a=>{b.querySelectorAll('.bub2').forEach(x=>x.remove());const t=document.createElement('span');t.className='bub2';t.textContent=pick(a);b.appendChild(t);setTimeout(()=>t.remove(),1500)};
   const re=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+  const SS=(o)=>o[curSeason]||[];
+  if(k==='barn'){re(svg,'sway');say(['Muuu!','Chi ha lasciato aperta la stalla?','Le mucche vogliono vedere la partita!','Muuu… arbitro!','Il latte fresco è pronto!',...SS({natale:['Muuu! Il bue e l\'asinello salutano!','Anche le mucche fanno il presepe!'],inverno:['Muuu, che freddo! Chiudete la porta!','Fieno caldo per tutti!'],primavera:['Sono nati i vitellini!','Muuu, si va al pascolo!'],estate:['Muuu, che caldo! Acqua!','Le mucche vogliono il ventilatore!'],autunno:['Muuu, piove sul tetto!','Si rientra dal pascolo!']})]);return}
+  if(k==='farm'){re(svg,'sway');say(['Chicchirichì!','Il fieno è pronto!','Coccodè, ho fatto l\'uovo!','Oink oink!','Chi ha visto il trattore?',...SS({natale:['Il tacchino si è nascosto…','Uova fresche per il panettone!'],inverno:['Il silo è pieno per l\'inverno!','Le galline non escono col freddo!'],primavera:['Si semina!','Pulcini appena nati!'],estate:['Si miete il grano!','Che raccolto quest\'anno!'],autunno:['Vendemmia finita!','Si raccolgono le zucche!']})]);return}
+  if(k==='woodpile'){re(svg,'sway');say(['Toc! Si spacca la legna!','Chi mi aiuta a portarla?',...SS({natale:['Legna per il camino di Natale!','Il ceppo di Natale è pronto!'],inverno:['Stasera camino acceso!','Legna, che freddo!'],primavera:['La legna può riposare.','Meno legna, più sole!'],estate:['Legna per la grigliata!','Chi accende il barbecue?'],autunno:['Legna per l\'inverno!','Si fa scorta prima del freddo!']})]);return}
+  if(k==='ani'){re(b,'hop');say((b.dataset.say||'…').split('|'));return}
   if(curSeason==='natale'&&Math.random()<.25){say(['Buon Natale!','Auguri!','Ho ho ho!']);return}
   if(k==='pine'){re(svg,'sway');const p=document.createElement('span');p.className='roofball pc';b.appendChild(p);setTimeout(()=>p.remove(),2600);setTimeout(()=>say(['Toc!','Ahi, una pigna!','Cri cri…']),600);return}
   if(k==='flag'){re(svg,'wave');say(['Forza Calciomani!','Olè!','Dai dai dai!']);return}
-  if(k==='tri'){re(svg,'ola');say(['Olè!','Forza ragazzi!','Dai che vinciamo!','Arbitro, gli occhiali!','Gooool!']);return}
+  if(k==='tri'){document.querySelectorAll('#strip [data-k=tri] svg').forEach((x,i)=>setTimeout(()=>re(x,'ola'),i*280));const n=fixName,m=fixName();say(['Olè, olè, olè!','Chi non salta un Calciomane è!','Alé alé Calciomani!',`Oh ${m}, oh ${m}!`,`${n()} uno di noi!`,`C'è solo un ${n()}!`,'Po po po po po po po!','Arbitro, gli occhiali!','Gooool!','Forza ragazzi, dai!',...SS({natale:['Jingle bells, il gol arriverà!','Tanti auguri, Calciomani!'],inverno:['Saltiamo per scaldarci!','Sciarpe al cielo!'],primavera:['Primavera di gol!','Che bella serata, forza!'],estate:['Acqua ai giocatori!','Ola rinfrescante!'],autunno:['Piove? Noi cantiamo lo stesso!','Ombrelli al cielo!']})]);return}
   if(k==='kio'){say(curSeason==='estate'?['Gelati! Granite!','Acqua fresca!']:['Panini! Bibite!','Focaccia calda!','Caffè borghetti!']);return}
   if(k==='cot'){for(let i=0;i<4;i++){const p=document.createElement('span');p.className='smoke';p.style.animationDelay=(i*.25)+'s';b.appendChild(p);setTimeout(()=>p.remove(),2200)}say(['Toc toc! Chi è?','Il pane è nel forno!','Chiudete la porta, c\'è corrente!','Zitti, il nonno dorme!']);return}
   if(b.classList.contains('tree')){
@@ -1695,6 +1723,7 @@ function setBaffoHands(){let d=BAFFO_END;if(!d){const [h,mi]=String((C&&C.ora)||
   if(a)a.style.transform='rotate('+(H*30+Mi/2)+'deg)';if(b)b.style.transform='rotate('+(Mi*6)+'deg)'}
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setBaffoHands();setTimeout(tick,20000)})();
 const CHANGELOG=[
+ {v:'2.4',d:'29/12/2026',c:['Strada: macchine alternate, polizia e ambulanza con soste e frasi','DeLorean e Supercar più rare','Frasi di stagione per polizia e ambulanza','Bosco rifatto: strada sterrata, stalla, fattoria, legnaia, trattori','Più casette fungo e frasi nuove per lo gnomo','Stadio: tre tribune con ola e cori, strega vera, corridori nuovi','Decorazioni e frasi di stagione negli altri campi','Immagine formazione: titolo come il logo, Baffo con orologio','Cielo sereno al posto di Sole','Nuova frase sopra la lista presenze']},
  {v:'2.3',d:'29/12/2026',c:['Moduli da scegliere dentro al campo','Riquadro lista al posto di Chi c\'è al campo?','Esempio di lista WhatsApp','Scritte leggibili in modalità notte','Anteprima avatar sempre visibile','Corretta la data letta dalla lista','Nomi veri al posto dei soprannomi','Soprannome in classifica e nel Migliore in campo','Pulsante Condividi la formazione su WhatsApp','In campo maglia e nome col colore della squadra']},
  {v:'2.2',d:'28/12/2026',c:['Pulsante Giocatori riconosciuti sotto la lista','Area riservata: riconoscimento nomi partita per partita','Nomi più precisi: iniziali diverse = persone diverse','Riquadro lista nascosto dopo l\'incolla','Baffo parla da solo, frasi più lunghe','Sagoma anonima per chi non crea l\'avatar','Maglia sempre del colore della squadra','Tolta la frase sugli eroi mancanti','Nuova icona dell\'app']},
  {v:'2.1',d:'25/12/2026',c:['Cheerleader che baciano il Migliore in campo','Pulsante Avanti dopo la festa','Orologio del Baffo con l\'ora di fine partita','Scritta Calciomani sulle cheerleader','Cheerleader che parlano anche nella festa','Nomi veri nell\'area riservata','Piccole correzioni']},
@@ -1765,22 +1794,42 @@ function formSvg(m,photos){
     A.map((id,i)=>tok(id,'A',pa[i][0],pa[i][1])).join('')+B.map((id,i)=>tok(id,'B',pb[i][0],pb[i][1])).join('')
     +`<rect x="22" y="50" width="62" height="17" rx="4" fill="#fff" stroke="#111" stroke-width="1"/><text x="53" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#111">BIANCHI</text><rect x="324" y="50" width="54" height="17" rx="4" fill="#111" stroke="#fff" stroke-width="1"/><text x="351" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">SCURI</text></svg>`);
   const d=fmtD(m.date).replace(/^./,c=>c.toUpperCase()),w=wxOf(m),nP=(m.presenti||[]).length;
-  const RL=(ids,k)=>ids.map((id,i)=>id?((i===0?'Portiere: ':'')+nm(byId(id))):null).filter(Boolean);
+  const RL=(ids,k)=>ids.map((id,i)=>id?((i===0&&role(id)==='Portiere'?'Portiere: ':'')+nm(byId(id))):null).filter(Boolean);
   const la=RL(A,'A'),lb=RL(B,'B'),rows=Math.max(la.length,lb.length,1),LH=48,LT=1150,H=LT+90+rows*LH+90;
-  const col=(x,title,list,bgc,fg)=>`<rect x="${x}" y="${LT}" width="486" height="${70+rows*LH}" rx="22" fill="${bgc}" stroke="#111" stroke-width="5"/><text x="${x+30}" y="${LT+52}" font-size="38" font-weight="700" fill="${fg}" font-family="Arial Black,Arial,sans-serif">${title}</text>`+list.map((t,i)=>`<text x="${x+30}" y="${LT+108+i*LH}" font-size="32" fill="${fg}">${i+1}. ${X(t)}</text>`).join('');
-  const lists=col(36,'BIANCHI · '+formOf(m,'A').slice(2),la,'#ffffff','#111')+col(558,'SCURI · '+formOf(m,'B').slice(2),lb,'#1b1b1b','#fff');
+  const CW=404,col=(x,title,list,bgc,fg)=>`<rect x="${x}" y="${LT}" width="${CW}" height="${70+rows*LH}" rx="22" fill="${bgc}" stroke="#111" stroke-width="5"/><text x="${x+24}" y="${LT+52}" font-size="34" font-weight="700" fill="${fg}" font-family="Arial Black,Arial,sans-serif">${title}</text>`+list.map((t,i)=>{const s=`${i+1}. ${t}`,fs=s.length>24?24:s.length>19?27:30;return `<text x="${x+24}" y="${LT+108+i*LH}" font-size="${fs}" fill="${fg}">${X(s)}</text>`}).join('');
+  const lists=col(30,'BIANCHI · '+formOf(m,'A').slice(2),la,'#ffffff','#111')+col(1080-30-CW,'SCURI · '+formOf(m,'B').slice(2),lb,'#1b1b1b','#fff');
+  /* Baffo con l'orologio tra le due tabelle, con il fumetto */
+  const bx=30+CW+6,bw=1080-2*(30+CW+6),bh=Math.round(bw*352/268),by=LT+Math.max(70,70+rows*LH-bh);
+  const baffo=BAFFO_W.replace(/^<svg class="bw"/,`<svg x="${bx}" y="${by}" width="${bw}" height="${bh}"`)
+    +`<g><rect x="${bx-6}" y="${by-58}" width="${bw+12}" height="52" rx="18" fill="#fff" stroke="#111" stroke-width="4"/><path d="M${bx+bw/2-12} ${by-8} l12 18 l6 -18z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><rect x="${bx+bw/2-14}" y="${by-12}" width="24" height="6" fill="#fff"/><text x="${bx+bw/2}" y="${by-22}" text-anchor="middle" font-size="27" font-weight="700" fill="#111">Puntuali!</text></g>`;
   formSvg.h=H;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" viewBox="0 0 1080 ${H}" font-family="Arial,Helvetica,sans-serif">
 <rect width="1080" height="${H}" fill="#1c7a3a"/><rect width="1080" height="250" fill="#1e88e5"/>
-<text x="48" y="80" font-size="64" font-weight="700" fill="#111" font-family="Arial Black,Arial,sans-serif">CALCIO<tspan fill="#111">MANI</tspan></text><text x="44" y="76" font-size="64" font-weight="700" fill="#fff" font-family="Arial Black,Arial,sans-serif">CALCIO<tspan fill="#e6ff3a">MANI</tspan></text>
+${formTitle()}
 <text x="48" y="140" font-size="40" font-weight="700" fill="#fff">${X(d)} · ore ${X(m.ora||C.ora||'21:30')}</text>
 <text x="48" y="186" font-size="30" fill="#fff">${X(m.campo||C.campo||'')}</text>
-<text x="48" y="228" font-size="28" fill="#dff0ff">${X((wxText(w)?(w.fc?'Previsione: ':'')+wxText(w):'')+(nP?(wxText(w)?'   ·   ':'')+(nP>=LIST_N?'Si gioca: siamo in '+nP:'Siamo in '+nP+' su '+LIST_N):''))}</text>
+<text x="48" y="228" font-size="28" fill="#dff0ff">${X(wxText(w)?(w.fc?'Previsione: ':'')+wxText(w):'')}</text>
 ${field}
 ${lists}
+${baffo}
 <text x="1032" y="${H-34}" text-anchor="end" font-size="28" fill="#fff" opacity=".9">calciomani.github.io</text></svg>`;
 }
-async function formPng(m,photos){
+/* titolo dell'immagine uguale al logo dell'app */
+function formTitle(){
+  const F=formSvg.font?'CMLG':'Arial Black',fs=70,y=88;let w=t=>t.length*fs*.6;
+  try{const c=document.createElement('canvas').getContext('2d');c.font=`${fs}px "${formSvg.font?'Luckiest Guy':'Arial Black'}"`;w=t=>c.measureText(t).width}catch(_){}
+  /* nel logo dell'app il pallone ha un addobbo diverso per stagione (mostrato via CSS): nell'immagine teniamo solo quello di adesso */
+  let ball='';try{const b=$('#logoball').cloneNode(true),ss=($('header.top h1')||{dataset:{}}).dataset.s,keep={natale:'lg-hat',estate:'lg-shades',primavera:'lg-flower',autunno:'lg-leaf',inverno:'lg-beanie'}[ss];
+    b.querySelectorAll('.lg-hat,.lg-shades,.lg-flower,.lg-leaf,.lg-beanie').forEach(g=>{if(!g.classList.contains(keep))g.remove()});ball=b.outerHTML}catch(_){}
+  const goal=($('#logon')||{}).outerHTML||'';
+  const T=(x,t,col)=>`<text x="${x+4}" y="${y+4}" font-size="${fs}" fill="#111" font-family="${F}">${t}</text><text x="${x}" y="${y}" font-size="${fs}" fill="${col}" font-family="${F}">${t}</text>`;
+  let x=44,o='';o+=T(x,'CALCI','#e6ff3a');x+=w('CALCI')+4;
+  const bs=58;o+=ball.replace(/^<svg[^>]*?viewBox="([^"]*)"[^>]*>/,(a,v)=>`<svg x="${x}" y="${y-bs+4}" width="${bs}" height="${bs}" viewBox="${v}">`);x+=bs+4;
+  o+=T(x,'MA','#fff');x+=w('MA')+10;const gw=40,gh=54;o+=goal.replace(/^<svg[^>]*?viewBox="([^"]*)"[^>]*>/,(a,v)=>`<svg x="${x}" y="${y-gh+2}" width="${gw}" height="${gh}" viewBox="${v}">`);x+=gw+6;
+  o+=T(x,'I','#fff');
+  return (formSvg.font?`<style>@font-face{font-family:CMLG;src:url(${formSvg.font}) format("woff2")}</style>`:'')+o}
+async function formFont(){if(formSvg.font!==undefined)return;try{const b=await fetch('fonts/luckiest-guy-latin-400-normal.woff2').then(r=>{if(!r.ok)throw 0;return r.blob()});formSvg.font=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b)})}catch(_){formSvg.font=''}}
+async function formPng(m,photos){await formFont();
   const svg=formSvg(m,photos),H=formSvg.h||1194;const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   try{const img=new Image();img.src=url;await img.decode();
     const c=document.createElement('canvas');c.width=1080;c.height=H;c.getContext('2d').drawImage(img,0,0);
@@ -1973,8 +2022,57 @@ function laneB(cls,S,movers){
 /* ---------- Strada a una corsia: incontri tra le due macchine ---------- */
 const ROAD={anims:[],busy:false,n:0};
 function roadBubble(c,t,ms){if(!c)return;c.querySelectorAll('.bub2').forEach(x=>x.remove());const b=document.createElement('span');b.className='bub2';b.textContent=t;c.appendChild(b);setTimeout(()=>b.remove(),ms||1700);return b}
+/* frasi di stagione per ambulanza (a) e polizia (p); n() = nome di un fisso */
+function roadSeasonSay(k,n){const S=seasonOf(),X={
+  natale:{a:['Troppo panettone, poi non correte!','A Natale si gioca piano, eh!',`${n()}, dopo il cenone hai il fiato corto!`],p:['Controllo spumante: tutto in regola?','Niente botti in campo, intesi?',`Quel ${n()} ha la faccia da Babbo Natale abusivo…`]},
+  inverno:{a:['Occhio al freddo che vi strappate!','Scaldatevi bene, che si gela!',`${n()}, metti la maglia della salute!`],p:['Con questo freddo chi gioca è un eroe.','Attenti al ghiaccio in area!',`${n()}, guanti o senza guanti?`]},
+  primavera:{a:['Allergie? Abbiamo i fazzoletti!','Con la primavera vi rompete di più!',`${n()}, attento ai crampi!`],p:['Giornate lunghe, scuse finite!','Tutti in forma per la prova costume?',`Quel ${n()} si è messo a dieta per l\'estate?`]},
+  estate:{a:['Col caldo ricordatevi di bere!','Acqua, acqua, acqua!',`${n()}, all\'ombra ogni tanto!`],p:['Multa per chi gioca senza crema solare!','Con questo caldo calmi, eh!',`Quel ${n()} è abbronzato o sporco di terra?`]},
+  autunno:{a:['Erba bagnata, scivoloni assicurati!','Ombrello pronto, non si sa mai.',`${n()}, occhio alle foglie che si scivola!`],p:['Castagne a fine partita?','Con la pioggia niente scivolate assassine!',`${n()}, la pioggia non è una scusa!`]}};
+  return ((X[S]||{})[k])||[]}
+const fixName=()=>{let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}return fx.length?pick(fx):'Baffo'};
+const ambSay=()=>{const n=fixName;return ['Sarà meglio fermarci un po\' qui…','Questi vecchietti si rompono sempre!','Prepariamo il ghiaccio, non si sa mai.','Riscaldamento? Nessuno, come sempre…','Stretching, ragazzi, stretching!',`${n()}, occhio al ginocchio!`,`${n()} e la sua caviglia di cristallo…`,`Abbiamo la barella pronta per ${n()}.`,...roadSeasonSay('a',n)]};
+const polSay=()=>{const n=fixName;return [`Quel ${n()} non me la conta giusta…`,`Quel ${n()} non me la conta giusta…`,'Quel Baffo non me la conta giusta…','Questi qui li tengo d\'occhio!','Tutto regolare al campo?','Chi ha parcheggiato in doppia fila?','Occhio ai falli, eh!','Documenti, prego… ah no, è calcetto.','Stasera niente risse, intesi?',...roadSeasonSay('p',n)]};
+/* ---------- Bosco: strada a L tra le case (da destra, poi giù in mezzo alle case): trattori, polizia, ambulanza ---------- */
+const WOOD={q:[],out:false};
+async function woodScene(){
+  const w=document.querySelector('#strip.wood'),V=w&&w.querySelector('#wveh');
+  if(!w||!V||document.hidden||!w.offsetWidth){setTimeout(woodScene,1500);return}
+  const I=V.querySelector('.wvi'),W=w.offsetWidth,H=w.offsetHeight,cx=W/2-22,yl=33-11,at=ms=>new Promise(r=>setTimeout(r,ms));
+  const mv=(x0,y0,x1,y1,dur,ease='linear')=>V.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${x1}px,${y1}px)`}],{duration:dur,easing:ease,fill:'forwards'}).finished.catch(()=>{});
+  const rot=(a,b,dur)=>I.animate([{transform:`rotate(${a}deg)`},{transform:`rotate(${b}deg)`}],{duration:dur,fill:'forwards'}).finished.catch(()=>{});
+  if(!WOOD.q.length){const sp=['pol','amb'].sort(()=>Math.random()-.5);WOOD.q=['tr1',sp[0],'tr2',sp[1]]}
+  const kd=WOOD.q.shift(),sp=kd==='pol'||kd==='amb';
+  I.innerHTML=kd==='pol'?polSvg:kd==='amb'?ambSvg:tracSvg(kd==='tr1'?'#2e8b3a':'#c8322b');V.style.visibility='visible';
+  try{
+    if(sp||!WOOD.out){
+      /* arriva da destra, (soste), gira e scende in mezzo alle case */
+      rot(180,180,10);
+      if(sp){const pool=[...new Set(kd==='pol'?polSay():ambSay())].sort(()=>Math.random()-.5);let x=W+10,k=0;
+        for(const p of [W*.86-22,W*.66-22]){await mv(x,yl,p,yl,x>W?2400:1600,x>W?'ease-out':'ease-in-out');x=p;
+          for(let i=0;i<2;i++){roadBubble(V,pool[k++%pool.length],2100);await at(2200)}}
+        await mv(x,yl,cx+10,yl,1500,'ease-in')}
+      else{const tb=Math.random()<.5;await mv(W+10,yl,(W+cx)/2,yl,2600);if(tb)roadBubble(V,pick(['Brum brum…','Fate largo, arriva il trattore!','Chi ha visto il mio fieno?','Piano piano si arriva!',...({natale:['Porto l\'albero di Natale!','Trattore addobbato, avete visto?'],inverno:['Spazzo la neve dalla strada!','Brr, anche il motore ha freddo!'],primavera:['Si va ad arare!','Semina in corso!'],estate:['Raccolto finito, ora calcetto!','Porto le balle di fieno!'],autunno:['Vendemmia, si torna in cantina!','Porto le zucche al mercato!']}[seasonOf()]||[])]),2100);await mv((W+cx)/2,yl,cx+10,yl,2400)}
+      await Promise.all([mv(cx+10,yl,cx,yl+10,700),rot(180,90,700)]);
+      await mv(cx,yl+10,cx,H+12,sp?2200:4200);
+    }else{
+      /* sale dal basso tra le case, gira e va via a destra */
+      rot(-90,-90,10);await mv(cx,H+12,cx,yl+10,4200);
+      await Promise.all([mv(cx,yl+10,cx+10,yl,700),rot(-90,0,700)]);
+      await mv(cx+10,yl,W+12,yl,4600);
+    }
+    if(!sp)WOOD.out=!WOOD.out;
+  }catch(_){}
+  V.style.visibility='hidden';V.getAnimations().forEach(a=>a.cancel());I.getAnimations().forEach(a=>a.cancel());
+  setTimeout(woodScene,2500+Math.random()*2000);
+}
+setTimeout(woodScene,3000);
+/* Stadio: ogni tanto un corridore dice qualcosa, anche di stagione */
+(function runTalk(){setTimeout(()=>{try{const t=document.querySelector('#road.track');if(t&&!document.hidden&&t.offsetWidth){const W=t.getBoundingClientRect(),rs=[...t.querySelectorAll('.car')].filter(c=>{const r=c.getBoundingClientRect();return r.left>W.left+10&&r.right<W.right-10&&!c.querySelector('.bub2')});
+  if(rs.length){const S=seasonOf(),X={natale:['Smaltisco il panettone!','Corro verso il cenone!','Ho ho ho, che fiatone!'],inverno:['Corro per scaldarmi!','Ho le orecchie ghiacciate!','Che freddo, ultimo giro!'],primavera:['Etciù! Ma corro lo stesso!','Allenamento per la prova costume!','Che bella serata per correre!'],estate:['Acqua, acqua!','Che caldo, ultimo giro!','Chi ha la borraccia?'],autunno:['Attenti alle foglie!','Corro tra le pozzanghere!','Che vento contro!']}[S]||[];
+    roadBubble(pick(rs),pick(['Fiuuu!','Ultimo giro!','Allenamento!','Ciao ragazzi!','Fate passare!','Bip bip! Ah no, non sono una macchina.','Chi arriva ultimo paga la birra!','Forza Calciomani!',...X,...X]),2200)}}}catch(_){}runTalk()},5000+Math.random()*4000)})();
 /* due soste in punti diversi della strada, due frasi a sosta, nuvoletta sopra */
-async function roadStops(J,a0,a1,W,cw,lines,run,at){const pts=J===a0||a0<a1?[W*.28,W*.62]:[W*.62,W*.28],pool=lines.slice().sort(()=>Math.random()-.5);let x=a0,k=0;
+async function roadStops(J,a0,a1,W,cw,lines,run,at){const pts=J===a0||a0<a1?[W*.28,W*.62]:[W*.62,W*.28],pool=[...new Set(lines)].sort(()=>Math.random()-.5);let x=a0,k=0;
   for(const p of pts){const t=p-cw/2;await run(J,[{transform:`translateX(${x}px)`},{transform:`translateX(${t}px)`}],x===a0?2600:1700,x===a0?'ease-out':'ease-in-out');x=t;
     for(let i=0;i<2;i++){const b=roadBubble(J,pool[k++%pool.length],2100);if(b){b.style.top='-24px';b.style.bottom='auto'}await at(2200)}}
   await run(J,[{transform:`translateX(${x}px)`},{transform:`translateX(${a1}px)`}],2600,'ease-in')}
@@ -1996,14 +2094,12 @@ async function roadScene(){
   if(kind==='amb'){
     /* ambulanza: due soste davanti al campo, "non si sa mai" */
     const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR;J.classList.add('jumper');J.innerHTML=ambSvg;
-    let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}const n=()=>fx.length?pick(fx):'Baffo';
-    await roadStops(J,a0,a1,W,cw,['Sarà meglio fermarci un po\' qui…','Questi vecchietti si rompono sempre!','Prepariamo il ghiaccio, non si sa mai.','Riscaldamento? Nessuno, come sempre…','Stretching, ragazzi, stretching!',`${n()}, occhio al ginocchio!`,`${n()} e la sua caviglia di cristallo…`,`Abbiamo la barella pronta per ${n()}.`],run,at);
+    await roadStops(J,a0,a1,W,cw,ambSay(),run,at);
     J.innerHTML=jOrig;J.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
   }else if(kind==='pol'){
     /* pattuglia: due soste davanti al campo, dice la sua e riparte */
     const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR;J.classList.add('jumper');J.innerHTML=polSvg;
-    let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}const sosp=()=>fx.length?pick(fx):'Baffo';
-    await roadStops(J,a0,a1,W,cw,[`Quel ${sosp()} non me la conta giusta…`,`Quel ${sosp()} non me la conta giusta…`,'Quel Baffo non me la conta giusta…','Questi qui li tengo d\'occhio!','Tutto regolare al campo?','Chi ha parcheggiato in doppia fila?','Occhio ai falli, eh!','Documenti, prego… ah no, è calcetto.','Stasera niente risse, intesi?'],run,at);
+    await roadStops(J,a0,a1,W,cw,polSay(),run,at);
     J.innerHTML=jOrig;J.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
   }else if(kind==='pass'){
     ROAD.ps=!ROAD.ps;const J=ROAD.ps?R:L;
@@ -2058,6 +2154,7 @@ async function roadScene(){
 setTimeout(roadScene,4000);
 const mover=(dir,dur,delay,svg,say,fx,lab)=>`<button class="car ${dir}" style="animation-duration:${dur}s;animation-delay:${delay}s" data-say="${esc(say)}" data-fx="${fx}" aria-label="${lab}">${svg}</button>`;
 const towSvg=c=>`<svg viewBox="0 0 66 22"><rect x="2.5" y="3" width="41" height="16" rx="2" fill="#6b6f75" stroke="#111" stroke-width="1.1"/><rect x="2.5" y="3" width="4" height="16" fill="#f2c230"/><path d="M2.5 6 l4 -3 M2.5 11 l4 -4 M2.5 16 l4 -4 M3.5 19 l3 -3" stroke="#111" stroke-width="1.2"/><rect x="7" y="9.4" width="31" height="3.2" rx="1" fill="#a7abb0" stroke="#111" stroke-width=".7"/><path class="hk" d="M7 11 h-4.5" stroke="#111" stroke-width="1.2"/><circle class="hk" cx="2.2" cy="11" r="1.6" fill="none" stroke="#111" stroke-width="1.1"/><rect x="42" y="2" width="23" height="18" rx="5" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="56" y="4" width="6" height="14" rx="2" fill="#9fc3df"/><rect x="45" y="3.5" width="10" height="15" rx="2" fill="${c}" stroke="#0003"/><rect x="48.4" y="2.2" width="3.2" height="17.6" rx="1.2" fill="#333"/><circle class="bk1" cx="50" cy="4.6" r="1.8" fill="#ff9a1a"/><circle class="bk2" cx="50" cy="17.4" r="1.8" fill="#ff9a1a"/><rect x="62.5" y="4" width="2.2" height="4" rx="1" fill="#f3f0c8"/><rect x="62.5" y="14" width="2.2" height="4" rx="1" fill="#f3f0c8"/></svg>`;
+const tracSvg=c=>`<svg viewBox="0 0 44 22"><rect x="3" y="0" width="13" height="4.5" rx="1.2" fill="#222"/><rect x="3" y="17.5" width="13" height="4.5" rx="1.2" fill="#222"/><rect x="30" y="2" width="8" height="3.2" rx="1" fill="#222"/><rect x="30" y="16.8" width="8" height="3.2" rx="1" fill="#222"/><rect x="7" y="5" width="34" height="12" rx="3" fill="${c}" stroke="#111" stroke-width="1.1"/><rect x="5" y="3.8" width="14" height="14.4" rx="2" fill="#eee" stroke="#111" stroke-width="1"/><path d="M24 7 v8 M28 7 v8 M32 7 v8" stroke="#0004" stroke-width="1.2"/><circle cx="21.5" cy="8" r="1.6" fill="#333"/><rect x="40" y="6" width="2" height="3" fill="#ffe9a8"/><rect x="40" y="13" width="2" height="3" fill="#ffe9a8"/><rect x="0" y="9.5" width="4" height="3" fill="#555"/></svg>`;
 const ambSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="4" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M1.6 4.5 H42.4 M1.6 17.5 H42.4" stroke="#ef7d22" stroke-width="2"/><rect x="9" y="8.5" width="9" height="5" fill="#d5392c"/><rect x="11" y="6.5" width="5" height="9" fill="#d5392c"/><rect x="32" y="5" width="7" height="12" rx="2" fill="#9fc3df"/><rect class="sirB" x="26" y="5" width="3.5" height="5" rx="1" fill="#1e5bff"/><rect class="sirR" x="26" y="12" width="3.5" height="5" rx="1" fill="#1e5bff"/><rect x="40.5" y="4" width="2" height="3.5" fill="#f3f0c8"/><rect x="40.5" y="14.5" width="2" height="3.5" fill="#f3f0c8"/></svg>`;
 const polSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#f4f4f4" stroke="#111" stroke-width="1.2"/><path d="M1.6 11 H42.4" stroke="#1d4fa8" stroke-width="3"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="16" y="4" width="8" height="14" rx="2" fill="#e9e9e9" stroke="#999" stroke-width=".5"/><rect class="sirB" x="18" y="5" width="4" height="5.5" rx="1" fill="#1e5bff"/><rect class="sirR" x="18" y="11.5" width="4" height="5.5" rx="1" fill="#ff2a2a"/><rect x="40" y="4" width="2.2" height="4" rx="1" fill="#f3f0c8"/><rect x="40" y="14" width="2.2" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 const dmcSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2.5" width="42" height="17" rx="3.5" fill="#c7ccd1" stroke="#111" stroke-width="1.2"/><path d="M3 5 v12" stroke="#555" stroke-width=".6"/><g stroke="#333" stroke-width=".9"><path d="M4.5 6.5 h6"/><path d="M4.5 9 h6"/><path d="M4.5 11.5 h6"/><path d="M4.5 14 h6"/><path d="M4.5 16.5 h6"/></g><rect x="13" y="5" width="11" height="12" rx="1.5" fill="#aeb4ba" stroke="#666" stroke-width=".5"/><path d="M13 11 h11" stroke="#666" stroke-width=".5"/><rect x="24.5" y="4.5" width="6" height="13" rx="1.5" fill="#2f3b47"/><path d="M33 4 l7 1.5 M33 18 l7 -1.5" stroke="#888" stroke-width=".6"/><rect x="40.5" y="4" width="2" height="3.5" fill="#f3f0c8"/><rect x="40.5" y="14.5" width="2" height="3.5" fill="#f3f0c8"/><circle cx="18.5" cy="11" r="1.6" fill="#6ff" class="flux"/></svg>`;
@@ -2111,10 +2208,14 @@ ${S==='autunno'?`<path d="M8 4 l3 -3 l3 3 l-3 3z M34 0 l3 -3 l3 3 l-3 3z" fill="
 
 bosco:{id:'bosco',who:'Gnomo Ugo',g0:'#3e9a49',g1:'#48a955',bot:[262,29.5],
   btn:'left:40%;right:auto;top:0;width:10%;height:14%',bub:'left:20%;right:auto;top:-2%',rx:'55%',
-  lines:['Chi calpesta i miei funghi?','Silenzio, il bosco dorme!','Hm hm!','Un nano non corre: cammina.','Questo campo è magico, sai?','Le mie ghiande!'],
+  lines:['Chi calpesta i miei funghi?','Silenzio, il bosco dorme!','Un nano non corre: cammina.','Questo campo è magico, sai?','Il pallone è finito tra i miei funghi!','Attenti alle radici, si inciampa!','Gioco anch\'io: basso ma veloce!','Faccio il tifo per chi perde.','Chi tira fuori la palla va a prenderla nel bosco!'],
+  seas:{natale:['Ho preparato i biscotti per Babbo Natale!','Il mio cappello è rosso tutto l\'anno, eh!','Funghi e panettone, che cena!'],inverno:['Brr, anche i funghi hanno freddo!','Il bosco sotto la neve è magico.','Chi mi presta una sciarpa?'],primavera:['Spuntano i funghi nuovi!','Etciù! Troppi fiori!','Le api ronzano, voi correte!'],estate:['Si sta bene all\'ombra del fungo!','Lucciole stasera, che spettacolo!','Bevete, che fa caldo!'],autunno:['Stagione di funghi, non calpestateli!','Quante foglie da spazzare!','Castagne arrosto dopo la partita?']},
   deco:S=>{const snow=S==='natale';const pine=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-1.5" y="22" width="3" height="6" fill="#6b4423"/><path d="M0 0 L9 12 L5 12 L12 22 L-12 22 L-5 12 L-9 12Z" fill="${S==='autunno'?'#2f6b2f':'#1f5a2e'}" stroke="#123" stroke-width=".6"/>${snow?'<path d="M0 0 L4 5 L-4 5Z M-6 11 L6 11 L5 13 L-5 13Z M-10 21 L10 21 L9 22.5 L-9 22.5Z" fill="#fff"/>':''}${S==='primavera'?'<circle cx="-4" cy="17" r="1.6" fill="#ff7eb6"/><circle cx="5" cy="15" r="1.6" fill="#ffe14d"/>':''}</g>`;
     const capC=S==='inverno'?'#b0362c':'#d5392c';
-    return pine(346,6,1.15)+pine(370,10,1)+pine(392,4,.9)+
+    const mush=(x,y,sc,cap)=>`<g transform="translate(${x} ${y}) scale(${sc})">`+(`<rect x="12" y="20" width="30" height="20" rx="3" fill="#f3e6c8" stroke="#111" stroke-width="1"/><path d="M22 40 v-11 a5 5 0 0 1 10 0 v11z" fill="#7a4a26" stroke="#111" stroke-width=".8"/><circle cx="36" cy="27" r="3" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width=".8"/><path d="M0 22 Q4 0 27 0 Q50 0 54 22 Q27 26 0 22Z" fill="${capC}" stroke="#111" stroke-width="1"/><circle cx="14" cy="12" r="3.5" fill="#fff"/><circle cx="30" cy="6" r="3" fill="#fff"/><circle cx="42" cy="14" r="3.5" fill="#fff"/><circle cx="24" cy="17" r="2.2" fill="#fff"/>
+${snow?`<path d="M3 14 Q8 -1 27 -1 Q46 -1 51 14 Q44 9 36 11 Q27 6 18 11 Q10 8 3 14Z" fill="#fff"/>`+Array.from({length:6},(_,i)=>`<circle class="xl" cx="${6+i*8.5}" cy="${23-Math.abs(2.5-i)*.6}" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}
+${S==='primavera'?'<circle cx="6" cy="40" r="2" fill="#ff7eb6"/><circle cx="48" cy="40" r="2" fill="#c58bff"/><circle cx="52" cy="38" r="2" fill="#ffe14d"/>':''}${S==='autunno'?'<path d="M4 38 l3 -3 l3 3 l-3 3z M46 37 l3 -3 l3 3 l-3 3z" fill="#e07b24"/>':''}`).split(capC).join(cap)+`</g>`;
+    return pine(346,6,1.15)+pine(370,10,1)+pine(392,4,.9)+mush(14,18,.62,'#e07b24')+mush(222,12,.78,'#a8432c')+mush(290,20,.56,'#c0392b')+
 `<g transform="translate(108 2)"><rect x="12" y="20" width="30" height="20" rx="3" fill="#f3e6c8" stroke="#111" stroke-width="1"/><path d="M22 40 v-11 a5 5 0 0 1 10 0 v11z" fill="#7a4a26" stroke="#111" stroke-width=".8"/><circle cx="36" cy="27" r="3" fill="${S==='natale'?'#ffe9a8':'#cfe3f2'}" stroke="#111" stroke-width=".8"/><path d="M0 22 Q4 0 27 0 Q50 0 54 22 Q27 26 0 22Z" fill="${capC}" stroke="#111" stroke-width="1"/><circle cx="14" cy="12" r="3.5" fill="#fff"/><circle cx="30" cy="6" r="3" fill="#fff"/><circle cx="42" cy="14" r="3.5" fill="#fff"/><circle cx="24" cy="17" r="2.2" fill="#fff"/>
 ${snow?`<path d="M3 14 Q8 -1 27 -1 Q46 -1 51 14 Q44 9 36 11 Q27 6 18 11 Q10 8 3 14Z" fill="#fff"/>`+Array.from({length:6},(_,i)=>`<circle class="xl" cx="${6+i*8.5}" cy="${23-Math.abs(2.5-i)*.6}" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}
 ${S==='primavera'?'<circle cx="6" cy="40" r="2" fill="#ff7eb6"/><circle cx="48" cy="40" r="2" fill="#c58bff"/><circle cx="52" cy="38" r="2" fill="#ffe14d"/>':''}${S==='autunno'?'<path d="M4 38 l3 -3 l3 3 l-3 3z M46 37 l3 -3 l3 3 l-3 3z" fill="#e07b24"/>':''}</g>
@@ -2125,26 +2226,56 @@ ${S==='primavera'?'<circle cx="6" cy="40" r="2" fill="#ff7eb6"/><circle cx="48" 
     const fox=`<svg viewBox="0 0 44 22"><path d="M2 12 Q8 6 14 12" stroke="#e07b24" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="3" cy="12" r="2.4" fill="#fff"/><ellipse cx="23" cy="13" rx="10" ry="5.5" fill="#e07b24" stroke="#111" stroke-width=".8"/><path d="M31 9 L41 13 L31 16Z" fill="#e07b24" stroke="#111" stroke-width=".8"/><path d="M32 9 l1 -5 l3 5z" fill="#e07b24" stroke="#111" stroke-width=".6"/><circle cx="35" cy="12" r=".8" fill="#111"/><path d="M18 18v4M28 18v4" stroke="#333" stroke-width="2"/></svg>`;
     const cot=(roof,wall)=>bldB(S,roof,wall,'<rect x="44" y="20" width="8" height="10" fill="#6d4c33" stroke="#222" stroke-width="1"/><path d="M6 35 H62" stroke="#5a3a1a" stroke-width="1.5"/>','cot','Casetta');
     const pineB=`<button class="tree" data-k="pine" aria-label="Pino"><svg viewBox="0 0 50 50"><circle cx="27" cy="27" r="19" fill="#000" opacity=".25"/><path d="M25 4 L30 17 L44 15 L34 25 L42 39 L27 33 L19 46 L18 31 L4 30 L15 22 L9 8 L21 15Z" fill="#1f5a2e" stroke="#123" stroke-width=".8"/><circle cx="25" cy="25" r="5" fill="#2f7d3b"/>${S==='natale'?'<g fill="#fff"><circle cx="25" cy="6" r="2.2"/><circle cx="42" cy="16" r="2"/><circle cx="41" cy="38" r="2"/><circle cx="19" cy="44" r="2"/><circle cx="5" cy="30" r="2"/><circle cx="10" cy="9" r="2"/></g>':''}${S==='primavera'?'<circle cx="25" cy="25" r="2" fill="#ffe14d"/>':''}</svg></button>`;
-    return laneB('trail',S,mover('r',11,0,rab,'Squit!|Hop hop!|Carote?','hop','Coniglio')+mover('r',14,-7,hog,'Pff pff!|Zzz…','hop','Riccio')+mover('l',10,-3,fox,'Hai visto una gallina?|Grrr…','hop','Volpe'))
-      +`<div class="strip meadow" id="strip">`+cot('#7a4a26','#e8d2a6')+pineB+treeB(S)+cot('#5e6b3a','#efe0bd')+pineB+cot('#8a3b2a','#e3c99a')+`</div>`}},
+    const ASEAS={Coniglio:{natale:'Ho trovato una carota sotto l\'albero!|Buon Natale dal coniglio!',inverno:'Brr, che freddo nella tana!|La neve mi fa il solletico!',primavera:'Quanti fiori da mangiare!|Hop hop, è primavera!',estate:'Che caldo, cerco l\'ombra!|Carote fresche, per favore!',autunno:'Faccio scorta per l\'inverno!|Le foglie scricchiolano!'},
+      Riccio:{natale:'Sono pronto al letargo… dopo il panettone.|Zzz… svegliatemi a primavera.',inverno:'Zzz… sono in letargo!|Shh, dormo fino a marzo!',primavera:'Mi sono appena svegliato!|Ho una fame da riccio!',estate:'Cerco lumachine al fresco.|Che bella serata!',autunno:'Mi preparo il letto di foglie.|Quante mele cadute!'},
+      Volpe:{natale:'Il pollo di Natale l\'ho già visto…|Una volpe a Natale? Furba!',inverno:'La mia coda è la mia sciarpa!|Orme nella neve: le mie!',primavera:'Ci sono i pulcini nella fattoria…|Bella stagione per cacciare!',estate:'Di notte si sta freschi.|Chi ha lasciato aperto il pollaio?',autunno:'Il mio colore è di moda!|Mi mimetizzo tra le foglie!'}};
+    const ani=(svg,say,lab,st)=>`<button class="wani" data-k="ani" data-say="${esc(say+'|'+((ASEAS[lab]||{})[S]||''))}" aria-label="${lab}" style="${st}">${svg}</button>`;
+    const PTS=[['6%',30],['18%',62],['30%',22],['4%',82],['24%',80],['38%',48],['10%',100],['33%',104],['58%',112],['88%',114],['74%',112]];
+    const sdeco=PTS.map(([l,t],i)=>S==='primavera'?`<i class="wfl" style="left:${l};top:${t}px;--c:${['#ff7eb6','#ffe14d','#c58bff','#fff'][i%4]}"></i>`:S==='autunno'?`<i class="wlf" style="left:${l};top:${t}px;transform:rotate(${i*47}deg);--c:${['#e07b24','#c8322b','#e0a224'][i%3]}"></i>`:S==='estate'?(i%3===0?`<i class="wbf" style="left:${l};top:${t}px;animation-delay:${i*.3}s"></i>`:`<i class="wfl" style="left:${l};top:${t}px;--c:#ffd34d"></i>`):(S==='inverno'||S==='natale')?`<i class="wsn" style="left:${l};top:${t}px;width:${14+(i%3)*6}px"></i>`:'').join('');
+    const grass=(l,t,sc)=>`<i class="wgr" style="left:${l};top:${t}px;transform:scale(${sc})"></i>`;
+    const bush=(l,t,w)=>`<button class="tree wbush" style="left:${l};top:${t}px;width:${w}px" aria-label="Cespuglio">${treeB(S).replace(/^<button[^>]*>|<\/button>$/g,'')}</button>`;
+    const pin=(l,t,w)=>pineB.replace('<button class="tree"',`<button class="tree wpine" style="left:${l};top:${t}px;width:${w}px"`);
+    const wc=(st,c)=>`<div class="wc" style="${st}">${c}</div>`;
+    const sn=S==='natale',lights=(y,x0,n,dx)=>sn?Array.from({length:n},(_,i)=>`<circle class="xl" cx="${x0+i*dx}" cy="${y}" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):'';
+    /* stalla vista dall'alto: tetto a due falde, colmo al centro */
+    const barn=`<button class="bld" data-k="barn" aria-label="Stalla"><svg viewBox="0 0 64 60"><rect x="7" y="9" width="56" height="44" rx="2" fill="#000" opacity=".22"/><rect x="4" y="6" width="56" height="22" fill="#c03a2e" stroke="#222" stroke-width="1.2"/><rect x="4" y="28" width="56" height="22" fill="#9c2a21" stroke="#222" stroke-width="1.2"/>${Array.from({length:8},(_,i)=>`<path d="M${10+i*7} 7 V49" stroke="#0002" stroke-width="1.2"/>`).join('')}<path d="M4 28 H60" stroke="#5a1c15" stroke-width="2.2"/>${sn?'<rect x="5" y="7" width="54" height="20" fill="#fff" opacity=".85"/>':''}${lights(51.5,8,8,7)}</svg></button>`;
+    /* fattoria vista dall'alto: tetto a padiglione + silo rotondo */
+    const farm=`<button class="bld" data-k="farm" aria-label="Fattoria"><svg viewBox="0 0 64 60"><rect x="7" y="17" width="34" height="32" fill="#000" opacity=".22"/><circle cx="52" cy="33" r="11" fill="#000" opacity=".22"/><rect x="4" y="14" width="34" height="32" fill="#9a6633" stroke="#222" stroke-width="1.2"/><path d="M4 14 L15 30 L4 46 M38 14 L27 30 L38 46 M15 30 H27" stroke="#5e3b17" stroke-width="1.2" fill="none"/><rect x="29" y="17" width="5" height="5" fill="#7a3a26" stroke="#222" stroke-width=".7"/>${sn?'<path d="M4 14 L15 30 H27 L38 14Z" fill="#fff" opacity=".85"/>':''}<circle cx="49" cy="30" r="10.5" fill="#b9bec4" stroke="#222" stroke-width="1.2"/><circle cx="49" cy="30" r="7" fill="none" stroke="#8b9096" stroke-width="1.2"/><circle cx="49" cy="30" r="3" fill="#d5392c" stroke="#222" stroke-width=".8"/>${sn?'<circle cx="49" cy="30" r="6" fill="#fff" opacity=".8"/>':''}</svg></button>`;
+    /* legnaia: solo i tronchi accatastati visti dall'alto */
+    const pile=`<button class="bld" data-k="woodpile" aria-label="Legnaia"><svg viewBox="0 0 64 60"><rect x="8" y="12" width="52" height="38" rx="4" fill="#000" opacity=".2"/>${[0,1,2,3,4].map(r=>[0,1].map(c=>{const x=6+c*27+(r%2)*3,y=10+r*7.4;return `<rect x="${x}" y="${y}" width="25" height="6.2" rx="3.1" fill="#a8723f" stroke="#5e3b17" stroke-width=".9"/><ellipse cx="${x+22}" cy="${y+3.1}" rx="2.3" ry="2.6" fill="#e0b27a" stroke="#5e3b17" stroke-width=".6"/>`}).join('')).join('')}${sn?'<path d="M6 10 h52 v4 q-26 3 -52 0z" fill="#fff" opacity=".9"/>':''}</svg></button>`;
+    return `<div class="wood ${S}" id="strip"><div class="wroad L1"></div><div class="wroad L2"></div><div class="wroad L3"></div>`
+      +pin('1%',-2,40)+pin('12%',-8,32)+pin('3%',92,28)+pin('35%',30,26)+pin('0%',50,28)+bush('13%',40,28)+bush('36%',0,26)+bush('26%',98,22)+bush('31%',64,20)
+      +sdeco+grass('9%',34,1)+grass('28%',36,.8)+grass('22%',108,1)+grass('12%',110,.9)+grass('38%',106,.8)+grass('20%',84,.9)+grass('10%',72,.8)
+      +ani(rab,'Squit!|Hop hop!|Carote?|Chi ha visto le mie carote?','Coniglio','left:5%;top:64px')+ani(hog,'Pff pff!|Zzz…|Non toccatemi, pungo!','Riccio','left:13%;top:90px')+ani(fox,'Hai visto una gallina?|Grrr…|Shh, sto cacciando!','Volpe','left:22%;top:10px')
+      +wc('right:calc(50% + 22px);top:64px;width:66px',pile)+wc('left:calc(50% + 22px);top:58px;width:68px',barn)+wc('right:4px;top:58px;width:68px',farm)
+      +`<div class="wveh" id="wveh"><span class="wvi"></span></div></div>`}},
 
 stadio:{id:'stadio',who:'Strega Nocciola',g0:'#145a2a',g1:'#176631',bot:[262,29.5],
   around:`<rect width="400" height="320" fill="#b84a32"/><g stroke="#fff" stroke-width=".8" opacity=".75"><path d="M0 11H400M0 22H400M3.5 34V320M7 34V320M393 34V320M396.5 34V320"/></g>`,
   btn:'left:29%;right:auto;top:0;width:13%;height:14%',bub:'left:44%;right:auto;top:-2%',rx:'40%',
-  lines:['Abracadabra!','Ti trasformo in rospo!','Il pallone l\'ho stregato io!','Hihihi!','Niente fuorigioco: è magia!','Chi tocca la mia scopa?'],
-  deco:S=>{const hat=S==='natale'?'#d5392c':'#2b1d3a';
-    return `<g transform="translate(300 2)"><path d="M0 12 L96 6 L96 10 L0 16Z" fill="#3c3f44" stroke="#111" stroke-width=".8"/><path d="M2 16 H94 V36 H2Z" fill="#9aa0a6" stroke="#111" stroke-width=".8"/><path d="M2 22 H94 M2 28 H94" stroke="#6d7379" stroke-width="1"/>${[19,25,31].map((y,r)=>Array.from({length:12},(_,i)=>`<circle cx="${7+i*7.6+(r%2)*3}" cy="${y}" r="2.3" fill="${['#e6ff3a','#1e88e5','#d5392c','#fff','#ff9f1c'][(i+r*2)%5]}"/>`).join('')).join('')}
-${S==='natale'?`<path d="M-1 12 L96 5 L97 9 Q80 12 66 9 Q50 13 36 10 Q18 14 -1 15Z" fill="#fff"/>`+Array.from({length:10},(_,i)=>`<circle class="xl" cx="${4+i*9.6}" cy="${15.5-i*.6}" r="1.5" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}${S==='estate'?'<path d="M10 5 l6 -4 l6 4z M60 2 l6 -4 l6 4z" fill="#ffd34d" stroke="#111" stroke-width=".5"/>':''}</g>
-<g transform="translate(120 4)"><g class="fly"><path d="M-6 22 L4 25 L-6 28 Z M-7 25 h11" fill="#c9a24a" stroke="#7a5a1a" stroke-width=".8"/><path d="M2 25 L44 21" stroke="#8b5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M14 24.5 L22 10 L30 23.5Z" fill="${S==='primavera'?'#8a5bd0':'#6a3fa0'}" stroke="#111" stroke-width=".8"/><path d="M20 24 l-2 7 M26 23.5 l2 7" stroke="#111" stroke-width="1.6"/><path d="M17 8 q-3 6 -2 11 M27 8 q3 6 2 11" stroke="#e0702a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="8" r="5" fill="#f2c9a0" stroke="#111" stroke-width=".8"/><circle cx="20.2" cy="7.5" r=".8" fill="#111"/><circle cx="23.8" cy="7.5" r=".8" fill="#111"/><path d="M20.5 10 q1.5 1.3 3 0" stroke="#111" stroke-width=".7" fill="none"/><ellipse cx="22" cy="4" rx="9" ry="1.8" fill="${hat}" stroke="#111" stroke-width=".6"/><path d="M17.5 4 L23 -11 L26.5 4Z" fill="${hat}" stroke="#111" stroke-width=".6"/>${S==='natale'?'<ellipse cx="22" cy="4" rx="9" ry="1.4" fill="#fff"/><circle cx="23" cy="-11" r="2" fill="#fff"/>':'<rect x="18.5" y="1" width="7" height="1.6" fill="#e6ff3a"/>'}${S==='estate'?acc(S,22,8,5):''}${S==='inverno'?acc(S,22,8,5):''}${S==='primavera'?acc(S,22,8,5):''}${S==='autunno'?acc(S,22,8,5):''}</g></g>`},
+  lines:['Abracadabra!','Ti trasformo in rospo!','Il pallone l\'ho stregato io!','Hihihi!','Niente fuorigioco: è magia!','Chi tocca la mia scopa?','Una pozione per segnare? Costa cara!','Il portiere l\'ho reso invisibile!'],
+  seas:{natale:['Altro che Befana: io sono una strega vera!','Un incantesimo per il panettone!','Babbo Natale? Gli ho stregato le renne!'],inverno:['Il mio pentolone tiene al caldo!','Brr, la scopa gela!','Pozione contro il raffreddore, chi la vuole?'],primavera:['Raccolgo erbe magiche per le pozioni!','Pozione antiallergica, gratis!','Volo basso: ci sono le rondini!'],estate:['Pozione rinfrescante per tutti!','Con questo caldo la scopa non decolla!','Un incantesimo contro le zanzare!'],autunno:['Zucche, ragni e pipistrelli: la mia stagione!','Volo tra le foglie che cadono!','Pozione di castagne, chi ne vuole?']},
+  deco:S=>{const hat='#2b1d3a';
+    return `<g transform="translate(300 2)"><path d="M2 6 H94 V36 H2Z" fill="#9aa0a6" stroke="#111" stroke-width=".8"/><path d="M2 16 H94 M2 22 H94 M2 28 H94" stroke="#6d7379" stroke-width="1"/>${[13,19,25,31].map((y,r)=>Array.from({length:12},(_,i)=>`<circle cx="${7+i*7.6+(r%2)*3}" cy="${y}" r="2.3" fill="${['#e6ff3a','#1e88e5','#d5392c','#fff','#ff9f1c'][(i+r*2)%5]}"/>`).join('')).join('')}
+${S==='natale'?Array.from({length:10},(_,i)=>`<circle class="xl" cx="${6+i*9.4}" cy="7.5" r="1.5" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}${S==='estate'?'<path d="M10 5 l6 -4 l6 4z M60 2 l6 -4 l6 4z" fill="#ffd34d" stroke="#111" stroke-width=".5"/>':''}</g>
+<g transform="translate(120 4)"><g class="fly"><path d="M-6 22 L4 25 L-6 28 Z M-7 25 h11" fill="#c9a24a" stroke="#7a5a1a" stroke-width=".8"/><path d="M2 25 L44 21" stroke="#8b5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M14 24.5 L22 10 L30 23.5Z" fill="${S==='primavera'?'#8a5bd0':'#6a3fa0'}" stroke="#111" stroke-width=".8"/><path d="M20 24 l-2 7 M26 23.5 l2 7" stroke="#111" stroke-width="1.6"/><path d="M17 8 q-3 6 -2 11 M27 8 q3 6 2 11" stroke="#e0702a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="8" r="5" fill="#f2c9a0" stroke="#111" stroke-width=".8"/><circle cx="20.2" cy="7.5" r=".8" fill="#111"/><circle cx="23.8" cy="7.5" r=".8" fill="#111"/><path d="M20.5 10 q1.5 1.3 3 0" stroke="#111" stroke-width=".7" fill="none"/><ellipse cx="22" cy="4" rx="9" ry="1.8" fill="${hat}" stroke="#111" stroke-width=".6"/><path d="M17.5 4 L23 -11 L26.5 4Z" fill="${hat}" stroke="#111" stroke-width=".6"/><rect x="18.5" y="1" width="7" height="1.6" fill="#e6ff3a"/>${S==='estate'?acc(S,22,8,5):''}${S==='inverno'?acc(S,22,8,5):''}${S==='primavera'?acc(S,22,8,5):''}${S==='autunno'?acc(S,22,8,5):''}</g></g>`},
   special:f=>{for(let i=0;i<10;i++){const b=document.createElement('span');b.className='spk';b.style.left=(30+Math.random()*16)+'%';b.style.top=(2+Math.random()*12)+'%';b.style.setProperty('--dx',(Math.random()*80-40)+'px');b.style.setProperty('--dy',(Math.random()*70+10)+'px');f.appendChild(b);setTimeout(()=>b.remove(),1300)}
     const r=document.createElement('span');r.className='frog';r.textContent='🐸';f.appendChild(r);setTimeout(()=>r.remove(),3200)},
-  below:S=>{const run=(c)=>`<svg viewBox="0 0 44 22" class="runner"><circle cx="26" cy="4" r="3.2" fill="#f2c9a0" stroke="#111" stroke-width=".6"/><path d="M25 7 L22 14" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/><path class="lg1" d="M22 14 l-5 7 M22 14 l4 7" stroke="#333" stroke-width="2" stroke-linecap="round"/><path d="M24 9 l-5 3 M24 9 l5 2" stroke="#f2c9a0" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  below:S=>{const run=(c,hair='#3a2614',skin='#f2c9a0')=>`<svg viewBox="0 0 44 22" class="runner tv">
+<g class="rl1"><path d="M19 9 H28" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="9" rx="2" ry="1.4" fill="#111"/></g>
+<g class="rl2"><path d="M19 13 H28" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="13" rx="2" ry="1.4" fill="#111"/></g>
+<ellipse cx="19" cy="11" rx="3.4" ry="4.6" fill="#1d1d1d"/>
+<g class="ra1"><path d="M22 4.6 H28" stroke="${skin}" stroke-width="2.2" stroke-linecap="round"/></g>
+<g class="ra2"><path d="M22 17.4 H28" stroke="${skin}" stroke-width="2.2" stroke-linecap="round"/></g>
+<ellipse cx="22" cy="11" rx="3.6" ry="7" fill="${c}" stroke="#111" stroke-width=".8"/><path d="M22 4.4 V17.6" stroke="#fff6" stroke-width="1"/>
+<circle cx="23.5" cy="11" r="3.7" fill="${skin}" stroke="#111" stroke-width=".7"/><path d="M20.4 8.6 A3.7 3.7 0 0 0 20.4 13.4 Q22.3 11 20.4 8.6Z M23.5 7.3 A3.7 3.7 0 0 0 20.1 9.6 Q22 9.3 23.5 7.3Z M23.5 14.7 A3.7 3.7 0 0 1 20.1 12.4 Q22 12.7 23.5 14.7Z" fill="${hair}"/><circle cx="20.8" cy="11" r="2.4" fill="${hair}"/>
+${S==='natale'?'<path d="M20 8 L16 11 L20 14Z" fill="#d5392c"/><circle cx="15.6" cy="11" r="1.3" fill="#fff"/>':''}${S==='estate'?'<rect x="24.5" y="8.2" width="1.6" height="5.6" rx=".6" fill="#111"/>':''}${S==='inverno'?'<path d="M21 7.6 A3.7 3.7 0 0 0 21 14.4 L19.4 13.6 A3 3 0 0 1 19.4 8.4Z" fill="#1e88e5"/>':''}</svg>`;;
     const RS='Fiuuu!|Ultimo giro!|Allenamento!|Ciao ragazzi!';
     const tri=`<button class="bld tri" data-k="tri" aria-label="Tribuna"><svg viewBox="0 0 64 50"><rect x="5" y="5" width="58" height="44" fill="#000" opacity=".22"/><rect x="2" y="2" width="58" height="44" fill="#9aa0a6" stroke="#222" stroke-width="1.2"/><path d="M2 16 H60 M2 30 H60" stroke="#6d7379" stroke-width="1.5"/>${[9,23,37].map((y,r)=>Array.from({length:6},(_,i)=>`<circle class="hd" style="animation-delay:${i*.08}s" cx="${8+i*9.2}" cy="${y}" r="3.4" fill="${['#e6ff3a','#1e88e5','#d5392c','#fff','#ff9f1c','#7dff6a'][(i+r)%6]}" stroke="#333" stroke-width=".5"/>`).join('')).join('')}${S==='natale'?'<path d="M2 2 H60 V6 Q46 9 32 5 Q16 9 2 6Z" fill="#fff"/>'+Array.from({length:8},(_,i)=>`<circle class="xl" cx="${5+i*7.5}" cy="45" r="1.6" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}</svg></button>`;
     const flag=c=>`<button class="tree" data-k="flag" aria-label="Bandiera"><svg viewBox="0 0 50 50"><rect x="9" y="4" width="2.5" height="44" fill="#ccc" stroke="#555" stroke-width=".5"/><path class="fw" d="M11.5 5 Q24 1 38 6 Q30 12 38 18 Q24 13 11.5 18Z" fill="${c}" stroke="#111" stroke-width=".8"/>${S==='natale'?'<circle cx="10.2" cy="4" r="2.4" fill="#fff"/>':''}</svg></button>`;
     const kio=bldB(S,'#d5392c','#fff','<path d="M6 15 H62 V24 H6Z" fill="#fff"/><path d="M12 15v9M20 15v9M28 15v9M36 15v9M44 15v9M52 15v9" stroke="#d5392c" stroke-width="4"/><rect x="18" y="32" width="30" height="14" fill="#f3e6c8" stroke="#222"/>','kio','Chiosco');
-    return laneB('track',S,mover('r',10,0,run('#1e88e5'),RS,'hop','Corridore')+mover('r',10,-5,run('#e6ff3a'),RS,'hop','Corridore')+mover('l',13,-3,run('#d5392c'),RS,'hop','Corridore'))
-      +`<div class="strip concrete" id="strip">`+tri+flag('#e6ff3a')+kio+flag('#1e88e5')+tri+`</div>`}}
+    return laneB('track',S,mover('r',10,0,run('#1e88e5'),RS,'hop','Corridore')+mover('r',10,-5,run('#e6ff3a','#c98b2b'),RS,'hop','Corridore')+mover('l',13,-3,run('#d5392c','#111','#c99a74'),RS,'hop','Corridore'))
+      +`<div class="strip concrete" id="strip">`+tri+flag('#e6ff3a')+tri+flag('#1e88e5')+tri+`</div>`}}
 };
 function characterTap(){
   const f=$('#fld'),T=curTheme,S=curSeason,r=Math.random();
@@ -2152,7 +2283,7 @@ function characterTap(){
   /* al campo G. Mora i palloni escono dallo spogliatoio (houseTap): Baffo parla e basta */
   if(T.id==='mora'){const g=f.querySelector('.fbaffo');if(g){g.classList.remove('jump');void g.getBBox();g.classList.add('jump')}say(pick(r<.6?T.lines:SAY_SEASON[S]));return}
   if(r<.35)say(pick(T.lines));
-  else if(r<.6)say(pick(SAY_SEASON[S]));
+  else if(r<.6)say(pick((T.seas&&T.seas[S])||SAY_SEASON[S]));
   else{T.special(f);if(Math.random()<.5)setTimeout(()=>say(pick(T.lines)),300)}
 }
 function houseTap(){const f=$('#fld'),T=curTheme;if(!T||T.id!=='mora')return;
