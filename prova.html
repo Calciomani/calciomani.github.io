@@ -44,7 +44,7 @@ body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 .pool[hidden],#prep[hidden]{display:none!important}.prepin{margin:0 0 12px;color:#111}.prepin,.prepin h3,.prepin label,.prepin p{color:#111!important}.prepin{background:#fff!important}.prepin .mut{color:#555!important}.prepin textarea{background:#f3f4f1!important;color:#111!important}.prepin textarea{font-size:16px;line-height:1.3}.prepin textarea::placeholder{color:#767676!important;opacity:1}.prepin .btn.pri{background:#1c7a3a!important;color:#fff!important;border-color:#111!important}.tlf{display:inline-flex;align-items:center;gap:5px;padding:0 3px 0 7px}.tlf b{font:600 12px/18px Fredoka,sans-serif;letter-spacing:0;padding:0 5px;border-radius:4px;background:rgba(127,127,127,.25)}.tlf.b b{background:#444}.tlf select{position:absolute;left:-4px;right:-4px;top:-3px;bottom:-8px;width:calc(100% + 8px);height:calc(100% + 11px);min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}.tlf:focus-within{outline:2px solid #e6ff3a}.tlf select option{color:#111;background:#fff}#swaphint{margin:0 0 8px}.forms{margin:8px 0 6px!important}.forms:empty{display:none}
 .pmnick{display:block;font:italic 600 14px Fredoka,sans-serif;opacity:.85;margin-top:1px}
 .cnick{font-weight:500;color:var(--mut);font-size:.9em}
-.road .dmcfire{position:absolute;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff5a1a 25%,#ffb21a 70%,#fff6a0);box-shadow:0 0 6px #ff7a1a;pointer-events:none;animation:dmcf 2.6s ease-out forwards}.road .dmcfire.fl{background:linear-gradient(270deg,transparent,#ff5a1a 25%,#ffb21a 70%,#fff6a0)}@keyframes dmcf{0%{opacity:1;filter:brightness(1.4)}15%{opacity:.9}100%{opacity:0}}.road .dmcflash{position:absolute;font-size:26px;pointer-events:none;animation:dmcl .9s ease-out forwards}@keyframes dmcl{0%{transform:scale(.3);opacity:1}40%{transform:scale(1.4)}100%{transform:scale(2);opacity:0}}.road .flux{animation:flx .3s steps(2) infinite}@keyframes flx{50%{fill:#fff}}
+.road .dmcfire{position:absolute;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff5a1a 25%,#ffb21a 70%,#fff6a0);box-shadow:0 0 6px #ff7a1a;pointer-events:none;animation:dmcf 4.5s ease-out forwards}.road .dmcfire.fl{background:linear-gradient(270deg,transparent,#ff5a1a 25%,#ffb21a 70%,#fff6a0)}@keyframes dmcf{0%{opacity:1;filter:brightness(1.4)}10%{opacity:.95}70%{opacity:.8}100%{opacity:0}}.road .dmcflash{position:absolute;font-size:26px;pointer-events:none;animation:dmcl .9s ease-out forwards}@keyframes dmcl{0%{transform:scale(.3);opacity:1}40%{transform:scale(1.4)}100%{transform:scale(2);opacity:0}}.road .flux{animation:flx .3s steps(2) infinite}@keyframes flx{50%{fill:#fff}}
 .road .sirB{animation:sirb .5s steps(1) infinite}.road .sirR{animation:sirb .5s steps(1) infinite .25s}@keyframes sirb{50%{opacity:.25}}
 </style>
 </head>
@@ -335,7 +335,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 <div class="panel adm prepin" id="prep" hidden>
   <h3>Prepara la partita</h3>
   <p class="small mut">Incolla qui l'ultima lista presenze completa dal gruppo WhatsApp.</p>
-  <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="10" placeholder="Esempio:&#10;&#10;Lista presenze G.MORA&#10;*Giovedì 21:30 - 22:30*&#10;&#10;*Giocatori*&#10;1. Mario&#10;2. Luca B.&#10;3. Paolo"></textarea></label>
+  <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="10" placeholder="Esempio:&#10;&#10;Lista presenze G.MORA&#10;*Giovedì 21:30 - 22:30*&#10;&#10;*Giocatori*&#10;1. Mario&#10;2. Luca B.&#10;3. Paolo&#10;4. Andrea&#10;5. Marco (Luca)&#10;6. Stefano&#10;7. Giorgio&#10;8. Davide&#10;9. Simone&#10;10. Fabio&#10;11. Matteo L.&#10;12. Alessio&#10;13. Roberto&#10;14. Nicola&#10;&#10;*Forse*&#10;1. Gianni&#10;&#10;*Assenti*&#10;1. Franco"></textarea></label>
   <p class="small" id="p-count" style="margin:8px 0"></p>
   <div class="row"><button class="btn pri" id="p-pres">Salva presenze</button></div>
 </div>
@@ -2010,10 +2010,23 @@ async function roadScene(){
   ROAD.anims=[];R.classList.remove('jumper');L.classList.remove('jumper');
   /* scene a caso, mai la stessa due volte di fila: incidente, Supercar (più rara), DeLorean */
   /* scena base: passa una macchina, una volta da una parte e una dall'altra; incidente, Supercar e DeLorean molto più rari */
-  let kd;do{const r=Math.random();kd=r<.80?'pass':r<.86?'pol':r<.92?'crash':r<.96?'kitt':'dmc'}while(kd!=='pass'&&kd===ROAD.last);if(kd!=='pass')ROAD.last=kd;ROAD.n++;
-  const side=Math.random()<.5?'R':'L',kind=kd==='pass'?'pass':kd==='pol'?'pol':kd==='crash'?'crash':kd==='kitt'?'jump'+side:'dmc'+side;
+  /* ciclo completo in meno di 2 minuti: ogni giro contiene tutte le scene speciali in ordine casuale, con due passaggi normali in mezzo */
+  if(!ROAD.q||!ROAD.q.length){const sp=['pol','amb','crash','kitt','dmc'].sort(()=>Math.random()-.5);ROAD.q=[];sp.forEach((k,i)=>{ROAD.q.push('pass');if(i===2)ROAD.q.push('pass');ROAD.q.push(k)})}
+  const kd=ROAD.q.shift();ROAD.n++;
+  const side=Math.random()<.5?'R':'L',kind=kd==='pass'?'pass':kd==='pol'?'pol':kd==='amb'?'amb':kd==='crash'?'crash':kd==='kitt'?'jump'+side:'dmc'+side;
   try{
-  if(kind==='pol'){
+  if(kind==='amb'){
+    /* ambulanza: si ferma vicino al campo, "non si sa mai" */
+    const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR,mid=W/2-cw/2;J.classList.add('jumper');J.innerHTML=ambSvg;
+    let fx=[];try{fx=P.filter(p=>isFixed(p)&&p.name).map(p=>nm(p))}catch(_){}const n=fx.length?pick(fx):'Baffo';
+    await run(J,[{transform:`translateX(${a0}px)`},{transform:`translateX(${mid}px)`}],3000,'ease-out');
+    if(!road.isConnected)throw 0;
+    roadBubble(J,pick(['Sarà meglio fermarci un po\' qui…','Questi vecchietti si rompono sempre!','Prepariamo il ghiaccio, non si sa mai.','Riscaldamento? Nessuno, come sempre…','Stretching, ragazzi, stretching!',`${n}, occhio al ginocchio!`,`${n} e la sua caviglia di cristallo…`,`Abbiamo la barella pronta per ${n}.`]));
+    const bb=J.querySelector('.bub2');if(bb){bb.style.top='-24px';bb.style.bottom='auto'}
+    await at(2300);
+    await run(J,[{transform:`translateX(${mid}px)`},{transform:`translateX(${a1}px)`}],3000,'ease-in');
+    J.innerHTML=jOrig;J.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
+  }else if(kind==='pol'){
     /* pattuglia: rallenta davanti al campo, dice la sua e riparte */
     const J=Math.random()<.5?R:L,jOrig=J.innerHTML,a0=J===R?startR:startL,a1=J===R?startL:startR,mid=W/2-cw/2;J.classList.add('jumper');J.innerHTML=polSvg;
     await run(J,[{transform:`translateX(${a0}px)`},{transform:`translateX(${mid}px)`}],3000,'ease-out');
@@ -2023,11 +2036,11 @@ async function roadScene(){
     const bb=J.querySelector('.bub2');if(bb){bb.style.top='-24px';bb.style.bottom='auto'}
     await at(2200);
     await run(J,[{transform:`translateX(${mid}px)`},{transform:`translateX(${a1}px)`}],3000,'ease-in');
-    J.innerHTML=jOrig;J.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*3500);return;
+    J.innerHTML=jOrig;J.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
   }else if(kind==='pass'){
     ROAD.ps=!ROAD.ps;const J=ROAD.ps?R:L;
     await run(J,[{transform:`translateX(${J===R?startR:startL}px)`},{transform:`translateX(${J===R?startL:startR}px)`}],4200+Math.random()*1600);
-    R.classList.remove('jumper');L.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*3500);return;
+    R.classList.remove('jumper');L.classList.remove('jumper');setTimeout(roadScene,2500+Math.random()*1500);return;
   }else if(kind==='crash'){
     const mR=W/2-cw,mL=W/2;
     await Promise.all([run(R,[{transform:`translateX(${startR}px)`},{transform:`translateX(${mR}px)`}],3400,'ease-in'),run(L,[{transform:`translateX(${startL}px)`},{transform:`translateX(${mL}px)`}],3400,'ease-in')]);
@@ -2054,7 +2067,6 @@ async function roadScene(){
     /* DeLorean: accelera, lascia due scie di fuoco e sparisce nel futuro */
     const J=kind==='dmcR'?R:L,O=J===R?L:R,jOrig=J.innerHTML;J.classList.add('jumper');J.innerHTML=dmcSvg;
     const s0=J===R?startR:startL,vx=J===R?W*.62:W*.38-cw,e0=J===R?startL:startR,T=3600;
-    run(O,[{transform:`translateX(${O===R?startR:startL}px)`},{transform:`translateX(${O===R?startL:startR}px)`}],7000);
     setTimeout(()=>roadBubble(J,pick(['88 miglia orarie!','Grande Giove!','Torno nel futuro!','Strade? Dove andiamo non servono strade!'])),T*.35);
     await run(J,[{transform:`translateX(${s0}px)`},{transform:`translateX(${vx}px)`}],T,'cubic-bezier(.55,0,.9,.6)');
     if(!road.isConnected)throw 0;
@@ -2062,8 +2074,7 @@ async function roadScene(){
     const fire=[.32,.68].map(f=>{const t=document.createElement('i');t.className='dmcfire'+(J===L?' fl':'');t.style.cssText=`top:${top+h*f-2}px;left:${J===R?x1-len:x1}px;width:${len}px`;road.appendChild(t);return t});
     const fl=document.createElement('span');fl.className='dmcflash';fl.textContent='⚡';fl.style.cssText=`top:${top-8}px;left:${(J===R?vx+cw:vx)-14}px`;road.appendChild(fl);
     J.style.opacity='0';setTimeout(()=>{fl.remove()},900);
-    setTimeout(()=>roadBubble(O,pick(['Ma dov\'è finito?!','Hai visto anche tu?','Che scia!','Dove va così di fretta?'])),400);
-    await at(2600);fire.forEach(t=>t.remove());
+    await at(4500);fire.forEach(t=>t.remove());
     await run(J,[{transform:`translateX(${e0}px)`},{transform:`translateX(${e0}px)`}],50);J.style.opacity='';J.innerHTML=jOrig;
     await at(1200);
   }else{
@@ -2074,11 +2085,12 @@ async function roadScene(){
     await pr;J.innerHTML=jOrig;
   }}catch(_){}
   R.classList.remove('jumper');L.classList.remove('jumper');
-  setTimeout(roadScene,20000+Math.random()*10000);
+  setTimeout(roadScene,2500+Math.random()*1500);
 }
 setTimeout(roadScene,4000);
 const mover=(dir,dur,delay,svg,say,fx,lab)=>`<button class="car ${dir}" style="animation-duration:${dur}s;animation-delay:${delay}s" data-say="${esc(say)}" data-fx="${fx}" aria-label="${lab}">${svg}</button>`;
 const towSvg=c=>`<svg viewBox="0 0 66 22"><rect x="2.5" y="3" width="41" height="16" rx="2" fill="#6b6f75" stroke="#111" stroke-width="1.1"/><rect x="2.5" y="3" width="4" height="16" fill="#f2c230"/><path d="M2.5 6 l4 -3 M2.5 11 l4 -4 M2.5 16 l4 -4 M3.5 19 l3 -3" stroke="#111" stroke-width="1.2"/><rect x="7" y="9.4" width="31" height="3.2" rx="1" fill="#a7abb0" stroke="#111" stroke-width=".7"/><path class="hk" d="M7 11 h-4.5" stroke="#111" stroke-width="1.2"/><circle class="hk" cx="2.2" cy="11" r="1.6" fill="none" stroke="#111" stroke-width="1.1"/><rect x="42" y="2" width="23" height="18" rx="5" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="56" y="4" width="6" height="14" rx="2" fill="#9fc3df"/><rect x="45" y="3.5" width="10" height="15" rx="2" fill="${c}" stroke="#0003"/><rect x="48.4" y="2.2" width="3.2" height="17.6" rx="1.2" fill="#333"/><circle class="bk1" cx="50" cy="4.6" r="1.8" fill="#ff9a1a"/><circle class="bk2" cx="50" cy="17.4" r="1.8" fill="#ff9a1a"/><rect x="62.5" y="4" width="2.2" height="4" rx="1" fill="#f3f0c8"/><rect x="62.5" y="14" width="2.2" height="4" rx="1" fill="#f3f0c8"/></svg>`;
+const ambSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="4" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M1.6 4.5 H42.4 M1.6 17.5 H42.4" stroke="#ef7d22" stroke-width="2"/><rect x="9" y="8.5" width="9" height="5" fill="#d5392c"/><rect x="11" y="6.5" width="5" height="9" fill="#d5392c"/><rect x="32" y="5" width="7" height="12" rx="2" fill="#9fc3df"/><rect class="sirB" x="26" y="5" width="3.5" height="5" rx="1" fill="#1e5bff"/><rect class="sirR" x="26" y="12" width="3.5" height="5" rx="1" fill="#1e5bff"/><rect x="40.5" y="4" width="2" height="3.5" fill="#f3f0c8"/><rect x="40.5" y="14.5" width="2" height="3.5" fill="#f3f0c8"/></svg>`;
 const polSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#f4f4f4" stroke="#111" stroke-width="1.2"/><path d="M1.6 11 H42.4" stroke="#1d4fa8" stroke-width="3"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="16" y="4" width="8" height="14" rx="2" fill="#e9e9e9" stroke="#999" stroke-width=".5"/><rect class="sirB" x="18" y="5" width="4" height="5.5" rx="1" fill="#1e5bff"/><rect class="sirR" x="18" y="11.5" width="4" height="5.5" rx="1" fill="#ff2a2a"/><rect x="40" y="4" width="2.2" height="4" rx="1" fill="#f3f0c8"/><rect x="40" y="14" width="2.2" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 const dmcSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2.5" width="42" height="17" rx="3.5" fill="#c7ccd1" stroke="#111" stroke-width="1.2"/><path d="M3 5 v12" stroke="#555" stroke-width=".6"/><g stroke="#333" stroke-width=".9"><path d="M4.5 6.5 h6"/><path d="M4.5 9 h6"/><path d="M4.5 11.5 h6"/><path d="M4.5 14 h6"/><path d="M4.5 16.5 h6"/></g><rect x="13" y="5" width="11" height="12" rx="1.5" fill="#aeb4ba" stroke="#666" stroke-width=".5"/><path d="M13 11 h11" stroke="#666" stroke-width=".5"/><rect x="24.5" y="4.5" width="6" height="13" rx="1.5" fill="#2f3b47"/><path d="M33 4 l7 1.5 M33 18 l7 -1.5" stroke="#888" stroke-width=".6"/><rect x="40.5" y="4" width="2" height="3.5" fill="#f3f0c8"/><rect x="40.5" y="14.5" width="2" height="3.5" fill="#f3f0c8"/><circle cx="18.5" cy="11" r="1.6" fill="#6ff" class="flux"/></svg>`;
 const kittSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#111" stroke="#000" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#3a4a5c"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#3a4a5c"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#1d1d1d" stroke="#444" stroke-width=".5"/><path d="M3 11 H38" stroke="#c9a23a" stroke-width=".6" opacity=".7"/><rect x="39" y="8.3" width="4" height="5.4" rx="1" fill="#300"/><rect class="kitt" x="39.4" y="8.8" width="3.2" height="1.6" rx=".5" fill="#ff2a1a"/></svg>`;
