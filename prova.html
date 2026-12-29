@@ -68,6 +68,8 @@ body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 .wbf{position:absolute;width:10px;height:8px;pointer-events:none;animation:wbf 3s ease-in-out infinite}.wbf::before,.wbf::after{content:"";position:absolute;top:0;width:5px;height:7px;border-radius:50%;background:#ffb21a;border:1px solid #7a4a10}.wbf::before{left:0;transform:rotate(-20deg)}.wbf::after{right:0;transform:rotate(20deg)}
 @keyframes wbf{0%,100%{transform:translate(0,0) scaleX(1)}25%{transform:translate(8px,-6px) scaleX(.4)}50%{transform:translate(14px,0) scaleX(1)}75%{transform:translate(6px,5px) scaleX(.4)}}
 #psortsel{min-height:34px;padding:0 10px;border-radius:16px;border:2px solid #111;background:#fff;color:#111;font:600 14px Fredoka,sans-serif;width:auto}
+body.scn-off #fld *,body.scn-off #below *,body.scn-off #fld,body.scn-off #below{animation-play-state:paused!important}
+@supports (-webkit-touch-callout:none){select,input,textarea{font-size:max(16px,1em)!important}}
 </style>
 </head>
 <body><div id="provabar">🧪 <b>PAGINA DI PROVA</b> · dati inventati, niente viene salvato · <a href="javascript:location.reload()">ricomincia</a> · stagione alla 9ª partita, partita appena finita: statistiche attive</div>
@@ -910,7 +912,7 @@ async function where(campo){
 async function getFc(date,m){
   const key=date+'|'+((m&&m.campo)||'')+'|'+((m&&m.ora)||'');
   if(getFc.k[date]===key)return;getFc.k[date]=key;delete fc[date];
-  const days=(dObj(date)-dObj(ymd(new Date())))/864e5;if(days<-60||days>15)return;
+  const days=Math.round((dObj(date)-dObj(ymd(new Date())))/864e5);if(days<-60||days>15)return; /* arrotondato: con il cambio d'ora un giorno può durare 23 o 25 ore */
   try{
     const [la,lo]=await where(m&&m.campo);
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation_probability,weather_code&timezone=Europe%2FRome&start_date=${date}&end_date=${date}`).then(r=>r.json());
@@ -1091,7 +1093,7 @@ function mcards(list,empty){
     <p><b>Bianchi:</b> ${names(m.teamA)}</p><p><b>Scuri:</b> ${names(m.teamB)}</p>
     ${m.weather&&wxText(m.weather)?`<p class="mut">${esc(wxText(m.weather))}</p>`:''}
     ${m.injured&&m.injured.length?`<p class="mut">Infortunati: ${names(m.injured)}</p>`:''}
-<div class="row" style="margin:6px 0"><span class="mstw"><button class="btn" data-mstats="${esc(m.id)}">📊 Statistiche</button></span></div>${scoreOpen(m)&&admin?`<div class="row" style="align-items:center;gap:8px"><button class="btn" data-mscore="${esc(m.id)}">✏️ Correggi punteggio</button><span class="small mut">fino a ${esc(fmtS(new Date(scoreOpen(m)).toISOString().slice(0,10)))} ore ${new Date(scoreOpen(m)).toTimeString().slice(0,5)}</span></div>`:'<p class="small mut">🔒 Risultato definitivo</p>'}</div>`}).join(''):`<p class="mut">${empty}</p>`;
+<div class="row" style="margin:6px 0"><span class="mstw"><button class="btn" data-mstats="${esc(m.id)}">📊 Statistiche</button></span></div>${scoreOpen(m)&&admin?`<div class="row" style="align-items:center;gap:8px"><button class="btn" data-mscore="${esc(m.id)}">✏️ Correggi punteggio</button><span class="small mut">fino a ${esc(fmtS(ymd(new Date(scoreOpen(m)))))} ore ${new Date(scoreOpen(m)).toTimeString().slice(0,5)}</span></div>`:'<p class="small mut">🔒 Risultato definitivo</p>'}</div>`}).join(''):`<p class="mut">${empty}</p>`;
 }
 
 let picked=new Set();
@@ -1551,8 +1553,14 @@ function renderLista(){
   {const lr=$('#l-reset'),k=m?m.id:'';if(lr.dataset.mid!==k){lr.dataset.mid=k;lr.dataset.sure='';lr.textContent='Annulla lista'}}
 }
 function renderUnk(){}
+/* risparmio batteria: se campo e strada non si vedono (pagina scorsa, altra sezione, app in secondo piano) le animazioni si fermano */
+const scnOff=()=>document.body.classList.contains('scn-off');
+(function(){let vis=new Set();const upd=()=>document.body.classList.toggle('scn-off',document.hidden||!vis.size);
+  try{const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));upd()});
+    const watch=()=>{['#fld','#below'].forEach(q=>{const el=document.querySelector(q);if(el&&!el._io){el._io=1;io.observe(el)}})};watch();setInterval(watch,5000)}catch(_){vis.add(1)}
+  document.addEventListener('visibilitychange',upd)})();
 /* Baffo parla da solo ogni 2-3 secondi, anche senza toccarlo */
-(function baffoTalk(){setTimeout(()=>{try{const b=[...document.querySelectorAll('.bwbtn[data-bwsay]')].find(x=>x.offsetParent&&!x.querySelector('.bub2'));const ap=document.getElementById('admpg');if(b&&!document.hidden&&!(ap&&!ap.hidden))b.click()}catch(_){}baffoTalk()},3000+Math.random()*1000)})();
+(function baffoTalk(){setTimeout(()=>{try{const b=[...document.querySelectorAll('.bwbtn[data-bwsay]')].find(x=>x.offsetParent&&!x.querySelector('.bub2'));const ap=document.getElementById('admpg');if(b&&!document.hidden&&!scnOff()&&!(ap&&!ap.hidden))b.click()}catch(_){}baffoTalk()},3000+Math.random()*1000)})();
 let recoOpen=null;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-recoall]');if(!b)return;const m=M.find(x=>x.id===b.dataset.recoall);if(!m||!m.reco)return;
   const d=document.createElement('div');d.className='askov';d.innerHTML=`<div class="askbox recoall"><h3 style="margin:0 0 6px">Come l'app ha letto la lista</h3><div class="recol">${m.reco.map(x=>`<div class="${x.how==='nuovo'?'nw':''}"><span class="rt">${esc(x.t)}</span><span class="ar">→</span><b>${x.how==='nuovo'?'🆕 giocatore nuovo':esc(nm(byId(x.id))||'?')}</b></div>`).join('')}</div><p class="small mut" style="margin:8px 0 0;text-align:center">Tocca per chiudere</p></div>`;
@@ -2067,7 +2075,7 @@ const polSay=()=>{const n=fixName;return [`Quel ${n()} non me la conta giusta…
 const WOOD={q:[],out:false};
 async function woodScene(){
   const w=document.querySelector('#strip.wood'),V=w&&w.querySelector('#wveh');
-  if(!w||!V||document.hidden||!w.offsetWidth){setTimeout(woodScene,1500);return}
+  if(!w||!V||document.hidden||!w.offsetWidth||scnOff()){setTimeout(woodScene,1500);return}
   const I=V.querySelector('.wvi'),W=w.offsetWidth,H=w.offsetHeight,cx=W/2-22,yl=33-11,at=ms=>new Promise(r=>setTimeout(r,ms));
   const mv=(x0,y0,x1,y1,dur,ease='linear')=>V.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${x1}px,${y1}px)`}],{duration:dur,easing:ease,fill:'forwards'}).finished.catch(()=>{});
   const rot=(a,b,dur)=>I.animate([{transform:`rotate(${a}deg)`},{transform:`rotate(${b}deg)`}],{duration:dur,fill:'forwards'}).finished.catch(()=>{});
@@ -2098,7 +2106,7 @@ async function woodScene(){
 }
 setTimeout(woodScene,3000);
 /* Stadio: ogni tanto un corridore dice qualcosa, anche di stagione */
-(function runTalk(){setTimeout(()=>{try{const t=document.querySelector('#road.track');if(t&&!document.hidden&&t.offsetWidth){const W=t.getBoundingClientRect(),rs=[...t.querySelectorAll('.car')].filter(c=>{const r=c.getBoundingClientRect();return r.left>W.left+10&&r.right<W.right-10&&!c.querySelector('.bub2')});
+(function runTalk(){setTimeout(()=>{try{const t=document.querySelector('#road.track');if(t&&!document.hidden&&t.offsetWidth&&!scnOff()){const W=t.getBoundingClientRect(),rs=[...t.querySelectorAll('.car')].filter(c=>{const r=c.getBoundingClientRect();return r.left>W.left+10&&r.right<W.right-10&&!c.querySelector('.bub2')});
   if(rs.length){const S=seasonOf(),X={natale:['Smaltisco il panettone!','Corro verso il cenone!','Ho ho ho, che fiatone!'],inverno:['Corro per scaldarmi!','Ho le orecchie ghiacciate!','Che freddo, ultimo giro!'],primavera:['Etciù! Ma corro lo stesso!','Allenamento per la prova costume!','Che bella serata per correre!'],estate:['Acqua, acqua!','Che caldo, ultimo giro!','Chi ha la borraccia?'],autunno:['Attenti alle foglie!','Corro tra le pozzanghere!','Che vento contro!']}[S]||[];
     roadBubble(pick(rs),pick(['Fiuuu!','Ultimo giro!','Allenamento!','Ciao ragazzi!','Fate passare!','Bip bip! Ah no, non sono una macchina.','Chi arriva ultimo paga la birra!','Forza Calciomani!',...X,...X]),2200)}}}catch(_){}runTalk()},5000+Math.random()*4000)})();
 /* due soste in punti diversi della strada, due frasi a sosta, nuvoletta sopra */
@@ -2109,7 +2117,7 @@ async function roadStops(J,a0,a1,W,cw,lines,run,at){const pts=J===a0||a0<a1?[W*.
 function roadPause(ms){ROAD.anims.forEach(a=>{try{a.pause()}catch(_){}});clearTimeout(ROAD.pt);ROAD.pt=setTimeout(()=>ROAD.anims.forEach(a=>{try{a.play()}catch(_){}}),ms)}
 async function roadScene(){
   const road=document.querySelector('#road.one');
-  if(!road||document.hidden||!road.offsetWidth){setTimeout(roadScene,1500);return}
+  if(!road||document.hidden||!road.offsetWidth||scnOff()){setTimeout(roadScene,1500);return}
   const R=road.querySelector('.car.r'),L=road.querySelector('.car.l');if(!R||!L){setTimeout(roadScene,1500);return}
   const W=road.offsetWidth,cw=46,startR=-60,startL=W+14,run=(el,kf,dur,ease='linear')=>{const a=el.animate(kf,{duration:dur,easing:ease,fill:'forwards'});ROAD.anims.push(a);return a.finished.catch(()=>{})};
   const at=(ms)=>new Promise(r=>setTimeout(r,ms));
@@ -2161,7 +2169,7 @@ async function roadScene(){
     /* DeLorean: accelera, lascia due scie di fuoco e sparisce nel futuro */
     const J=kind==='dmcR'?R:L,O=J===R?L:R,jOrig=J.innerHTML;J.classList.add('jumper');J.innerHTML=dmcSvg;
     const s0=J===R?startR:startL,vx=J===R?W*.62:W*.38-cw,e0=J===R?startL:startR,T=3600;
-    setTimeout(()=>roadBubble(J,pick(['88 miglia orarie!','Grande Giove!','Torno nel futuro!','Strade? Dove andiamo non servono strade!'])),T*.35);
+    setTimeout(()=>roadBubble(J,pick(['Ancora più veloce!','Tenetevi forte!','Si parte per il futuro!','Ci vediamo ieri!'])),T*.35);
     await run(J,[{transform:`translateX(${s0}px)`},{transform:`translateX(${vx}px)`}],T,'cubic-bezier(.55,0,.9,.6)');
     if(!road.isConnected)throw 0;
     const top=J.offsetTop,h=J.offsetHeight||22,x1=J===R?vx+cw*.15:vx+cw*.85,x0=J===R?Math.max(0,x1-W*.55):x1,len=Math.min(W*.55,J===R?x1:W-x1);
@@ -2175,7 +2183,7 @@ async function roadScene(){
     const J=kind==='jumpR'?R:L,O=kind==='jumpR'?L:R;J.classList.add('jumper');const jOrig=J.innerHTML;J.innerHTML=kittSvg;
     const T=6000,fr=(x0,x1,jump)=>{const k=[];for(let i=0;i<=20;i++){const p=i/20,x=x0+(x1-x0)*p;let y=0,rot=0;if(jump&&p>.36&&p<.64){const q=(p-.36)/.28;y=-34*Math.sin(Math.PI*q);rot=(J===R?-1:1)*14*Math.cos(Math.PI*q)}k.push({transform:`translateX(${x}px) translateY(${y}px) rotate(${rot}deg)`,offset:p})}return k};
     const pr=Promise.all([run(R,fr(startR,startL,J===R),T),run(L,fr(startL,startR,J===L),T)]);
-    await at(T*.3);roadBubble(J,pick(['Turbo boost! 🚀','Kitt, salta!','Ciao ciao!','Vola!']));await at(T*.2);roadBubble(O,pick(['Ehi!','Ma che fa?!','Supercar?!','Wow!']));
+    await at(T*.3);roadBubble(J,pick(['Turbo! 🚀','Salta!','Ciao ciao!','Vola!']));await at(T*.2);roadBubble(O,pick(['Ehi!','Ma che fa?!','Ma che macchina è?!','Wow!']));
     await pr;J.innerHTML=jOrig;
   }}catch(_){}
   R.classList.remove('jumper');L.classList.remove('jumper');
@@ -2187,8 +2195,8 @@ const towSvg=c=>`<svg viewBox="0 0 66 22"><rect x="2.5" y="3" width="41" height=
 const tracSvg=c=>`<svg viewBox="0 0 44 22"><rect x="3" y="0" width="13" height="4.5" rx="1.2" fill="#222"/><rect x="3" y="17.5" width="13" height="4.5" rx="1.2" fill="#222"/><rect x="30" y="2" width="8" height="3.2" rx="1" fill="#222"/><rect x="30" y="16.8" width="8" height="3.2" rx="1" fill="#222"/><rect x="7" y="5" width="34" height="12" rx="3" fill="${c}" stroke="#111" stroke-width="1.1"/><rect x="5" y="3.8" width="14" height="14.4" rx="2" fill="#eee" stroke="#111" stroke-width="1"/><path d="M24 7 v8 M28 7 v8 M32 7 v8" stroke="#0004" stroke-width="1.2"/><circle cx="21.5" cy="8" r="1.6" fill="#333"/><rect x="40" y="6" width="2" height="3" fill="#ffe9a8"/><rect x="40" y="13" width="2" height="3" fill="#ffe9a8"/><rect x="0" y="9.5" width="4" height="3" fill="#555"/></svg>`;
 const ambSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="4" fill="#fff" stroke="#111" stroke-width="1.2"/><path d="M1.6 4.5 H42.4 M1.6 17.5 H42.4" stroke="#ef7d22" stroke-width="2"/><rect x="9" y="8.5" width="9" height="5" fill="#d5392c"/><rect x="11" y="6.5" width="5" height="9" fill="#d5392c"/><rect x="32" y="5" width="7" height="12" rx="2" fill="#9fc3df"/><rect class="sirB" x="26" y="5" width="3.5" height="5" rx="1" fill="#1e5bff"/><rect class="sirR" x="26" y="12" width="3.5" height="5" rx="1" fill="#1e5bff"/><rect x="40.5" y="4" width="2" height="3.5" fill="#f3f0c8"/><rect x="40.5" y="14.5" width="2" height="3.5" fill="#f3f0c8"/></svg>`;
 const polSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#f4f4f4" stroke="#111" stroke-width="1.2"/><path d="M1.6 11 H42.4" stroke="#1d4fa8" stroke-width="3"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="16" y="4" width="8" height="14" rx="2" fill="#e9e9e9" stroke="#999" stroke-width=".5"/><rect class="sirB" x="18" y="5" width="4" height="5.5" rx="1" fill="#1e5bff"/><rect class="sirR" x="18" y="11.5" width="4" height="5.5" rx="1" fill="#ff2a2a"/><rect x="40" y="4" width="2.2" height="4" rx="1" fill="#f3f0c8"/><rect x="40" y="14" width="2.2" height="4" rx="1" fill="#f3f0c8"/></svg>`;
-const dmcSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2.5" width="42" height="17" rx="3.5" fill="#c7ccd1" stroke="#111" stroke-width="1.2"/><path d="M3 5 v12" stroke="#555" stroke-width=".6"/><g stroke="#333" stroke-width=".9"><path d="M4.5 6.5 h6"/><path d="M4.5 9 h6"/><path d="M4.5 11.5 h6"/><path d="M4.5 14 h6"/><path d="M4.5 16.5 h6"/></g><rect x="13" y="5" width="11" height="12" rx="1.5" fill="#aeb4ba" stroke="#666" stroke-width=".5"/><path d="M13 11 h11" stroke="#666" stroke-width=".5"/><rect x="24.5" y="4.5" width="6" height="13" rx="1.5" fill="#2f3b47"/><path d="M33 4 l7 1.5 M33 18 l7 -1.5" stroke="#888" stroke-width=".6"/><rect x="40.5" y="4" width="2" height="3.5" fill="#f3f0c8"/><rect x="40.5" y="14.5" width="2" height="3.5" fill="#f3f0c8"/><circle cx="18.5" cy="11" r="1.6" fill="#6ff" class="flux"/></svg>`;
-const kittSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="#111" stroke="#000" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#3a4a5c"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#3a4a5c"/><rect x="15" y="4" width="9" height="14" rx="2" fill="#1d1d1d" stroke="#444" stroke-width=".5"/><path d="M3 11 H38" stroke="#c9a23a" stroke-width=".6" opacity=".7"/><rect x="39" y="8.3" width="4" height="5.4" rx="1" fill="#300"/><rect class="kitt" x="39.4" y="8.8" width="3.2" height="1.6" rx=".5" fill="#ff2a1a"/></svg>`;
+const dmcSvg=`<svg viewBox="0 0 44 22"><ellipse cx="22" cy="11" rx="21" ry="9.5" fill="#2ec4b6" stroke="#111" stroke-width="1.2"/><ellipse cx="25" cy="11" rx="9" ry="6.2" fill="#bff3ff" stroke="#11555a" stroke-width=".8"/><path d="M6 6 Q3 11 6 16" stroke="#11555a" stroke-width="1.2" fill="none"/><circle cx="8" cy="11" r="2" fill="#6ff" class="flux"/><rect x="40" y="9.5" width="2.6" height="3" rx="1" fill="#f3f0c8"/></svg>`;
+const kittSvg=`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="7" fill="#1f3a6b" stroke="#111" stroke-width="1.2"/><path d="M2 9.4 H42 M2 12.6 H42" stroke="#c9ccd0" stroke-width="1.4"/><rect x="25" y="4.5" width="8" height="13" rx="2.5" fill="#8fb3d6"/><rect x="9" y="5" width="6" height="12" rx="2" fill="#8fb3d6"/><rect x="1" y="8" width="2.4" height="6" rx="1" fill="#111"/><rect x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 const carSvg=c=>`<svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/><rect class="hl" x="40" y="4" width="3" height="4" rx="1" fill="#f3f0c8"/><rect class="hl" x="40" y="14" width="3" height="4" rx="1" fill="#f3f0c8"/></svg>`;
 function parkedB(S,c){return `<button class="pk" data-dmg="0" aria-label="Macchina parcheggiata"><svg viewBox="0 0 44 22"><rect x="1" y="2" width="42" height="18" rx="6" fill="${c}" stroke="#111" stroke-width="1.2"/><rect x="25" y="4.5" width="8" height="13" rx="2" fill="#9fc3df"/><rect x="8" y="5" width="6" height="12" rx="2" fill="#9fc3df"/><rect x="15" y="4" width="9" height="14" rx="2" fill="${c}" stroke="#0003"/>${S==='natale'?'<rect x="15" y="4.5" width="9" height="13" rx="2" fill="#fff" opacity=".9"/>':''}
 <g class="d1"><path d="M36 5 q3 3 0 6 M37 13 q-3 2 0 4" stroke="#111" stroke-width="1" fill="none" opacity=".7"/><circle cx="35" cy="9" r="2.2" fill="#000" opacity=".25"/></g>
@@ -2280,17 +2288,28 @@ ${S==='primavera'?'<circle cx="6" cy="40" r="2" fill="#ff7eb6"/><circle cx="48" 
       +wc('right:calc(50% + 22px);top:64px;width:66px',pile)+wc('left:calc(50% + 22px);top:58px;width:68px',barn)+wc('right:4px;top:58px;width:68px',farm)
       +`<div class="wveh" id="wveh"><span class="wvi"></span></div></div>`}},
 
-stadio:{id:'stadio',who:'Strega Nocciola',g0:'#145a2a',g1:'#176631',bot:[262,29.5],
+stadio:{id:'stadio',who:'L\'Arbitro',g0:'#145a2a',g1:'#176631',bot:[262,29.5],
   around:`<rect width="400" height="320" fill="#b84a32"/><g stroke="#fff" stroke-width=".8" opacity=".75"><path d="M0 11H400M0 22H400M3.5 34V320M7 34V320M393 34V320M396.5 34V320"/></g>`,
   btn:'left:29%;right:auto;top:0;width:13%;height:14%',bub:'left:44%;right:auto;top:-2%',rx:'40%',
-  lines:['Abracadabra!','Ti trasformo in rospo!','Il pallone l\'ho stregato io!','Hihihi!','Niente fuorigioco: è magia!','Chi tocca la mia scopa?','Una pozione per segnare? Costa cara!','Il portiere l\'ho reso invisibile!'],
-  seas:{natale:['Altro che Befana: io sono una strega vera!','Un incantesimo per il panettone!','Babbo Natale? Gli ho stregato le renne!'],inverno:['Il mio pentolone tiene al caldo!','Brr, la scopa gela!','Pozione contro il raffreddore, chi la vuole?'],primavera:['Raccolgo erbe magiche per le pozioni!','Pozione antiallergica, gratis!','Volo basso: ci sono le rondini!'],estate:['Pozione rinfrescante per tutti!','Con questo caldo la scopa non decolla!','Un incantesimo contro le zanzare!'],autunno:['Zucche, ragni e pipistrelli: la mia stagione!','Volo tra le foglie che cadono!','Pozione di castagne, chi ne vuole?']},
-  deco:S=>{const hat='#2b1d3a';
-    return `<g transform="translate(300 2)"><path d="M2 6 H94 V36 H2Z" fill="#9aa0a6" stroke="#111" stroke-width=".8"/><path d="M2 16 H94 M2 22 H94 M2 28 H94" stroke="#6d7379" stroke-width="1"/>${[13,19,25,31].map((y,r)=>Array.from({length:12},(_,i)=>`<circle cx="${7+i*7.6+(r%2)*3}" cy="${y}" r="2.3" fill="${['#e6ff3a','#1e88e5','#d5392c','#fff','#ff9f1c'][(i+r*2)%5]}"/>`).join('')).join('')}
+  lines:['FRRRR!','Fallo!','Ammonito!','Niente proteste!','Il tempo lo tengo io!','Rigore? Non c\'è niente!','Gioco regolare, proseguite!','Giù le mani!','Ancora una parola e ti espello!','Recupero: due minuti, non uno di più.'],
+  seas:{natale:['Cartellino rosso a chi non fa gli auguri!','Recupero: tre minuti e una fetta di panettone.','Anche a Natale il fuorigioco è fuorigioco!'],inverno:['Fischietto ghiacciato: frrr…','Corro per non congelare!','Chi si lamenta del freddo, ammonito!'],primavera:['Etciù! Fallo di starnuto!','Si gioca fino a tardi, c\'è luce!','Polline in area: gioco fermo!'],estate:['Pausa acqua di un minuto!','Con questo caldo ammonisco il sole!','Niente proteste, fa già abbastanza caldo!'],autunno:['Pioggia? Si gioca lo stesso!','Attenti a scivolare sulle foglie!','Campo pesante, niente scuse!']},
+  deco:S=>{return `<g class="finish"><rect x="41.00" y="8.00" width="3.6" height="3.25" fill="#fff"/><rect x="44.60" y="8.00" width="3.6" height="3.25" fill="#111"/><rect x="48.20" y="8.00" width="3.6" height="3.25" fill="#fff"/><rect x="41.25" y="11.25" width="3.6" height="3.25" fill="#111"/><rect x="44.85" y="11.25" width="3.6" height="3.25" fill="#fff"/><rect x="48.45" y="11.25" width="3.6" height="3.25" fill="#111"/><rect x="41.50" y="14.50" width="3.6" height="3.25" fill="#fff"/><rect x="45.10" y="14.50" width="3.6" height="3.25" fill="#111"/><rect x="48.70" y="14.50" width="3.6" height="3.25" fill="#fff"/><rect x="41.75" y="17.75" width="3.6" height="3.25" fill="#111"/><rect x="45.35" y="17.75" width="3.6" height="3.25" fill="#fff"/><rect x="48.95" y="17.75" width="3.6" height="3.25" fill="#111"/><rect x="42.00" y="21.00" width="3.6" height="3.25" fill="#fff"/><rect x="45.60" y="21.00" width="3.6" height="3.25" fill="#111"/><rect x="49.20" y="21.00" width="3.6" height="3.25" fill="#fff"/><rect x="42.25" y="24.25" width="3.6" height="3.25" fill="#111"/><rect x="45.85" y="24.25" width="3.6" height="3.25" fill="#fff"/><rect x="49.45" y="24.25" width="3.6" height="3.25" fill="#111"/><rect x="42.50" y="27.50" width="3.6" height="3.25" fill="#fff"/><rect x="46.10" y="27.50" width="3.6" height="3.25" fill="#111"/><rect x="49.70" y="27.50" width="3.6" height="3.25" fill="#fff"/><rect x="42.75" y="30.75" width="3.6" height="3.25" fill="#111"/><rect x="46.35" y="30.75" width="3.6" height="3.25" fill="#fff"/><rect x="49.95" y="30.75" width="3.6" height="3.25" fill="#111"/></g><path d="M30 34 V5 M62 34 V5" stroke="#1e88e5" stroke-width="4.5" stroke-linecap="round"/><path d="M30 34 V5 M62 34 V5" stroke="#111" stroke-width="5.6" stroke-linecap="round" opacity=".25" transform="translate(1 1)"/><ellipse cx="30" cy="34" rx="3.6" ry="1.4" fill="#0004"/><ellipse cx="62" cy="34" rx="3.6" ry="1.4" fill="#0004"/><rect x="26" y="-1" width="40" height="8.5" rx="3.5" fill="#1e88e5" stroke="#111" stroke-width=".8"/><text x="46" y="5.6" text-anchor="middle" font-size="6" font-weight="700" fill="#e6ff3a" font-family="Arial Black,Arial,sans-serif" letter-spacing=".8">ARRIVO</text><g transform="translate(300 2)"><path d="M2 6 H94 V36 H2Z" fill="#9aa0a6" stroke="#111" stroke-width=".8"/><path d="M2 16 H94 M2 22 H94 M2 28 H94" stroke="#6d7379" stroke-width="1"/>${[13,19,25,31].map((y,r)=>Array.from({length:12},(_,i)=>`<circle cx="${7+i*7.6+(r%2)*3}" cy="${y}" r="2.3" fill="${['#e6ff3a','#1e88e5','#d5392c','#fff','#ff9f1c'][(i+r*2)%5]}"/>`).join('')).join('')}
 ${S==='natale'?Array.from({length:10},(_,i)=>`<circle class="xl" cx="${6+i*9.4}" cy="7.5" r="1.5" fill="${['#ff4d4d','#ffe14d','#4dd2ff','#7dff6a'][i%4]}" style="animation-delay:${(i%3)*.3}s"/>`).join(''):''}${S==='estate'?'<path d="M10 5 l6 -4 l6 4z M60 2 l6 -4 l6 4z" fill="#ffd34d" stroke="#111" stroke-width=".5"/>':''}</g>
-<g transform="translate(120 4)"><g class="fly"><path d="M-6 22 L4 25 L-6 28 Z M-7 25 h11" fill="#c9a24a" stroke="#7a5a1a" stroke-width=".8"/><path d="M2 25 L44 21" stroke="#8b5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M14 24.5 L22 10 L30 23.5Z" fill="${S==='primavera'?'#8a5bd0':'#6a3fa0'}" stroke="#111" stroke-width=".8"/><path d="M20 24 l-2 7 M26 23.5 l2 7" stroke="#111" stroke-width="1.6"/><path d="M17 8 q-3 6 -2 11 M27 8 q3 6 2 11" stroke="#e0702a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="8" r="5" fill="#f2c9a0" stroke="#111" stroke-width=".8"/><circle cx="20.2" cy="7.5" r=".8" fill="#111"/><circle cx="23.8" cy="7.5" r=".8" fill="#111"/><path d="M20.5 10 q1.5 1.3 3 0" stroke="#111" stroke-width=".7" fill="none"/><ellipse cx="22" cy="4" rx="9" ry="1.8" fill="${hat}" stroke="#111" stroke-width=".6"/><path d="M17.5 4 L23 -11 L26.5 4Z" fill="${hat}" stroke="#111" stroke-width=".6"/><rect x="18.5" y="1" width="7" height="1.6" fill="#e6ff3a"/>${S==='estate'?acc(S,22,8,5):''}${S==='inverno'?acc(S,22,8,5):''}${S==='primavera'?acc(S,22,8,5):''}${S==='autunno'?acc(S,22,8,5):''}</g></g>`},
+<g transform="translate(120 2)"><g class="fly">
+<ellipse cx="22" cy="31" rx="7" ry="1.6" fill="#0003"/>
+<path d="M19 24 V30 M25 24 V30" stroke="#111" stroke-width="2.4" stroke-linecap="round"/><path d="M19 27.5 V30 M25 27.5 V30" stroke="#f4f4f4" stroke-width="2.4"/><path d="M17.6 30.6 h3 M23.6 30.6 h3" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="16.5" y="20.5" width="11" height="4.5" rx="1" fill="#111"/>
+<path d="M16 21 V13.5 Q16 11 19 11 H25 Q28 11 28 13.5 V21Z" fill="#1b1b1b" stroke="#111" stroke-width=".7"/><path d="M19.5 11 L22 14 L24.5 11" fill="#e6ff3a"/><path d="M16 12.6 V20.6 M28 12.6 V20.6" stroke="#e6ff3a" stroke-width=".9"/>
+<path d="M16.5 13 L13.5 20" stroke="#1b1b1b" stroke-width="2.6" stroke-linecap="round"/><circle cx="13.4" cy="20.6" r="1.4" fill="#f2c9a0"/><rect x="12.3" y="18.4" width="2.4" height="1.5" rx=".4" fill="#e6ff3a" stroke="#111" stroke-width=".4"/>
+<path d="M27.5 13 L31 5.5" stroke="#1b1b1b" stroke-width="2.6" stroke-linecap="round"/><circle cx="31.3" cy="4.8" r="1.4" fill="#f2c9a0"/><rect x="30" y="-1.6" width="4.4" height="5.6" rx=".6" fill="#ffd400" stroke="#111" stroke-width=".6" transform="rotate(12 32 1)"/>
+<path d="M20 11 Q22 15.5 24.5 12.5" stroke="#c9ccd0" stroke-width=".6" fill="none"/>
+<circle cx="22" cy="6.3" r="4.6" fill="#f2c9a0" stroke="#111" stroke-width=".7"/><path d="M17.6 5.4 Q18 1.6 22 1.6 Q26 1.6 26.4 5.4 Q25 3.4 22 3.4 Q19 3.4 17.6 5.4Z" fill="#3a2614"/>
+<path d="M19.3 5.2 l2 .7 M24.7 5.2 l-2 .7" stroke="#111" stroke-width=".8" stroke-linecap="round"/><circle cx="20.5" cy="6.6" r=".65" fill="#111"/><circle cx="23.5" cy="6.6" r=".65" fill="#111"/>
+<rect x="21" y="8.6" width="3.2" height="1.6" rx=".6" fill="#c9ccd0" stroke="#111" stroke-width=".4"/><circle cx="24.6" cy="9.4" r=".8" fill="#c9ccd0" stroke="#111" stroke-width=".3"/>
+${S==='natale'?'<path d="M17.4 4 Q22 -4 26.6 4Z" fill="#d5392c"/><path d="M17 4 H27" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="26" cy="-1.4" r="1.2" fill="#fff"/>':''}${S==='estate'?'<path d="M19 6.6 h2.4 M22.6 6.6 h2.4" stroke="#111" stroke-width="1.5"/>':''}${S==='inverno'?'<path d="M17.4 4.6 Q22 2.6 26.6 4.6 V6 Q22 4 17.4 6Z" fill="#1e88e5"/>':''}
+</g></g>`},
   special:f=>{for(let i=0;i<10;i++){const b=document.createElement('span');b.className='spk';b.style.left=(30+Math.random()*16)+'%';b.style.top=(2+Math.random()*12)+'%';b.style.setProperty('--dx',(Math.random()*80-40)+'px');b.style.setProperty('--dy',(Math.random()*70+10)+'px');f.appendChild(b);setTimeout(()=>b.remove(),1300)}
-    const r=document.createElement('span');r.className='frog';r.textContent='🐸';f.appendChild(r);setTimeout(()=>r.remove(),3200)},
+    const r=document.createElement('span');r.className='frog';r.textContent='🟨';f.appendChild(r);setTimeout(()=>r.remove(),3200)},
   below:S=>{const run=(c,hair='#3a2614',skin='#f2c9a0')=>`<svg viewBox="0 0 44 22" class="runner tv">
 <g class="rl1"><path d="M19 9 H28" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="9" rx="2" ry="1.4" fill="#111"/></g>
 <g class="rl2"><path d="M19 13 H28" stroke="#2b2b2b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="13" rx="2" ry="1.4" fill="#111"/></g>
@@ -2705,10 +2724,12 @@ function shrink(file){
 }
 
 /* ---------- avvio ---------- */
-async function load(){
+async function load(poll){
   const q=t=>sb.from(t).select('id,data');
   const [a,b,c]=await Promise.all([q('players'),q('matches'),q('config')]);
   if(a.error||b.error){$('#status').textContent='Non riesco a leggere i dati. Riprova più tardi.';return}
+  /* controllo periodico: se nel database non è cambiato niente non ridisegna la pagina (meno lavoro per il telefono) */
+  {const sig=JSON.stringify([a.data,b.data,c.data,admin]);const same=sig===load.sig;load.sig=sig;if(poll&&same){$('#status').textContent='';return}}
   P=a.data.map(r=>({...r.data,id:r.id}));M=b.data.map(r=>{const m={...r.data,id:r.id};if(m.slotA)m.teamA=m.slotA.filter(Boolean);if(m.slotB)m.teamB=m.slotB.filter(Boolean);m.teamA=m.teamA||[];m.teamB=m.teamB||[];return m});
   const cf=(c.data||[]).find(r=>r.id==='main');if(cf)C={...C,...cf.data};
   if(admin&&pin){try{const {data:hd}=await sb.rpc('get_ratings',{p_pin:pin});HID={};(hd||[]).forEach(r=>HID[r.id]=r.level)}catch(_){}try{const {data:cd}=await sb.rpc('get_contacts',{p_pin:pin});PH={};(cd||[]).forEach(r=>PH[r.id]=r.phone)}catch(_){}}
@@ -2726,7 +2747,7 @@ render();
   try{const me=Math.random().toString(36).slice(2);const ch=sb.channel('online',{config:{presence:{key:me}}});
     ch.on('presence',{event:'sync'},()=>{const n=Object.keys(ch.presenceState()).length;$('#online').textContent=n?'● '+n+' online':''})
       .subscribe(st=>{if(st==='SUBSCRIBED')ch.track({at:Date.now()})});}catch(_){}
-  setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea,select'))load()},30000);
+  setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea,select'))load(true)},30000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 })();
 document.addEventListener('click',async e=>{
