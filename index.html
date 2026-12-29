@@ -41,6 +41,7 @@ body.guest nav.tabs{grid-template-columns:repeat(4,1fr)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .rcm summary{cursor:pointer;line-height:1.35}.rcr{border-top:1px solid #e3e3e3;padding:9px 0;display:flex;flex-direction:column;gap:6px}.rcr.ok{opacity:.72}.rcr.new .rct{color:#a35a00;font-weight:700}.rct{font-weight:600}.btn.bsm{padding:5px 11px;font-size:13px;min-height:0}.rokk{color:#1b7a3a;font-weight:700;align-self:center}.rtodo{color:#b3261e}.rced{background:#f6f6f6;border-radius:10px;padding:8px}
 .lfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.lfoot:has(#l-reset[hidden]){justify-content:flex-end}.lfoot .btn{flex:0 0 auto;white-space:nowrap;min-height:38px!important;padding:0 14px!important;font-size:15px}.lfoot .btn.recob{color:#1f5a2c!important;background:#fff!important;border-color:#1f5a2c!important;-webkit-tap-highlight-color:transparent}.recob.warn{border-color:#e7a54a;background:#fff5e6;color:#7a4300}.recol{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:6px 12px;margin:4px 0 6px;color:#111}.recol>div{display:flex;gap:6px;align-items:baseline;padding:5px 0;border-bottom:1px solid #f0f0f0;font-size:14px}.recol>div.nw span.small{color:#a35a00;margin-left:auto}.recol>div.nw .rt{color:#a35a00}.recol .rcall{cursor:pointer}.recol .rcall span{margin-left:auto;color:#1f5a2c}.recoall{max-height:80vh;overflow:auto}.recoall .recol{border:0;padding:0}.recoall .rt{color:#666}.recol .ar{color:#999}.recol>div.nw b{color:#a35a00}.recol p{margin:6px 0 2px}
+.pool[hidden],#prep[hidden]{display:none!important}.prepin{margin:0 0 12px;color:#111}.prepin,.prepin h3,.prepin label,.prepin p{color:#111!important}.prepin{background:#fff!important}.prepin .mut{color:#555!important}.prepin textarea{background:#f3f4f1!important;color:#111!important}.prepin textarea{font-size:16px;line-height:1.3}.prepin textarea::placeholder{color:#767676!important;opacity:1}.prepin .btn.pri{background:#1c7a3a!important;color:#fff!important;border-color:#111!important}.tlf{display:inline-flex;align-items:center;gap:5px;padding:0 3px 0 7px}.tlf b{font:600 12px/18px Fredoka,sans-serif;letter-spacing:0;padding:0 5px;border-radius:4px;background:rgba(127,127,127,.25)}.tlf.b b{background:#444}.tlf select{position:absolute;left:-4px;right:-4px;top:-3px;bottom:-8px;width:calc(100% + 8px);height:calc(100% + 11px);min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}.tlf:focus-within{outline:2px solid #e6ff3a}.tlf select option{color:#111;background:#fff}#swaphint{margin:0 0 8px}.forms{margin:8px 0 6px!important}.forms:empty{display:none}
 </style>
 </head>
 <body>
@@ -325,14 +326,21 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
   .forms button{min-height:36px;padding:0 10px;border-radius:18px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:13px}
   .forms button.on{background:#fff;color:#111}
   </style>
-  <div class="pool" id="pool" data-drop="pool">
+  <p class="hint" id="swaphint" hidden>Trascina i nomi dalla lista sul campo. Puoi spostarli tra i posti o rimetterli nella lista.</p>
+<div class="panel adm prepin" id="prep" hidden>
+  <h3>Prepara la partita</h3>
+  <p class="small mut">Incolla qui l'ultima lista presenze completa dal gruppo WhatsApp.</p>
+  <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="10" placeholder="Esempio:&#10;&#10;Lista presenze G.MORA&#10;*Giovedì 21:30 - 22:30*&#10;&#10;*Giocatori*&#10;1. Mario&#10;2. Luca B.&#10;3. Paolo"></textarea></label>
+  <p class="small" id="p-count" style="margin:8px 0"></p>
+  <div class="row"><button class="btn pri" id="p-pres">Salva presenze</button></div>
+</div>
+  <div class="pool" id="pool" data-drop="pool" hidden>
     <div class="top"><div><span class="phase" id="l-phase" hidden></span><h2>Chi c'è al campo?</h2><span class="small mut" id="l-sub"></span></div><div style="text-align:end"><span class="cnt" id="l-cnt">0/14</span><div class="small mut">presenti</div></div></div>
     <div id="l-rule"></div>
     <div class="pchips" id="l-chips"></div>
     <div class="lfoot"><button class="btn" id="l-reset" hidden style="min-height:38px;background:#fff;color:#d5392c;border-color:#d5392c">Annulla lista</button><span id="l-recob"></span></div>
     <div id="l-reco"></div>
   </div>
-  <p class="hint" id="swaphint" hidden>Trascina i nomi dalla lista sul campo. Puoi spostarli tra i posti o rimetterli nella lista.</p>
   <div class="forms" id="forms"></div>
   <div class="fld" id="fld"></div>
   <div id="below"></div>
@@ -350,13 +358,7 @@ header.top p{margin:0;font-size:14px;opacity:.85;text-align:end}
 .score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
 .score input{font:700 32px "Barlow Condensed",sans-serif;text-align:center}
 </style>
-<div class="panel adm" id="prep" hidden>
-  <h3>Prepara la partita</h3>
-  <p class="small mut">Incolla qui l'ultima lista presenze completa dal gruppo WhatsApp.</p>
-  <label style="margin-top:10px">Lista da WhatsApp<textarea id="p-list" rows="5" placeholder="Incolla qui la lista"></textarea></label>
-  <p class="small" id="p-count" style="margin:8px 0"></p>
-  <div class="row"><button class="btn pri" id="p-pres">Salva presenze</button></div>
-</div>
+
 
 <style>
 .boardw{display:flex;align-items:flex-end;gap:2px;margin:10px 0}
@@ -911,13 +913,14 @@ function renderHero(){
   {const sc=scene(w,d);if(sc!==null){$('#scene').outerHTML=sc.replace('id="scene-in"','id="scene"')}const cap=$('#scene .cap');if(cap)cap.textContent='Via Prasca, Quarto'}
   const fA=formOf(m,'A'),fB=formOf(m,'B');
   const A=slots(m,'A'),B=slots(m,'B'),pa=slotPos(fA,'A'),pb=slotPos(fB,'B');
+  /* nome squadra in campo: per i senatori contiene anche la scelta del modulo */
+  const tlab=(k,cur)=>{const n=k==='A'?'Bianchi':'Scuri',c=k==='A'?'a':'b';return admin&&m?`<label class="tl ${c} tlf"><span>${n}</span><b>${cur.slice(2)} ▾</b><select data-fs="${k}" aria-label="Modulo ${n}">${FORMS.map(f=>`<option value="${f}"${f===cur?' selected':''}>${f.slice(2)}</option>`).join('')}</select></label>`:`<span class="tl ${c}">${n}</span>`};
   const T=themeOf(m),S=seasonOf(m&&m.date);curTheme=T;curSeason=S;{const lh=document.querySelector('header.top h1');if(lh)lh.dataset.s=S}
   $('#fld').className='fld '+S+' th-'+T.id;
   {const bl=$('#below'),k=T.id+'|'+S;if(bl.dataset.k!==k){bl.dataset.k=k;bl.innerHTML=T.below(S)}}
-  $('#fld').innerHTML=fieldSvg(T,S)+seasonFx(S)+A.map((id,i)=>slotHtml(id,'A',i,pa[i][0],pa[i][1])).join('')+B.map((id,i)=>slotHtml(id,'B',i,pb[i][0],pb[i][1])).join('')+`<span class="tl a">Bianchi</span><span class="tl b">Scuri</span><button id="baffo" style="${T.btn}" aria-label="${T.who}"></button>${T.id==='mora'?'<button id="chiesa" aria-label="Chiesa"></button><button id="casetta" aria-label="Spogliatoio"></button>':''}`+(!admin&&!(A.some(Boolean)||B.some(Boolean))?'<div class="nof">Formazione non ancora pronta</div>':'');
-  $('#swaphint').hidden=!(admin&&m);
-  const fsel=(k,cur)=>`<label class="fsel ${k}"><span>${k==='A'?'Bianchi':'Scuri'}</span><select data-fs="${k}" aria-label="Modulo ${k==='A'?'Bianchi':'Scuri'}">${FORMS.map(f=>`<option value="${f}"${f===cur?' selected':''}>${f.slice(2)}</option>`).join('')}</select></label>`;
-  $('#forms').innerHTML=admin&&m?fsel('A',fA)+fsel('B',fB)+'<button id="p-make">Proponi squadre</button><button id="p-clear">Svuota campo</button>':'';
+  $('#fld').innerHTML=fieldSvg(T,S)+seasonFx(S)+A.map((id,i)=>slotHtml(id,'A',i,pa[i][0],pa[i][1])).join('')+B.map((id,i)=>slotHtml(id,'B',i,pb[i][0],pb[i][1])).join('')+`${tlab('A',fA)}${tlab('B',fB)}<button id="baffo" style="${T.btn}" aria-label="${T.who}"></button>${T.id==='mora'?'<button id="chiesa" aria-label="Chiesa"></button><button id="casetta" aria-label="Spogliatoio"></button>':''}`+(!admin&&!(A.some(Boolean)||B.some(Boolean))?'<div class="nof">Formazione non ancora pronta</div>':'');
+  $('#swaphint').hidden=!(admin&&m&&(m.presenti||[]).length);
+  $('#forms').innerHTML=admin&&m?'<button id="p-make">Proponi squadre</button><button id="p-clear">Svuota campo</button>':'';
   const has=m&&(A.some(Boolean)||B.some(Boolean));
   const txt=has?waText(m):'';
   $('#h-actions').innerHTML=has?`<button class="btn acc" id="h-img">Condividi su WhatsApp</button>`:'';
@@ -1433,7 +1436,7 @@ function listDate(text){
   const mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
   m=h.match(new RegExp('\\b(\\d{1,2})\\s+('+mesi.join('|')+')'));
   if(m){let y=today.getFullYear(),d=fix(new Date(y,mesi.indexOf(m[2]),+m[1]));if(d<today-30*864e5)d=fix(new Date(y+1,mesi.indexOf(m[2]),+m[1]));return ymd(d)}
-  m=h.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b(?:\s+(\d{1,2})\b)?/);
+  m=h.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b(?:\s+(\d{1,2})\b(?![:.]\d|\s*-\s*\d))?/);
   if(m){const wd=WD.indexOf(m[1]);const d=new Date(today);
     if(m[2]){for(let i=0;i<40;i++){if(d.getDate()===+m[2])return ymd(d);d.setDate(d.getDate()+1)}d.setTime(today)}
     d.setDate(d.getDate()+((wd-d.getDay()+7)%7));return ymd(d)}
@@ -1474,6 +1477,7 @@ function renderLista(){
   {const ph=$('#l-phase');if(ph){ph.hidden=!m;if(m){ph.textContent=({pre:'🏋️ ',post:'🏖️ '}[phaseOf(m)]||'🏆 ')+phaseLbl(m);ph.classList.toggle('pre',isPre(m))}}}
   const ids=(m&&m.presenti)||[];
   const n=ids.length;
+  $('#pool').hidden=!n; /* "Chi c'è al campo?" compare solo quando c'è la lista */
   const on=new Set([...slots(m,'A'),...slots(m,'B')].filter(Boolean));
   $('#l-sub').textContent=m?(n-[...ids].filter(i=>on.has(i)).length)+' da schierare':'La lista arriva dal gruppo WhatsApp';
   $('#l-cnt').textContent=n+'/'+LIST_N;
@@ -1686,6 +1690,7 @@ function setBaffoHands(){let d=BAFFO_END;if(!d){const [h,mi]=String((C&&C.ora)||
   if(a)a.style.transform='rotate('+(H*30+Mi/2)+'deg)';if(b)b.style.transform='rotate('+(Mi*6)+'deg)'}
 (function tick(){const d=new Date(),e=document.getElementById('stime');if(e)e.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setBaffoHands();setTimeout(tick,20000)})();
 const CHANGELOG=[
+ {v:'2.3',d:'29/12/2026',c:['Moduli da scegliere dentro al campo','Riquadro lista al posto di Chi c\'è al campo?','Esempio di lista WhatsApp','Scritte leggibili in modalità notte','Anteprima avatar sempre visibile','Corretta la data letta dalla lista']},
  {v:'2.2',d:'28/12/2026',c:['Pulsante Giocatori riconosciuti sotto la lista','Area riservata: riconoscimento nomi partita per partita','Nomi più precisi: iniziali diverse = persone diverse','Riquadro lista nascosto dopo l\'incolla','Baffo parla da solo, frasi più lunghe','Sagoma anonima per chi non crea l\'avatar','Maglia sempre del colore della squadra','Tolta la frase sugli eroi mancanti','Nuova icona dell\'app']},
  {v:'2.1',d:'25/12/2026',c:['Cheerleader che baciano il Migliore in campo','Pulsante Avanti dopo la festa','Orologio del Baffo con l\'ora di fine partita','Scritta Calciomani sulle cheerleader','Cheerleader che parlano anche nella festa','Nomi veri nell\'area riservata','Piccole correzioni']},
  {v:'2.0',d:'24/12/2026',c:['Area riservata amministratore','Copie di sicurezza automatiche','Unione profili e nomi alternativi','Correzione partite giocate','Date dei campionati regolabili','Regole regolabili con ripristino','Foto: ritaglio ed eliminazione','Finestre leggibili in modalità scura']},
